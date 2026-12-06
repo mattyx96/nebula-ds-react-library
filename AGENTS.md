@@ -79,9 +79,13 @@ owner: link to the owning file instead of copying a rule.
 
 ## Gotchas that have bitten before
 
-- `ThemeProvider` sets `data-nb-theme` on a wrapper `<div>`, **not** on
-  `<html>`. When reading theme-scoped CSS vars via `getComputedStyle`, read
-  from the themed wrapper element, not `document.documentElement`.
+- `ThemeProvider` (default `target="subtree"`) sets `data-nb-theme` on a
+  wrapper `<div>`, **not** on `<html>`. When reading theme-scoped CSS vars
+  via `getComputedStyle`, read from the themed wrapper element, not
+  `document.documentElement`. Whole-page apps use `target="document"`,
+  which mirrors the attribute onto `<html>` before paint — portals
+  (toast/menu/dialog) inherit the theme only in that mode, and that
+  guarantee is covered by a test; keep it.
 - `.storybook/preview.tsx` imports `../dist/style.css`, so Storybook needs
   `pnpm build` first — `pnpm storybook` does it for you; a bare
   `storybook dev` will fail on a clean checkout.

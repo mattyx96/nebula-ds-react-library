@@ -16,6 +16,38 @@
 4. Providers if you theme/flash/toast: see
    [Composition](composition.md#provider-order-fixed).
 
+## Whole-page apps: target="document"
+
+The default `ThemeProvider` themes its **wrapper `<div>`** only — but the
+stylesheet's light tokens are the `:root` default. Everything outside the
+wrapper (the `body` background, anything portalled to `document.body`:
+toasts, menus, dialogs) then resolves **light** while the app inside is
+dark: two themes on one page. This is the single most common whole-app
+mistake.
+
+For whole-page apps, put the attribute on the document instead — one
+provider at the app root:
+
+```jsx
+<ThemeProvider theme="dark" target="document">
+  <App/>
+</ThemeProvider>
+```
+
+The attribute lands on `<html>` **before paint**; the stylesheet's dark
+block is `:root[data-nb-theme="dark"]`, which outranks the light `:root`
+default, so the entire document — portalled overlays included — resolves
+one theme. `useTheme()` works exactly the same. Subtree providers may
+still nest inside it (a light island in a dark app); a nested `document`
+provider is not supported — they would fight over one attribute.
+
+On **0.3.x** (before the `target` prop existed), the manual equivalent is
+one line at startup — keep `ThemeProvider` around it for the context:
+
+```js
+document.documentElement.setAttribute('data-nb-theme', theme);
+```
+
 ## Switching themes
 
 Light is the no-provider default. `<ThemeProvider theme>` sets

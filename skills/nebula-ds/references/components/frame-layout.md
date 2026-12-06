@@ -40,6 +40,11 @@ side node under ~200/160 px height. Sizes follow `useBreakpoint()`
 (M desktop / S below). Do not "fix" collapsed nodes by disabling the
 thresholds.
 
+**Content width**: the body is a row flex — a **lone child fills the frame
+width** automatically; additional children shrink-wrap, so give siblings
+their own `flex: 1 1 0%; min-width: 0` class. On 0.3.x (before the lone-child
+stretch shipped) apply that class to every child.
+
 Full page reference: [`examples/app-shell`](../../../../examples/app-shell)
 (header actions, side stack, footer with one primary, lifted form state,
 flash+toast).

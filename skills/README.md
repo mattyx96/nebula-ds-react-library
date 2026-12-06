@@ -29,18 +29,23 @@ the same change.
 
 ## Grounding and maintenance
 
-The skill was written against commit `94ede01` (branch
-`feat/agent-usability`), which is the commit that introduced
-`examples/app-shell` and the story/JSDoc documentation pass. Facts checked
-against source at that revision: variant lists and defaults
-(`src/variants/**`), Button/IconButton/Icon/Panel/FramePanel/FrameConnector/
-Typography/Horizon prop surfaces, `Menu`'s built-in dropdown→sheet `mode`
-switch, provider order, and the Toast hook surface.
+Revision `94ede01` (`feat/agent-usability`) introduced the skill with the
+docs/JSDoc pass, `examples/app-shell`, and the story prose. Revision
+`a33da04` (`feat/consumer-feedback`) folded in the first consumer's
+real-world feedback: `ThemeProvider target="document"` (whole-page apps),
+the `./style` type stub, FramePanel lone-child content stretch, and the
+portal-theming policy. Facts checked against source at those revisions:
+variant lists and defaults (`src/variants/**`), Button/IconButton/Icon/
+Panel/FramePanel/FrameConnector/Typography/Horizon/ThemeProvider prop
+surfaces, `Menu`'s built-in dropdown→sheet `mode` switch, provider order,
+the Toast hook surface, and the FramePanel body CSS.
 
-Update rule: when a public prop or behaviour changes, update the owning
-component family file **and** the grounding revision in the same change.
-The skill folder is portable — its internal links stay within the folder;
-upstream pointers use repo-relative paths that resolve on GitHub.
+`target="document"`, the `./style` types and the lone-child stretch require
+**the release after 0.3.0**; the skill states the 0.3.x manual fallbacks
+inline. Update rule: when a public prop or behaviour changes, update the
+owning component family file **and** the grounding revision in the same
+change. The skill folder is portable — its internal links stay within the
+folder; upstream pointers use repo-relative paths that resolve on GitHub.
 
 ## Cold-start scenarios
 

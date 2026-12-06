@@ -82,4 +82,39 @@ describe('ThemeProvider', () => {
   it('exposes the themes registry', () => {
     expect(themes).toEqual(['light', 'dark']);
   });
+
+  it('target="document" reflects the theme on <html> and cleans up on unmount', () => {
+    const {unmount} = render(
+      <ThemeProvider theme="dark" target="document">
+        <Consumer/>
+      </ThemeProvider>
+    );
+    expect(document.documentElement.getAttribute('data-nb-theme')).toBe('dark');
+    expect(screen.getByTestId('consumer')).toHaveTextContent('dark');
+    unmount();
+    expect(document.documentElement.hasAttribute('data-nb-theme')).toBe(false);
+  });
+
+  it('target="document" renders no wrapper and follows setTheme on <html>', () => {
+    const Toggle = () => {
+      const {theme, setTheme} = useTheme();
+      return (
+        <button type="button" onClick={() => setTheme('dark')}>
+          {theme}
+        </button>
+      );
+    };
+    const {container} = render(
+      <ThemeProvider theme="light" target="document">
+        <Toggle/>
+      </ThemeProvider>
+    );
+    // Document mode themes <html>, not a wrapper div: portalled overlays
+    // (toast, menu, dialog) land in document.body under <html data-nb-theme>
+    // and therefore inherit the theme too. This is the stated portal policy.
+    expect(container.querySelector('.nb-theme-provider')).toBeNull();
+    expect(document.documentElement.getAttribute('data-nb-theme')).toBe('light');
+    fireEvent.click(screen.getByRole('button'));
+    expect(document.documentElement.getAttribute('data-nb-theme')).toBe('dark');
+  });
 });

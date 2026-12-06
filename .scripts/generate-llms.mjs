@@ -38,11 +38,11 @@ const COMPONENTS = [
   ['Dialog', 'overlays', 'src/components/dialog/Dialog.tsx', 'Modal dialog; role="alertdialog" for destructive confirms.', 'components-dialog--docs'],
   ['ToastProvider / Toaster / useToast / createToastStore', 'feedback', 'src/components/toast/Toast.tsx', 'Toasts via useToast(): .create/.success/.error/.warning/.info/.loading; provider or module-level store.', 'components-toast--docs'],
   ['FlashProvider / useFlash', 'feedback', 'src/components/flash/FlashProvider.tsx', "Whole-UI blink: flash('error'|'success', {repeats, duration}).", 'components-flash--docs'],
-  ['FramePanel', 'layout', 'src/components/framePanel/FramePanel.tsx', 'LCARS page frame; title XOR renderTitle; renderHeader/renderSide/renderFooter slots; inverse mirrors; connectors auto-collapse.', 'components-framepanel--docs'],
+  ['FramePanel', 'layout', 'src/components/framePanel/FramePanel.tsx', 'LCARS page frame; title XOR renderTitle; renderHeader/renderSide/renderFooter slots; inverse mirrors; connectors auto-collapse; a lone content child fills the frame width.', 'components-framepanel--docs'],
   ['Panel (alias Paper)', 'layout', 'src/components/panel/Panel.tsx', 'Card: renderTitle above, children, renderActions below; outline 50/200/500/700, round no/xs/lg.', 'components-panel--docs'],
   ['FrameConnector / FrameConnectorNode', 'layout', 'src/components/frameConnector/FrameConnector.tsx', 'Structural node+bridge element; divider, vertical, per-node hidden/fill.', 'components-frameconnector--docs'],
   ['Horizon', 'layout', 'src/components/horizon/Horizon.tsx', 'Decorative decaying line band, theme-aware default color; aria-hidden it.', 'components-horizon--docs'],
-  ['ThemeProvider / useTheme / themes', 'theme', 'src/components/themeProvider/ThemeProvider.tsx', 'Scopes data-nb-theme to a subtree; nested providers theme only their subtree.', 'components-themeprovider--docs'],
+  ['ThemeProvider / useTheme / themes', 'theme', 'src/components/themeProvider/ThemeProvider.tsx', 'Scopes data-nb-theme to a subtree (default) or the whole document (target="document") — portalled overlays follow the document theme.', 'components-themeprovider--docs'],
   ['useBreakpoint', 'hooks', 'src/hook/useBreakpoint.ts', 'Responsive breakpoint state {current, isDesktop, isMobile, isTablet}.', null],
 ];
 
@@ -118,6 +118,7 @@ lines.push('2. `FramePanel` title XOR renderTitle — exactly one, never both, n
 lines.push('3. `Menu` switches to a bottom sheet on mobile by itself (mode="auto") — do not hand-roll a useBreakpoint switch.');
 lines.push('4. Feedback = flash() AND toast together on submit results.');
 lines.push('5. No literal colors/fonts/sizes/spacings/radii — var(--nb-*) tokens or Text variants only.');
+lines.push('6. Whole-page apps need `<ThemeProvider target="document">` — the default subtree mode leaves the page background and portalled popups on the light :root default (two themes on one page).');
 lines.push('');
 
 mkdirSync(OUT_DIR, {recursive: true});
