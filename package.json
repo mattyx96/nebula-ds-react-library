@@ -31,12 +31,16 @@
       "types": "./dist/index.d.ts"
     },
     "./package.json": "./package.json",
-    "./style": "./dist/style.css"
+    "./style": {
+      "types": "./style.d.ts",
+      "default": "./dist/style.css"
+    }
   },
   "files": [
     "/dist",
     "/skills",
-    "/docs"
+    "/docs",
+    "style.d.ts"
   ],
   "publishConfig": {
     "access": "public"

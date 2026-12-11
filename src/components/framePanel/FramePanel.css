@@ -123,6 +123,14 @@
   padding-bottom: var(--nb-4);
 }
 
+/* A lone content child fills the frame width instead of shrink-wrapping
+ * (body-inner is a row flex). Multi-child layouts keep natural widths —
+ * give additional siblings their own `flex: 1 1 0%; min-width: 0` class. */
+.nb-frame-panel__body-inner > :only-child {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
 .nb-frame-panel__body-inner--pad-left {
   padding-left: var(--nb-4);
 }

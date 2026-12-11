@@ -137,6 +137,18 @@ sets `data-nb-theme` on a wrapper `<div>`; every Nebula component below it
 switches. Nested providers theme only their own subtree, so you can show
 light and dark side by side.
 
+**Whole-page apps:** use `target="document"` at the app root. The default
+subtree mode leaves the page background and anything portalled to
+`document.body` (toasts, menus, dialogs) on the light `:root` default —
+which shows as two themes on one dark page. Document mode puts the
+attribute on `<html>` instead, so portals and background follow.
+
+```jsx
+<ThemeProvider theme="dark" target="document">
+  <App />
+</ThemeProvider>
+```
+
 ```jsx
 function App() {
   const { theme, setTheme } = useTheme();

@@ -48,13 +48,13 @@ API detail: the source file (linked) carries JSDoc on every prop; Storybook rend
 - [FlashProvider / useFlash](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/flash/FlashProvider.tsx): Whole-UI blink: flash('error'|'success', {repeats, duration}). Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-flash--docs.
 
 ### layout
-- [FramePanel](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/framePanel/FramePanel.tsx): LCARS page frame; title XOR renderTitle; renderHeader/renderSide/renderFooter slots; inverse mirrors; connectors auto-collapse. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-framepanel--docs.
+- [FramePanel](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/framePanel/FramePanel.tsx): LCARS page frame; title XOR renderTitle; renderHeader/renderSide/renderFooter slots; inverse mirrors; connectors auto-collapse; a lone content child fills the frame width. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-framepanel--docs.
 - [Panel (alias Paper)](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/panel/Panel.tsx): Card: renderTitle above, children, renderActions below; outline 50/200/500/700, round no/xs/lg. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-panel--docs.
 - [FrameConnector / FrameConnectorNode](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/frameConnector/FrameConnector.tsx): Structural node+bridge element; divider, vertical, per-node hidden/fill. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-frameconnector--docs.
 - [Horizon](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/horizon/Horizon.tsx): Decorative decaying line band, theme-aware default color; aria-hidden it. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-horizon--docs.
 
 ### theme
-- [ThemeProvider / useTheme / themes](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/themeProvider/ThemeProvider.tsx): Scopes data-nb-theme to a subtree; nested providers theme only their subtree. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-themeprovider--docs.
+- [ThemeProvider / useTheme / themes](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/themeProvider/ThemeProvider.tsx): Scopes data-nb-theme to a subtree (default) or the whole document (target="document") — portalled overlays follow the document theme. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-themeprovider--docs.
 
 ### hooks
 - [useBreakpoint](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/hook/useBreakpoint.ts): Responsive breakpoint state {current, isDesktop, isMobile, isTablet}.
@@ -65,4 +65,5 @@ API detail: the source file (linked) carries JSDoc on every prop; Storybook rend
 3. `Menu` switches to a bottom sheet on mobile by itself (mode="auto") — do not hand-roll a useBreakpoint switch.
 4. Feedback = flash() AND toast together on submit results.
 5. No literal colors/fonts/sizes/spacings/radii — var(--nb-*) tokens or Text variants only.
+6. Whole-page apps need `<ThemeProvider target="document">` — the default subtree mode leaves the page background and portalled popups on the light :root default (two themes on one page).
 

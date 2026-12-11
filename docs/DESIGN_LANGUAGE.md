@@ -154,7 +154,10 @@ Orbitron: `display1` (72), `display2` (60), `header1-6` (48→18), `button`
 
 Two themes, light (default) and dark. `<ThemeProvider theme>` sets
 `data-nb-theme` on a wrapper `<div>` — everything below switches, and nested
-providers theme only their subtree. Generated files
+providers theme only their subtree. For whole-page apps use
+`target="document"`: the attribute lands on `<html>`, so the page background
+and portalled overlays (toasts, menus, dialogs) resolve the same theme
+instead of staying light. Generated files
 (`src/styles/tokens/primitives.css`, `src/styles/themes/*.css`) are the
 runtime source of truth; regenerate with `pnpm generate-themes`, never
 hand-edit them.

@@ -7,7 +7,7 @@ description: >-
   composition, styling, themes or feedback in an app that uses it. Not a
   guide to maintaining the library itself.
 metadata:
-  source-revision: "94ede01"
+  source-revision: "post-0.3.0 (feat/consumer-feedback)"
 ---
 
 # Consuming Nebula Design System
