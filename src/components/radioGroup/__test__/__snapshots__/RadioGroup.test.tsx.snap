@@ -36,7 +36,7 @@ exports[`RadioGroup > renders a group label and all options 1`] = `
     >
       <span
         aria-hidden="true"
-        class="nb-radio__control nb-radio nb-radio--size-m nb-radio--rounded-default"
+        class="nb-radio__control nb-radio nb-radio--size-m"
         data-orientation="vertical"
         data-part="item-control"
         data-scope="radio-group"
@@ -82,7 +82,7 @@ exports[`RadioGroup > renders a group label and all options 1`] = `
     >
       <span
         aria-hidden="true"
-        class="nb-radio__control nb-radio nb-radio--size-m nb-radio--rounded-default"
+        class="nb-radio__control nb-radio nb-radio--size-m"
         data-orientation="vertical"
         data-part="item-control"
         data-scope="radio-group"
@@ -128,7 +128,7 @@ exports[`RadioGroup > renders a group label and all options 1`] = `
     >
       <span
         aria-hidden="true"
-        class="nb-radio__control nb-radio nb-radio--size-m nb-radio--rounded-default"
+        class="nb-radio__control nb-radio nb-radio--size-m"
         data-orientation="vertical"
         data-part="item-control"
         data-scope="radio-group"

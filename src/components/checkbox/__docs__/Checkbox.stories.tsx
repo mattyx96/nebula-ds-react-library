@@ -1,7 +1,7 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {useState} from 'react';
 import {Checkbox} from '../Checkbox.tsx';
-import {checkboxRoundedVariants, checkboxSizeVariants} from '../../../variants/checkbox';
+import {checkboxSizeVariants} from '../../../variants/checkbox';
 
 const meta = {
   title: 'Components/Checkbox',
@@ -24,11 +24,6 @@ const meta = {
       options: checkboxSizeVariants,
       table: {defaultValue: {summary: 'M'}},
     },
-    rounded: {
-      control: {type: 'inline-radio'},
-      options: checkboxRoundedVariants,
-      table: {defaultValue: {summary: 'Default'}},
-    },
     checked: {
       control: {type: 'select'},
       options: [true, false, 'indeterminate'],
@@ -42,7 +37,6 @@ const meta = {
   args: {
     label: 'Remember me',
     size: 'M',
-    rounded: 'Default',
   },
 } satisfies Meta<typeof Checkbox>;
 
@@ -76,17 +70,7 @@ export const Sizes: Story = {
   render: () => (
     <div className="nb-demo-row">
       {checkboxSizeVariants.map((size) => (
-        <Checkbox key={size} size={size} label={`Size ${size}`}/>
-      ))}
-    </div>
-  ),
-};
-
-export const RoundedCorners: Story = {
-  render: () => (
-    <div className="nb-demo-col">
-      {checkboxRoundedVariants.map((rounded) => (
-        <Checkbox key={rounded} rounded={rounded} defaultChecked label={String(rounded)}/>
+        <Checkbox key={size} size={size} defaultChecked label={`Size ${size}`}/>
       ))}
     </div>
   ),

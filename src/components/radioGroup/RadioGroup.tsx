@@ -5,7 +5,6 @@ import {clsxMerge} from '../../common/utils/classNameUtils';
 import {restoreNativeFocus} from '../../common/utils/restoreNativeFocus';
 import type {
   RadioOrientation,
-  RadioRounded,
   RadioSize,
 } from '../../variants/radioGroup';
 import {radioGroupVariants, radioItemVariants} from '../../variants/radioGroup';
@@ -45,7 +44,6 @@ export interface RadioGroupProps extends Omit<ComponentPropsWithRef<'div'>, 'onC
   /** Layout of the items: horizontal or vertical. */
   orientation?: RadioOrientation;
   size?: RadioSize;
-  rounded?: RadioRounded;
   className?: string;
   labelClassName?: string;
 }
@@ -68,7 +66,6 @@ export const RadioGroup = (props: RadioGroupProps) => {
     readOnly,
     orientation,
     size,
-    rounded,
     className,
     labelClassName,
   } = props;
@@ -108,7 +105,7 @@ export const RadioGroup = (props: RadioGroupProps) => {
             >
               <span
                 {...api.getItemControlProps({value: item.value})}
-                className={clsxMerge('nb-radio__control', radioItemVariants({size, rounded}))}
+                className={clsxMerge('nb-radio__control', radioItemVariants({size}))}
               >
                 <span className="nb-radio__dot" aria-hidden="true"/>
               </span>

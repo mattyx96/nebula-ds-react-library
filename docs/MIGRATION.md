@@ -148,11 +148,15 @@ import {
 - **Migration**: Remove `round="..."` from `<Panel>` / `<Paper>` (and `<Menu>`)
   and optionally pass `surface="default" | "subtle" | "elevated"`.
 
-### `rounded` vocabulary (removed `RTop`, `RBottom`, `LTop`, `LBottom`)
-- Streamlined `rounded` across `Button`, `IconButton`, `Input`, `Checkbox`,
-  `RadioGroup`, `Menu`, `Sheet`, and `Dialog` to `'Default' | 'R' | 'L'`.
+### `rounded` vocabulary (removed `RTop`, `RBottom`, `LTop`, `LBottom`; removed from `Checkbox` & `RadioGroup`)
+- Streamlined `rounded` across `Button`, `IconButton`, `Input`, `Select`,
+  `Menu`, `Sheet`, and `Dialog` to `'Default' | 'R' | 'L'`.
+- Removed `rounded` from `Checkbox` (always a chamfered molded square) and
+  `RadioGroup` (always a true molded circle) so the two controls stay visually
+  unmistakable.
 - **Migration**: Replace `RTop` / `RBottom` with `'R'` (or `'Default'` if
-  inside a horizontal stack) and `LTop` / `LBottom` with `'L'` (or `'Default'`).
+  inside a horizontal stack), replace `LTop` / `LBottom` with `'L'`, and drop
+  any `rounded` prop from `<Checkbox>` / `<RadioGroup>`.
 
 ### `Button` & `IconButton` `menu` option
 - Both `<Button menu={{ items, onSelect }} />` and

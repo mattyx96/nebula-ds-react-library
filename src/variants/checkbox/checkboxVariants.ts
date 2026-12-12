@@ -9,15 +9,9 @@ export const checkboxVariants = cva(
         M: 'nb-checkbox--size-m',
         L: 'nb-checkbox--size-l',
       },
-      rounded: {
-        Default: 'nb-checkbox--rounded-default',
-        R: 'nb-checkbox--rounded-r',
-        L: 'nb-checkbox--rounded-l',
-      },
     },
     defaultVariants: {
       size: 'M',
-      rounded: 'Default',
     },
   }
 );

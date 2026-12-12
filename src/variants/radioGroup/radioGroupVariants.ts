@@ -24,15 +24,9 @@ export const radioItemVariants = cva(
         M: 'nb-radio--size-m',
         L: 'nb-radio--size-l',
       },
-      rounded: {
-        Default: 'nb-radio--rounded-default',
-        R: 'nb-radio--rounded-r',
-        L: 'nb-radio--rounded-l',
-      },
     },
     defaultVariants: {
       size: 'M',
-      rounded: 'Default',
     },
   }
 );

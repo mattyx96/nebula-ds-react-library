@@ -4,7 +4,7 @@ import {normalizeProps, useMachine} from '@zag-js/react';
 import {CheckIcon, MinusIcon} from '@heroicons/react/24/solid';
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import {restoreNativeFocus} from '../../common/utils/restoreNativeFocus';
-import type {CheckboxRounded, CheckboxSize} from '../../variants/checkbox';
+import type {CheckboxSize} from '../../variants/checkbox';
 import {checkboxVariants} from '../../variants/checkbox';
 import './Checkbox.css';
 
@@ -30,7 +30,6 @@ export interface CheckboxProps extends Omit<ComponentPropsWithRef<'label'>, 'onC
   required?: boolean;
   readOnly?: boolean;
   size?: CheckboxSize;
-  rounded?: CheckboxRounded;
   className?: string;
   labelClassName?: string;
 }
@@ -53,7 +52,6 @@ export const Checkbox = (props: CheckboxProps) => {
     required,
     readOnly,
     size,
-    rounded,
     className,
     labelClassName,
   } = props;
@@ -80,7 +78,7 @@ export const Checkbox = (props: CheckboxProps) => {
       {...api.getRootProps()}
       className={clsxMerge('nb-checkbox__root', className)}
     >
-      <span {...api.getControlProps()} className={clsxMerge(checkboxVariants({size, rounded}))}>
+      <span {...api.getControlProps()} className={clsxMerge(checkboxVariants({size}))}>
         <span className="nb-checkbox__cap">
           {api.checked && (
             <span {...api.getIndicatorProps()} className="nb-checkbox__indicator">

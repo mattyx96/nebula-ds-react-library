@@ -124,35 +124,16 @@
   width: 20px;
   height: 20px;
   padding: 2px;
-  --nb-radio-radius: var(--nb-border-radius-20);
-  --nb-radio-radius-big: var(--nb-border-radius-500);
 }
 
 .nb-radio--size-m {
   width: 24px;
   height: 24px;
   padding: 3px;
-  --nb-radio-radius: var(--nb-border-radius-20);
-  --nb-radio-radius-big: var(--nb-border-radius-500);
 }
 
 .nb-radio--size-l {
   width: var(--nb-input-lg);
   height: var(--nb-input-lg);
   padding: 4px;
-  --nb-radio-radius: var(--nb-border-radius-50);
-  --nb-radio-radius-big: var(--nb-border-radius-500);
-}
-
-/* ---- Rounded corners (Default is true circular radio; R / L preserve LCARS overrides) ---- */
-.nb-radio--rounded-default {
-  border-radius: var(--nb-border-radius-500);
-}
-
-.nb-radio--rounded-r {
-  border-radius: var(--nb-radio-radius) var(--nb-radio-radius-big) var(--nb-radio-radius-big) var(--nb-radio-radius);
-}
-
-.nb-radio--rounded-l {
-  border-radius: var(--nb-radio-radius-big) var(--nb-radio-radius) var(--nb-radio-radius) var(--nb-radio-radius-big);
 }

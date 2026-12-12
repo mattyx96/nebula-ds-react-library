@@ -7,8 +7,8 @@ import {Button} from '../components/button/Button.tsx';
 import {useFlash} from '../components/flash/flashContext.ts';
 import {useToast} from '../components/toast/toastContext.ts';
 import {inputRoundedVariants, inputSizeVariants, inputVariantVariants} from '../variants/input';
-import {checkboxRoundedVariants, checkboxSizeVariants} from '../variants/checkbox';
-import {radioRoundedVariants, radioSizeVariants} from '../variants/radioGroup';
+import {checkboxSizeVariants} from '../variants/checkbox';
+import {radioSizeVariants} from '../variants/radioGroup';
 
 export const InputPage = () => {
   const [name, setName] = useState('');
@@ -93,23 +93,14 @@ export const InputPage = () => {
 
       <section className="nb-demo-menu__section">
         <Text component="h2" variant="header2" className="nb-demo-menu__title">
-          Checkbox — Sizes
+          Checkbox — Sizes &amp; States
         </Text>
         <div className="nb-demo-menu__row">
           {checkboxSizeVariants.map((size) => (
-            <Checkbox key={size} size={size} label={`Size ${size}`}/>
+            <Checkbox key={size} size={size} defaultChecked label={`Size ${size}`}/>
           ))}
-        </div>
-      </section>
-
-      <section className="nb-demo-menu__section">
-        <Text component="h2" variant="header2" className="nb-demo-menu__title">
-          Checkbox — Rounded Corners
-        </Text>
-        <div className="nb-demo-input__col">
-          {checkboxRoundedVariants.map((rounded) => (
-            <Checkbox key={rounded} rounded={rounded} defaultChecked label={String(rounded)}/>
-          ))}
+          <Checkbox defaultChecked="indeterminate" label="Indeterminate"/>
+          <Checkbox label="Unchecked"/>
         </div>
       </section>
 
@@ -135,7 +126,7 @@ export const InputPage = () => {
 
       <section className="nb-demo-menu__section">
         <Text component="h2" variant="header2" className="nb-demo-menu__title">
-          Radio Group — Orientation & Rounded
+          Radio Group — Orientation
         </Text>
         <div className="nb-demo-input__col">
           <RadioGroup
@@ -148,18 +139,6 @@ export const InputPage = () => {
               {value: 'mango', label: 'Mangoes'},
             ]}
           />
-          {radioRoundedVariants.map((rounded) => (
-            <RadioGroup
-              key={rounded}
-              label={String(rounded)}
-              rounded={rounded}
-              defaultValue="apple"
-              items={[
-                {value: 'apple', label: 'Apples'},
-                {value: 'orange', label: 'Oranges'},
-              ]}
-            />
-          ))}
         </div>
       </section>
 

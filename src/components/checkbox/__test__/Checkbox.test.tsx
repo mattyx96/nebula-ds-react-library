@@ -51,10 +51,10 @@ describe('Checkbox', () => {
     expect(onCheckedChange).not.toHaveBeenCalled();
   });
 
-  it('applies size and rounded classes to the control', () => {
-    const {container} = render(<Checkbox label="Remember me" size="L" rounded="R"/>);
+  it('applies size classes to the control', () => {
+    const {container} = render(<Checkbox label="Remember me" size="L"/>);
 
     const control = container.querySelector('.nb-checkbox');
-    expect(control).toHaveClass(clsxMerge(checkboxVariants({size: 'L', rounded: 'R'})));
+    expect(control).toHaveClass(clsxMerge(checkboxVariants({size: 'L'})));
   });
 });

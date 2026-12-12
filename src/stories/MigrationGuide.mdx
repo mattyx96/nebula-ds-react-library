@@ -37,7 +37,7 @@ Pair bays with `<PanelActionGroup items={...} />` for automatic responsive three
 ## 3. Breaking Simplifications: `Panel`, `Menu`, and `rounded`
 
 - **`Panel`** (and `Menu` dropdowns): Removed oversized bottom-left `round` variants (`lg`, `xs`, `no`). `Panel` now uses uniform corners and adds `surface?: 'default' | 'subtle' | 'elevated'` (with default `outline="200"`) for clean nested background hierarchy.
-- **`rounded` vocabulary**: Removed `RTop`, `RBottom`, `LTop`, and `LBottom` across all controls — streamlined to `'Default' | 'R' | 'L'`.
+- **`rounded` vocabulary**: Removed `RTop`, `RBottom`, `LTop`, and `LBottom` across controls (streamlined to `'Default' | 'R' | 'L'`), and removed `rounded` from `Checkbox` (chamfered molded square) and `RadioGroup` (true molded circle).
 - **`Button` & `IconButton` `menu` prop**: Pass `menu={{ items, onSelect, ... }}` directly to turn any Button or IconButton into a responsive dropdown / mobile-sheet trigger.
 
 ## 4. Upgraded Components

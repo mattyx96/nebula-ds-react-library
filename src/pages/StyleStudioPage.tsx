@@ -119,7 +119,6 @@ const StylePreviewCard = (props: {
 
         <Checkbox
           size="S"
-          rounded="R"
           checked={telemetry}
           onCheckedChange={(checked) => setTelemetry(checked === true)}
           label="Live telemetry feed"

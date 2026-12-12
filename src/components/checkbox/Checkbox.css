@@ -109,44 +109,20 @@
 .nb-checkbox--size-s {
   width: 20px;
   height: 20px;
-  --nb-checkbox-radius: var(--nb-border-radius-20);
-  --nb-checkbox-radius-big: var(--nb-checkbox-border-radius-xs-big);
+  border-radius: var(--nb-border-radius-20);
   --nb-checkbox-cap-radius: var(--nb-border-radius-10);
 }
 
 .nb-checkbox--size-m {
   width: 24px;
   height: 24px;
-  --nb-checkbox-radius: var(--nb-border-radius-20);
-  --nb-checkbox-radius-big: var(--nb-checkbox-border-radius-md-big);
+  border-radius: var(--nb-border-radius-20);
   --nb-checkbox-cap-radius: var(--nb-border-radius-10);
 }
 
 .nb-checkbox--size-l {
   width: var(--nb-input-lg);
   height: var(--nb-input-lg);
-  --nb-checkbox-radius: var(--nb-border-radius-50);
-  --nb-checkbox-radius-big: var(--nb-checkbox-border-radius-lg-big);
+  border-radius: var(--nb-border-radius-50);
   --nb-checkbox-cap-radius: var(--nb-border-radius-20);
-}
-
-/* ---- Rounded corners (LCARS style — Default, R, or L) ---- */
-.nb-checkbox--rounded-default {
-  border-radius: var(--nb-checkbox-radius);
-}
-
-.nb-checkbox--rounded-r {
-  border-radius: var(--nb-checkbox-radius) var(--nb-checkbox-radius-big) var(--nb-checkbox-radius-big) var(--nb-checkbox-radius);
-}
-
-.nb-checkbox--rounded-r .nb-checkbox__cap {
-  border-radius: var(--nb-checkbox-cap-radius) var(--nb-checkbox-radius-big) var(--nb-checkbox-radius-big) var(--nb-checkbox-cap-radius);
-}
-
-.nb-checkbox--rounded-l {
-  border-radius: var(--nb-checkbox-radius-big) var(--nb-checkbox-radius) var(--nb-checkbox-radius) var(--nb-checkbox-radius-big);
-}
-
-.nb-checkbox--rounded-l .nb-checkbox__cap {
-  border-radius: var(--nb-checkbox-radius-big) var(--nb-checkbox-cap-radius) var(--nb-checkbox-cap-radius) var(--nb-checkbox-radius-big);
 }
