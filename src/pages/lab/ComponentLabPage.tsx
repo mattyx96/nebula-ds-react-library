@@ -18,6 +18,7 @@ import {
 } from '@heroicons/react/24/solid';
 import {Button} from '../../components/button/Button.tsx';
 import {IconButton} from '../../components/button/IconButton.tsx';
+import {Checkbox} from '../../components/checkbox/Checkbox.tsx';
 import {Horizon, type HorizonMode} from '../../components/horizon/Horizon.tsx';
 import {Input} from '../../components/input/Input.tsx';
 import {
@@ -26,6 +27,7 @@ import {
   type PanelActionItem,
   type PanelTitlePlacement,
 } from '../../components/panel/Panel.tsx';
+import {RadioGroup} from '../../components/radioGroup/RadioGroup.tsx';
 import {SegmentedControl} from '../../components/segmentedControl/SegmentedControl.tsx';
 import {Slider} from '../../components/slider/Slider.tsx';
 import {Switch} from '../../components/switch/Switch.tsx';
@@ -83,6 +85,9 @@ export const ComponentLabPage = () => {
   const [thrusterPower, setThrusterPower] = useState(75);
   const [commandVal, setCommandVal] = useState('SECTOR 001 // SOL');
   const [searchVal, setSearchVal] = useState('');
+  const [labCheckPrimary, setLabCheckPrimary] = useState<boolean | 'indeterminate'>(true);
+  const [labCheckMixed, setLabCheckMixed] = useState<boolean | 'indeterminate'>('indeterminate');
+  const [labRadioChannel, setLabRadioChannel] = useState<string | null>('impulse');
 
   // Horizon showcase state
   const [horizonMode, setHorizonMode] = useState<HorizonMode>('orbital');
@@ -231,7 +236,7 @@ export const ComponentLabPage = () => {
         </Text>
       </div>
 
-      {/* 01 · SCOOPED PANEL */}
+      {/* 01 · UNIFIED PANEL */}
       <section className="nb-lab__section">
         <div className="nb-lab__section-head">
           <div>
@@ -577,6 +582,31 @@ export const ComponentLabPage = () => {
                 {value: 'orbit', label: 'Orbit'},
               ]}
             />
+            <div className="nb-recipe-divider">
+              <div className="nb-recipe-fields">
+                <Checkbox
+                  label="Deflector interlock active"
+                  checked={labCheckPrimary}
+                  onCheckedChange={setLabCheckPrimary}
+                />
+                <Checkbox
+                  label="Auxiliary relays (tri-state)"
+                  checked={labCheckMixed}
+                  onCheckedChange={setLabCheckMixed}
+                />
+                <RadioGroup
+                  label="Drive channel"
+                  orientation="horizontal"
+                  items={[
+                    {value: 'dock', label: 'Dock'},
+                    {value: 'impulse', label: 'Impulse'},
+                    {value: 'warp', label: 'Warp'},
+                  ]}
+                  value={labRadioChannel}
+                  onValueChange={setLabRadioChannel}
+                />
+              </div>
+            </div>
           </Panel>
 
           <Panel

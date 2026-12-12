@@ -1,4 +1,6 @@
-/* Nebula Input — the standard text input, styled with Nebula tokens. */
+/* Nebula Input — crisp ceramic text field with calm backlit focus lift and
+ * optional LCARS stacked action pairing.
+ */
 
 .nb-input__wrapper {
   display: flex;
@@ -13,7 +15,7 @@
 /* ---- Label ---- */
 .nb-input__label {
   font-family: var(--nb-font-families-orbitron);
-  font-weight: var(--nb-font-weights-orbitron-3);
+  font-weight: var(--nb-font-weights-orbitron-2);
   font-size: var(--nb-font-size-2);
   line-height: var(--nb-line-heights-2);
   color: var(--nb-background-contrast-primary-500);
@@ -30,11 +32,11 @@
   font-family: var(--nb-font-families-roboto-mono);
   color: var(--nb-background-contrast-primary-500);
 
-  background-color: transparent;
+  background-color: var(--nb-paper-background-primary);
   border: var(--nb-border-1) solid var(--nb-background-accent-500);
   border-radius: var(--nb-button-border-radius-md-lg-default);
 
-  transition: background-color 120ms ease, box-shadow 120ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
 .nb-input::placeholder {
@@ -48,15 +50,15 @@
 }
 
 .nb-input:hover:not(:disabled):not(:focus) {
-  box-shadow: 0 0 0 var(--nb-border-0-5) var(--nb-background-accent-200);
+  border-color: var(--nb-background-contrast-primary-200);
 }
 
 .nb-input:focus-visible,
 .nb-input:focus {
   outline: 0;
-  background-color: var(--nb-input-background-color-focused);
-  border-color: transparent;
-  box-shadow: 0 0 0 var(--nb-border-1) var(--nb-input-color-focused);
+  background-color: var(--nb-background-primary);
+  border-color: var(--nb-primary-500);
+  box-shadow: 0 0 0 var(--nb-border-0-5) var(--nb-primary-500);
 }
 
 .nb-input:disabled {
@@ -68,12 +70,13 @@
 .nb-input--invalid:focus,
 .nb-input--invalid:focus-visible {
   border-color: var(--nb-input-color-error);
-  box-shadow: 0 0 0 var(--nb-border-1) var(--nb-input-color-error);
-  background-color: transparent;
+  box-shadow: 0 0 0 var(--nb-border-0-5) var(--nb-input-color-error);
+  background-color: var(--nb-background-primary);
 }
 
 /* ---- Variants ---- */
 .nb-input--outlined {
+  background-color: var(--nb-paper-background-primary);
   border: var(--nb-border-1) solid var(--nb-background-accent-500);
 }
 
@@ -82,15 +85,32 @@
   border: var(--nb-border-1) solid transparent;
 }
 
+.nb-input--filled:hover:not(:disabled):not(:focus) {
+  border-color: var(--nb-background-accent-200);
+}
+
 .nb-input--standard {
   background-color: var(--nb-background-secondary-default);
   border: var(--nb-border-1) solid var(--nb-background-accent-200);
 }
 
+.nb-input--standard:hover:not(:disabled):not(:focus) {
+  border-color: var(--nb-background-accent-500);
+}
+
 .nb-input--text {
+  background-color: transparent;
   border: var(--nb-border-1) solid transparent;
   border-bottom: var(--nb-border-1) solid var(--nb-background-accent-500);
   border-radius: 0;
+}
+
+.nb-input--text:focus,
+.nb-input--text:focus-visible {
+  background-color: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--nb-primary-500);
+  box-shadow: none;
 }
 
 /* ---- Sizes ---- */
@@ -170,26 +190,34 @@
   align-items: center;
   gap: var(--nb-2);
   padding: 0 var(--nb-3) 0 var(--nb-5);
-  background-color: var(--nb-background-primary);
-  box-shadow: 0 0 0 var(--nb-border-1) var(--nb-background-accent-500);
+  background-color: var(--nb-paper-background-primary);
+  border: var(--nb-border-1) solid var(--nb-background-accent-500);
   border-radius: var(--nb-button-border-radius-md-big) var(--nb-button-border-radius-md-lg-default)
     var(--nb-button-border-radius-md-lg-default) var(--nb-button-border-radius-md-big);
-  transition: box-shadow 140ms ease, background-color 140ms ease;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
 }
 
+/* Solo clearable input (without action) stays consistent with standard Input corners */
 .nb-input__well--solo {
-  border-radius: var(--nb-button-border-radius-md-big);
+  padding-left: var(--nb-4);
+  border-radius: var(--nb-button-border-radius-md-lg-default);
+}
+
+.nb-input__well:hover:not(.nb-input__well--disabled):not(:focus-within) {
+  border-color: var(--nb-background-contrast-primary-200);
 }
 
 .nb-input__well:focus-within {
-  box-shadow: 0 0 0 var(--nb-border-1) var(--nb-input-color-focused);
-  background-color: var(--nb-input-background-color-focused);
+  background-color: var(--nb-background-primary);
+  border-color: var(--nb-primary-500);
+  box-shadow: 0 0 0 var(--nb-border-0-5) var(--nb-primary-500);
 }
 
 .nb-input__well--invalid,
 .nb-input__well--invalid:focus-within {
-  box-shadow: 0 0 0 var(--nb-border-1) var(--nb-input-color-error);
-  background-color: transparent;
+  border-color: var(--nb-input-color-error);
+  box-shadow: 0 0 0 var(--nb-border-0-5) var(--nb-input-color-error);
+  background-color: var(--nb-background-primary);
 }
 
 .nb-input__well--disabled {

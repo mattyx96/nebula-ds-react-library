@@ -43,7 +43,12 @@ exports[`RadioGroup > renders a group label and all options 1`] = `
         data-ssr=""
         data-state="unchecked"
         id="radio-group:_r_0_:radio:control:apple"
-      />
+      >
+        <span
+          aria-hidden="true"
+          class="nb-radio__dot"
+        />
+      </span>
       <span
         class="nb-radio__label"
         data-orientation="vertical"
@@ -84,7 +89,12 @@ exports[`RadioGroup > renders a group label and all options 1`] = `
         data-ssr=""
         data-state="unchecked"
         id="radio-group:_r_0_:radio:control:orange"
-      />
+      >
+        <span
+          aria-hidden="true"
+          class="nb-radio__dot"
+        />
+      </span>
       <span
         class="nb-radio__label"
         data-orientation="vertical"
@@ -125,7 +135,12 @@ exports[`RadioGroup > renders a group label and all options 1`] = `
         data-ssr=""
         data-state="unchecked"
         id="radio-group:_r_0_:radio:control:mango"
-      />
+      >
+        <span
+          aria-hidden="true"
+          class="nb-radio__dot"
+        />
+      </span>
       <span
         class="nb-radio__label"
         data-orientation="vertical"

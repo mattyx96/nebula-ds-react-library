@@ -3,9 +3,12 @@ import * as checkbox from '@zag-js/checkbox';
 import {normalizeProps, useMachine} from '@zag-js/react';
 import {CheckIcon, MinusIcon} from '@heroicons/react/24/solid';
 import {clsxMerge} from '../../common/utils/classNameUtils';
+import {restoreNativeFocus} from '../../common/utils/restoreNativeFocus';
 import type {CheckboxRounded, CheckboxSize} from '../../variants/checkbox';
 import {checkboxVariants} from '../../variants/checkbox';
 import './Checkbox.css';
+
+restoreNativeFocus();
 
 export interface CheckboxProps extends Omit<ComponentPropsWithRef<'label'>, 'onChange' | 'defaultChecked'> {
   /** Label rendered next to the checkbox. */
@@ -33,8 +36,8 @@ export interface CheckboxProps extends Omit<ComponentPropsWithRef<'label'>, 'onC
 }
 
 /**
- * Checkbox built on @zag-js/checkbox with the Nebula LCARS styling
- * (one corner rounded) used across the design system.
+ * Nebula Checkbox — built on `@zag-js/checkbox` with molded ceramic hardware
+ * styling (recessed bezel framing an inset borderless ceramic cap).
  */
 export const Checkbox = (props: CheckboxProps) => {
   const {
@@ -78,16 +81,18 @@ export const Checkbox = (props: CheckboxProps) => {
       className={clsxMerge('nb-checkbox__root', className)}
     >
       <span {...api.getControlProps()} className={clsxMerge(checkboxVariants({size, rounded}))}>
-        {api.checked && (
-          <span {...api.getIndicatorProps()} className="nb-checkbox__indicator">
-            <CheckIcon/>
-          </span>
-        )}
-        {indeterminate && !api.checked && (
-          <span {...api.getIndicatorProps()} className="nb-checkbox__indicator">
-            <MinusIcon/>
-          </span>
-        )}
+        <span className="nb-checkbox__cap">
+          {api.checked && (
+            <span {...api.getIndicatorProps()} className="nb-checkbox__indicator">
+              <CheckIcon aria-hidden="true" />
+            </span>
+          )}
+          {indeterminate && !api.checked && (
+            <span {...api.getIndicatorProps()} className="nb-checkbox__indicator">
+              <MinusIcon aria-hidden="true" />
+            </span>
+          )}
+        </span>
       </span>
       {(label || labelContent) && (
         <span {...api.getLabelProps()} className={clsxMerge('nb-checkbox__label', labelClassName)}>

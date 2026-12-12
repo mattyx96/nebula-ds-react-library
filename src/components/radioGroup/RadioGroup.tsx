@@ -51,7 +51,8 @@ export interface RadioGroupProps extends Omit<ComponentPropsWithRef<'div'>, 'onC
 }
 
 /**
- * Radio group built on @zag-js/radio-group with Nebula LCARS styling.
+ * Radio group built on `@zag-js/radio-group` with molded circular hardware
+ * styling (recessed circular bezel + borderless ceramic inner thumb).
  */
 export const RadioGroup = (props: RadioGroupProps) => {
   const {
@@ -99,7 +100,6 @@ export const RadioGroup = (props: RadioGroupProps) => {
       )}
       <div className="nb-radio-group__items">
         {items.map((item) => {
-          const state = api.getItemState({value: item.value});
           return (
             <label
               key={item.value}
@@ -110,7 +110,7 @@ export const RadioGroup = (props: RadioGroupProps) => {
                 {...api.getItemControlProps({value: item.value})}
                 className={clsxMerge('nb-radio__control', radioItemVariants({size, rounded}))}
               >
-                {state.checked && <span className="nb-radio__dot"/>}
+                <span className="nb-radio__dot" aria-hidden="true"/>
               </span>
               {(item.label || item.labelContent) && (
                 <span {...api.getItemTextProps({value: item.value})} className="nb-radio__label">

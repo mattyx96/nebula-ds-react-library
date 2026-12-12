@@ -1,4 +1,4 @@
-/* Nebula RadioGroup — powered by @zag-js/radio-group, styled with Nebula tokens. */
+/* Nebula RadioGroup — powered by @zag-js/radio-group, molded circular hardware style. */
 
 .nb-radio-group {
   display: flex;
@@ -24,7 +24,7 @@
 
 .nb-radio-group__label {
   font-family: var(--nb-font-families-orbitron);
-  font-weight: var(--nb-font-weights-orbitron-3);
+  font-weight: var(--nb-font-weights-orbitron-2);
   font-size: var(--nb-font-size-2);
   line-height: var(--nb-line-heights-2);
   color: var(--nb-background-contrast-primary-500);
@@ -44,19 +44,23 @@
   cursor: not-allowed;
 }
 
-/* ---- Control (the box) ---- */
+/* ---- Control (recessed circular molded bezel) ---- */
 .nb-radio__control {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-
+  padding: 3px;
   flex-shrink: 0;
 
-  background-color: transparent;
+  background-color: var(--nb-background-secondary-default);
   border: var(--nb-border-1) solid var(--nb-background-accent-500);
-  border-radius: var(--nb-checkbox-border-radius-xs-default);
+  border-radius: var(--nb-border-radius-500);
 
-  transition: background-color 120ms ease, box-shadow 120ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 140ms ease;
+}
+
+.nb-radio__item:hover:not([data-disabled]) .nb-radio__control {
+  border-color: var(--nb-background-contrast-primary-500);
 }
 
 .nb-radio__control[data-focus-visible] {
@@ -69,17 +73,29 @@
   border-color: var(--nb-primary-500);
 }
 
+.nb-radio__control[data-invalid] {
+  border-color: var(--nb-input-color-error);
+}
+
 .nb-radio__item[data-disabled] .nb-radio__control {
   opacity: var(--nb-button-opacity-disabled);
 }
 
-/* Checked dot: uses the contrast color for content on the primary fill */
+/* Borderless inset ceramic thumb — muted when idle, crisp pure ceramic core when checked */
 .nb-radio__dot {
-  width: 50%;
-  height: 50%;
+  width: 100%;
+  height: 100%;
   display: block;
-  border-radius: var(--nb-checkbox-border-radius-default);
-  background-color: var(--nb-button-text-color-primary);
+  border-radius: var(--nb-border-radius-500);
+  background-color: var(--nb-paper-background-primary);
+  transform: scale(0.72);
+  opacity: 0.72;
+  transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease;
+}
+
+.nb-radio__control[data-state='checked'] .nb-radio__dot {
+  transform: scale(0.68);
+  opacity: 1;
 }
 
 /* ---- Label ---- */
@@ -105,29 +121,32 @@
 
 /* ---- Sizes ---- */
 .nb-radio--size-s {
-  width: var(--nb-input-sm);
-  height: var(--nb-input-sm);
-  --nb-radio-radius: var(--nb-checkbox-border-radius-xs-default);
-  --nb-radio-radius-big: var(--nb-checkbox-border-radius-xs-big);
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+  --nb-radio-radius: var(--nb-border-radius-20);
+  --nb-radio-radius-big: var(--nb-border-radius-500);
 }
 
 .nb-radio--size-m {
-  width: var(--nb-input-md);
-  height: var(--nb-input-md);
-  --nb-radio-radius: var(--nb-checkbox-border-radius-md-lg-default);
-  --nb-radio-radius-big: var(--nb-checkbox-border-radius-md-big);
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  --nb-radio-radius: var(--nb-border-radius-20);
+  --nb-radio-radius-big: var(--nb-border-radius-500);
 }
 
 .nb-radio--size-l {
   width: var(--nb-input-lg);
   height: var(--nb-input-lg);
-  --nb-radio-radius: var(--nb-checkbox-border-radius-md-lg-default);
-  --nb-radio-radius-big: var(--nb-checkbox-border-radius-lg-big);
+  padding: 4px;
+  --nb-radio-radius: var(--nb-border-radius-50);
+  --nb-radio-radius-big: var(--nb-border-radius-500);
 }
 
-/* ---- Rounded corners (LCARS style — one corner fully rounded) ---- */
+/* ---- Rounded corners (Default is true circular radio; R / L preserve LCARS overrides) ---- */
 .nb-radio--rounded-default {
-  border-radius: var(--nb-radio-radius);
+  border-radius: var(--nb-border-radius-500);
 }
 
 .nb-radio--rounded-r {
