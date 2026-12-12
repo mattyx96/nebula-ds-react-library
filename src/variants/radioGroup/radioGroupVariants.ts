@@ -28,10 +28,6 @@ export const radioItemVariants = cva(
         Default: 'nb-radio--rounded-default',
         R: 'nb-radio--rounded-r',
         L: 'nb-radio--rounded-l',
-        RTop: 'nb-radio--rounded-rtop',
-        RBottom: 'nb-radio--rounded-rbottom',
-        LTop: 'nb-radio--rounded-ltop',
-        LBottom: 'nb-radio--rounded-lbottom',
       },
     },
     defaultVariants: {

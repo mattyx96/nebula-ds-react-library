@@ -12,7 +12,6 @@ export type MenuContentVariants = VariantProps<typeof menuContentVariants>;
 
 export type MenuSize = NonNullable<MenuVariants['size']>;
 export type MenuAlign = 'start' | 'center' | 'end';
-export type MenuRound = NonNullable<MenuContentVariants['round']>;
 export type MenuOutline = NonNullable<MenuContentVariants['outline']>;
 export type MenuVariant = NonNullable<ButtonVariants['variant']>;
 export type MenuRounded = NonNullable<ButtonVariants['rounded']>;
@@ -20,12 +19,6 @@ export type MenuRounded = NonNullable<ButtonVariants['rounded']>;
 export const menuSizeVariants = buttonSizeVariants;
 export const menuVariantVariants = buttonVariantVariants;
 export const menuRoundedVariants = buttonRoundedVariants;
-
-export const menuRoundVariants = [
-  'lg',
-  'no',
-  'xs',
-] as const satisfies Omit<MenuContentVariants['round'], 'null' | 'undefined'>;
 
 export const menuOutlineVariants = [
   '700',

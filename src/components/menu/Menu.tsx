@@ -8,7 +8,6 @@ import {
   type MenuAlign,
   type MenuOutline,
   type MenuRounded,
-  type MenuRound,
   type MenuSize,
   type MenuVariant,
 } from '../../variants/menu';
@@ -30,6 +29,14 @@ export interface MenuProps extends MenuElementProps {
   trigger?: ReactNode;
   /** The trigger button label. */
   text?: string;
+  /** Icon rendered inside an icon-only `IconButton` trigger (requires `iconOnly`). */
+  icon?: ReactNode;
+  /** Render the trigger with full `IconButton` sizing & optical centering. */
+  iconOnly?: boolean;
+  /** Accessible label for the trigger button (required when `iconOnly` is true). */
+  triggerAriaLabel?: string;
+  /** Disables the menu trigger button. */
+  disabled?: boolean;
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
   /** Content rendered in the trigger indicator slot (e.g. a chevron). */
@@ -37,8 +44,6 @@ export interface MenuProps extends MenuElementProps {
   size?: MenuSize;
   variant?: MenuVariant;
   rounded?: MenuRounded;
-  /** Dropdown panel corner rounding (desktop only). */
-  round?: MenuRound;
   /** Dropdown panel outline tone (desktop only). */
   outline?: MenuOutline;
   /** Where the dropdown is placed relative to the trigger (desktop only). */
@@ -74,7 +79,7 @@ export interface MenuProps extends MenuElementProps {
    * - `sheet`: always the bottom sheet
    */
   mode?: MenuMode;
-  /** The breakpoint at which the menu switches to the bottom sheet (used when `mode="auto"`). Sheet below it, dropdown at/above it. */
+  /** The breakpoint at which the menu switches to the bottom sheet (used when `mode="auto"`). */
   breakpoint?: MenuBreakpoint;
   contentClassName?: string;
   itemClassName?: string;
@@ -86,13 +91,16 @@ export const Menu = (props: MenuProps) => {
     items,
     trigger,
     text,
+    icon,
+    iconOnly,
+    triggerAriaLabel,
+    disabled,
     leftIcon,
     rightIcon,
     indicator,
     size,
     variant,
     rounded,
-    round,
     outline,
     align,
     positioning,
@@ -128,6 +136,10 @@ export const Menu = (props: MenuProps) => {
     items,
     trigger,
     text,
+    icon,
+    iconOnly,
+    triggerAriaLabel,
+    disabled,
     leftIcon,
     rightIcon,
     indicator,
@@ -159,7 +171,6 @@ export const Menu = (props: MenuProps) => {
   return (
     <MenuDropdown
       {...commonProps}
-      round={round}
       outline={outline}
       align={align}
       positioning={positioning}

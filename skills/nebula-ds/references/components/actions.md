@@ -10,9 +10,11 @@
 - Variants (roles fixed): `filled` primary — **one per view/panel**;
   `standard` secondary/group default; `outlined` tertiary emphasis;
   `text` inline/quiet.
-- `size`: `S` / `M` (default) / `L`. `rounded`: `Default, R, L, RTop,
-  RBottom, LTop, LBottom` — the heavy corner points away from the structure
-  the button sits against.
+- `size`: `S` / `M` (default) / `L`. `rounded`: `Default, R, L` — the heavy
+  side points away from the structure the button sits against.
+- `menu`: optional `{ items, onSelect, align?, title?, ... }` turns any Button
+  into a responsive dropdown / mobile-sheet trigger while keeping all Button
+  variants, sizes, rounded caps, icons, and disabled state.
 - Label: `children` preferred; `text` is a string shorthand. Both render if
   both are passed (`text` first) — pick one.
 - Icons: `leftIcon` / `rightIcon` (any heroicons node; sized by `size`).
@@ -26,7 +28,7 @@
 <IconButton variant="standard" icon={<BellIcon width={16} height={16}/>} aria-label="Notifications"/>
 ```
 
-- `icon` required; same `variant`/`size`/`rounded` vocabulary as Button.
+- `icon` required; same `variant`/`size`/`rounded`/`menu` vocabulary as Button.
 - **Always `aria-label`** — an icon has no accessible name.
 - Rules inherit from Button: one `filled` icon action at most, `standard`
   for toolbars, corners paired with the frame edge.

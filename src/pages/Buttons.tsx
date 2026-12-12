@@ -17,14 +17,15 @@ export const Buttons = () => {
           Buttons & IconButtons
         </Text>
         <Text component="p" variant="body2" className="nb-demo-page-header__sub">
-          Fixed size-scaled typography (S 12px / M 14px / L 16px) and repaired RBottom/LBottom
-          corner compensation. Rule: one <code>filled</code> primary action per view or panel.
+          Size-scaled typography (S 12px / M 14px / L 16px), streamlined LCARS rounded vocabulary
+          (<code>Default</code>, <code>R</code>, <code>L</code>), and matched optical IconButton
+          compensation. Rule: one <code>filled</code> primary action per view or panel.
         </Text>
       </div>
 
       <Panel
-        outline="500"
-        round="xs"
+        surface="elevated"
+        outline="200"
         renderTitle={<Text component="h2" variant="header5">Hierarchy & Pairing (On-System)</Text>}
       >
         <div className="nb-demo-buttons__row">

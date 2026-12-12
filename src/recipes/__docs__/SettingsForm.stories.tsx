@@ -76,8 +76,8 @@ const SettingsForm = () => {
       }}
     >
       <Paper
-        round="lg"
-        outline="500"
+        surface="elevated"
+        outline="200"
         renderTitle={<Text component="h6" variant="header6">Preferences</Text>}
         renderActions={
           <div className="nb-recipe-row">

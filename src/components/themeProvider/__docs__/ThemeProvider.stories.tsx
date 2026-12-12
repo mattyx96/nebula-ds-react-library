@@ -57,7 +57,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const DemoCard = ({label}: {label: string}) => (
-  <Paper outline="500" round="xs" renderTitle={<Text variant="header6">{label}</Text>}>
+  <Paper surface="elevated" outline="500" renderTitle={<Text variant="header6">{label}</Text>}>
     <div className="nb-demo-block">
       <Text component="span" variant="body1">Themed content</Text>
     </div>

@@ -55,7 +55,7 @@ const AppShell = () => {
 
   return (
     <ScoopedPanel
-      tabTitle={<Text component="span" variant="header5">Ship status</Text>}
+      tabTitle={<Text component="span" variant="header5">Ship Status</Text>}
       badge={status[0]?.toUpperCase() ?? 'ACTIVE'}
       headerActions={
         <ScoopActionGroup
@@ -100,23 +100,29 @@ const AppShell = () => {
         </div>
       }
     >
-      <Panel
-        outline="500"
-        round="lg"
-        className="nb-demo-w-full"
-        renderTitle={<Text component="h6" variant="header6">Ship configuration</Text>}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gap: 'var(--nb-5)',
+        }}
       >
-        <div className="nb-recipe-fields">
+        <Panel surface="default" outline="200">
+          <Text component="h3" variant="header5">
+            Ship Configuration
+          </Text>
           <Input
             label="Ship name"
             placeholder="NCC-1701"
             isRequired
+            fullWidth
             value={name}
             onChange={(event) => setName(event.target.value)}
             errors={nameError}
           />
           <Select
-            label="Status"
+            label="Operational status"
+            variant="standard"
             placeholder="Pick a status"
             indicator={<ChevronDownIcon width={16} height={16}/>}
             items={[
@@ -127,6 +133,12 @@ const AppShell = () => {
             value={status}
             onValueChange={setStatus}
           />
+        </Panel>
+
+        <Panel surface="default" outline="200">
+          <Text component="h3" variant="header5">
+            Flight Systems
+          </Text>
           <SegmentedControl
             label="Propulsion mode"
             value={driveMode}
@@ -147,8 +159,8 @@ const AppShell = () => {
             Feedback pairs Flash (the whole-UI blink) with Toast (the orbital LCARS capsule) —
             trigger it from the footer bay.
           </Text>
-        </div>
-      </Panel>
+        </Panel>
+      </div>
     </ScoopedPanel>
   );
 };
@@ -156,9 +168,9 @@ const AppShell = () => {
 /**
  * Complete page recipe inside Nebula 2.0's `ScoopedPanel`.
  * Demonstrates provider order (ThemeProvider > FlashProvider > ToastProvider),
- * sculpted header/flank/footer bays with `ScoopActionGroup`, new tactile
- * hardware controls (`SegmentedControl`, `Switch`), and the Flash + Toast
- * feedback pair on submit.
+ * sculpted header/flank/footer bays with `ScoopActionGroup`, contrasting
+ * hierarchy `Panel` cards, tactile hardware controls (`SegmentedControl`,
+ * `Switch`), and the Flash + Toast feedback pair on submit.
  */
 export const AppShellExample = () => (
   <ThemeProvider theme="light" stylePreset="apollo-ceramic">

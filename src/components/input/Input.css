@@ -131,22 +131,6 @@
   border-radius: var(--nb-input-radius-big) var(--nb-input-radius) var(--nb-input-radius) var(--nb-input-radius-big);
 }
 
-.nb-input--rounded-rtop {
-  border-radius: var(--nb-input-radius) var(--nb-input-radius-big) var(--nb-input-radius) var(--nb-input-radius);
-}
-
-.nb-input--rounded-rbottom {
-  border-radius: var(--nb-input-radius) var(--nb-input-radius) var(--nb-input-radius-big) var(--nb-input-radius);
-}
-
-.nb-input--rounded-ltop {
-  border-radius: var(--nb-input-radius-big) var(--nb-input-radius) var(--nb-input-radius) var(--nb-input-radius);
-}
-
-.nb-input--rounded-lbottom {
-  border-radius: var(--nb-input-radius) var(--nb-input-radius) var(--nb-input-radius) var(--nb-input-radius-big);
-}
-
 .nb-input--text.nb-input--rounded-default {
   border-radius: 0;
 }

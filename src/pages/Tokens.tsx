@@ -25,8 +25,8 @@ export const TokensPage = () => {
           {Object.entries(containerValue).map(([tokenKey, tokenValue]) => (
             <Panel
               className="nb-demo-w-full"
+              surface="elevated"
               outline="200"
-              round="no"
               key={`${containerKey}-${tokenKey}`}
             >
               <div className="nb-demo-tokens__item">

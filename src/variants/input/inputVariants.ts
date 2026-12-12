@@ -19,10 +19,6 @@ export const inputVariants = cva(
         Default: 'nb-input--rounded-default',
         R: 'nb-input--rounded-r',
         L: 'nb-input--rounded-l',
-        RTop: 'nb-input--rounded-rtop',
-        RBottom: 'nb-input--rounded-rbottom',
-        LTop: 'nb-input--rounded-ltop',
-        LBottom: 'nb-input--rounded-lbottom',
       },
     },
     defaultVariants: {

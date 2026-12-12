@@ -85,7 +85,7 @@
   --nb-btn-compensation: var(--nb-button-spacing-lg-compensation);
 }
 
-/* Rounded corners (LCARS style — one corner fully rounded) */
+/* Rounded corners (LCARS style — Default, R, or L) */
 .nb-button--rounded-default {
   border-radius: var(--nb-btn-radius);
 }
@@ -96,24 +96,4 @@
 
 .nb-button--rounded-l {
   border-radius: var(--nb-btn-radius-big) var(--nb-btn-radius) var(--nb-btn-radius) var(--nb-btn-radius-big);
-}
-
-.nb-button--rounded-rtop {
-  border-radius: var(--nb-btn-radius) var(--nb-btn-radius-big) var(--nb-btn-radius) var(--nb-btn-radius);
-  padding-right: var(--nb-btn-compensation);
-}
-
-.nb-button--rounded-rbottom {
-  border-radius: var(--nb-btn-radius) var(--nb-btn-radius) var(--nb-btn-radius-big) var(--nb-btn-radius);
-  padding-right: var(--nb-btn-compensation);
-}
-
-.nb-button--rounded-ltop {
-  border-radius: var(--nb-btn-radius-big) var(--nb-btn-radius) var(--nb-btn-radius) var(--nb-btn-radius);
-  padding-left: var(--nb-btn-compensation);
-}
-
-.nb-button--rounded-lbottom {
-  border-radius: var(--nb-btn-radius) var(--nb-btn-radius) var(--nb-btn-radius) var(--nb-btn-radius-big);
-  padding-left: var(--nb-btn-compensation);
 }

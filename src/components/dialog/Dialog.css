@@ -67,12 +67,12 @@
 }
 
 .nb-dialog__title {
-  margin: 0;
-  font-family: var(--nb-font-families-orbitron);
-  font-weight: var(--nb-font-weights-orbitron-2);
-  font-size: var(--nb-font-size-4);
-  line-height: var(--nb-line-heights-3);
-  color: var(--nb-background-contrast-primary-500);
+  margin: 0 !important;
+  font-family: var(--nb-font-families-orbitron) !important;
+  font-weight: var(--nb-font-weights-orbitron-2) !important;
+  font-size: var(--nb-font-size-4) !important;
+  line-height: var(--nb-line-heights-3) !important;
+  color: var(--nb-background-contrast-primary-500) !important;
 }
 
 .nb-dialog__close {
@@ -88,15 +88,15 @@
 }
 
 .nb-dialog__description {
-  margin: 0;
-  font-family: var(--nb-font-families-roboto-mono);
-  font-size: var(--nb-font-size-3);
-  line-height: var(--nb-line-heights-5);
-  color: var(--nb-background-contrast-primary-200);
+  margin: 0 !important;
+  font-family: var(--nb-font-families-roboto-mono) !important;
+  font-size: var(--nb-font-size-3) !important;
+  line-height: var(--nb-line-heights-5) !important;
+  color: var(--nb-background-contrast-primary-200) !important;
 }
 
 [data-nb-theme='dark'] .nb-dialog__description {
-  color: color-mix(in oklab, var(--nb-background-contrast-primary-500) 80%, var(--nb-background-primary));
+  color: color-mix(in oklab, var(--nb-background-contrast-primary-500) 80%, var(--nb-background-primary)) !important;
 }
 
 @keyframes nb-dialog-fade-in {

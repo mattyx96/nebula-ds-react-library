@@ -191,7 +191,7 @@ describe('Menu', () => {
 
   it('applies the design system variant classes', () => {
     const {container} = render(
-      <Menu text="Actions" size="L" variant="outlined" round="lg" outline="200" align="end" items={items}/>
+      <Menu text="Actions" size="L" variant="outlined" outline="200" align="end" items={items}/>
     );
 
     const root = container.firstChild as HTMLElement;
@@ -204,7 +204,7 @@ describe('Menu', () => {
 
     const content = screen.getByRole('menu', {hidden: true});
     expect(content).toHaveClass(
-      clsxMerge(menuContentVariants({round: 'lg', outline: '200'}))
+      clsxMerge(menuContentVariants({outline: '200'}))
     );
   });
 });

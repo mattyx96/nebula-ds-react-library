@@ -1,53 +1,55 @@
-/* Nebula Panel (Paper) — plain CSS (was Tailwind utilities). */
+/* Nebula Panel — clean uniform-radius hierarchy container (like Telemetry Module). */
 
 .nb-panel {
   display: block;
 }
 
 .nb-panel__title {
-  padding-bottom: var(--nb-4);
+  padding-bottom: var(--nb-3);
 }
 
 .nb-panel__inner {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--nb-5);
+  gap: var(--nb-4);
   padding: var(--nb-5);
 
-  background-color: var(--nb-background-primary);
-  border: var(--nb-border-1) solid transparent;
+  border: var(--nb-border-0-5) solid var(--nb-background-accent-200);
   border-radius: var(--nb-border-radius-default);
 }
 
-.nb-panel--round-no {
-  border-bottom-left-radius: var(--nb-border-radius-default);
+/* Surface hierarchy layers */
+.nb-panel--surface-default {
+  background-color: var(--nb-background-primary);
 }
 
-.nb-panel--round-xs {
-  border-bottom-left-radius: var(--nb-paper-border-radius-md);
-  padding-bottom: var(--nb-6);
+.nb-panel--surface-subtle {
+  background-color: var(--nb-background-secondary-default);
 }
 
-.nb-panel--round-lg {
-  border-bottom-left-radius: var(--nb-paper-border-radius-big);
-  padding-bottom: var(--nb-7);
-  padding-inline-start: var(--nb-7);
+.nb-panel--surface-elevated {
+  background-color: var(--nb-paper-background-primary);
 }
 
+/* Outline weights */
 .nb-panel--outline-700 {
+  border-width: var(--nb-border-1);
   border-color: var(--nb-background-contrast-primary-200);
 }
 
 .nb-panel--outline-500 {
+  border-width: var(--nb-border-1);
   border-color: var(--nb-background-accent-500);
 }
 
 .nb-panel--outline-200 {
+  border-width: var(--nb-border-0-5);
   border-color: var(--nb-background-accent-200);
 }
 
 .nb-panel--outline-50 {
+  border-width: var(--nb-border-0-5);
   border-color: var(--nb-background-contrast-primary-50);
-  box-shadow: 0 1px 6px rgb(0 0 0 / 0.07);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.06);
 }

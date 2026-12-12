@@ -13,10 +13,6 @@ export const checkboxVariants = cva(
         Default: 'nb-checkbox--rounded-default',
         R: 'nb-checkbox--rounded-r',
         L: 'nb-checkbox--rounded-l',
-        RTop: 'nb-checkbox--rounded-rtop',
-        RBottom: 'nb-checkbox--rounded-rbottom',
-        LTop: 'nb-checkbox--rounded-ltop',
-        LBottom: 'nb-checkbox--rounded-lbottom',
       },
     },
     defaultVariants: {

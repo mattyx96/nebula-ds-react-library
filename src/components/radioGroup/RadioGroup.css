@@ -137,19 +137,3 @@
 .nb-radio--rounded-l {
   border-radius: var(--nb-radio-radius-big) var(--nb-radio-radius) var(--nb-radio-radius) var(--nb-radio-radius-big);
 }
-
-.nb-radio--rounded-rtop {
-  border-radius: var(--nb-radio-radius) var(--nb-radio-radius-big) var(--nb-radio-radius) var(--nb-radio-radius);
-}
-
-.nb-radio--rounded-rbottom {
-  border-radius: var(--nb-radio-radius) var(--nb-radio-radius) var(--nb-radio-radius-big) var(--nb-radio-radius);
-}
-
-.nb-radio--rounded-ltop {
-  border-radius: var(--nb-radio-radius-big) var(--nb-radio-radius) var(--nb-radio-radius) var(--nb-radio-radius);
-}
-
-.nb-radio--rounded-lbottom {
-  border-radius: var(--nb-radio-radius) var(--nb-radio-radius) var(--nb-radio-radius) var(--nb-radio-radius-big);
-}

@@ -1,7 +1,7 @@
 import React, {type ComponentPropsWithRef} from 'react';
 import {type VariantProps} from 'class-variance-authority';
 import {clsxMerge} from '../../common/utils/classNameUtils';
-import './Panel.css'
+import './Panel.css';
 import {panelVariants} from '../../variants/panel/paper';
 
 type DivElementProps = ComponentPropsWithRef<'div'>;
@@ -12,22 +12,22 @@ interface PanelPropsBase
 }
 
 export interface PanelProps extends PanelPropsBase {
-  /** Title block rendered above the panel body (use `<Text variant="header6">`). */
-  renderTitle?: React.ReactNode
-  /** Action block rendered below `children`, inside the panel. */
-  renderActions?: React.ReactNode
+  /** Optional title block rendered above the panel body (use `<Text variant="header6">`). */
+  renderTitle?: React.ReactNode;
+  /** Optional action block rendered below `children`, inside the panel. */
+  renderActions?: React.ReactNode;
   /** Extra classes for the inner panel surface (the outer wrapper takes `className`). */
-  panelClassName?: string
+  panelClassName?: string;
 }
 
 /**
- * The Nebula card: an optional title above, body content, optional actions
- * below. `outline` sets border strength (`50|200|500|700`), `round` sets the
- * bottom-left corner (`no|xs|lg`).
+ * Nebula Panel — a clean, uniform-radius surface container for structuring
+ * visual hierarchy inside pages and `ScoopedPanel` hulls.
  *
- * The inner surface swallows click events (`stopPropagation`) so a panel
- * inside a clickable container behaves as one unit; pass `onClick` for the
- * panel's own action.
+ * - `surface` (`'default' | 'subtle' | 'elevated'`) sets the background layer
+ *   so nested panels read clearly against their parent (`ScoopedPanel` or page).
+ * - `outline` (`'50' | '200' | '500' | '700'`) controls hairline / accent border
+ *   weight (defaults to `'200'`).
  */
 export const Panel = (props: PanelProps) => {
   const {
@@ -36,6 +36,9 @@ export const Panel = (props: PanelProps) => {
     renderTitle,
     panelClassName,
     className,
+    surface,
+    outline,
+    onClick,
     ...rest
   } = props;
 
@@ -49,14 +52,14 @@ export const Panel = (props: PanelProps) => {
       <div
         className={clsxMerge(
           panelVariants({
-            round: props.round,
-            outline: props.outline,
+            surface,
+            outline,
           }),
           panelClassName
         )}
         onClick={(event) => {
-          event.stopPropagation()
-          props.onClick?.(event)
+          event.stopPropagation();
+          onClick?.(event);
         }}
         {...rest}
       >
@@ -65,9 +68,9 @@ export const Panel = (props: PanelProps) => {
       </div>
     </div>
   );
-}
+};
 
-/** @deprecated Use `Panel` — the historical name kept as an alias until 1.0. */
+/** @deprecated Use `Panel` — historical alias. */
 export const Paper = Panel;
 
 /** @deprecated Use `PanelProps`. */

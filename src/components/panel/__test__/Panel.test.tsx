@@ -1,77 +1,53 @@
-import {render} from '@testing-library/react';
-import {describe, expect, it} from 'vitest';
-import {panelRoundVariants, panelOutlineVariants} from '../../../variants/panel'; // Adjust the import path as necessary
-import {Button} from '../../button/Button';
-import {Panel} from "../Panel.tsx";
+import {fireEvent, render, screen} from '@testing-library/react';
+import {describe, expect, it, vi} from 'vitest';
+import {Panel} from '../Panel.tsx';
+import {panelOutlineVariants, panelSurfaceVariants} from '../../../variants/panel';
 
-const actions = (
-  <div className="nb-demo-actions">
-    <Button className="nb-demo-w-full nb-demo-span-3" size="S" variant="standard" text="Cancel"/>
-    <Button className="nb-demo-w-full nb-demo-span-2" rounded="R" size="S" variant="filled" text="Do it"/>
-  </div>
-);
+describe('Panel', () => {
+  it('renders body, optional title, and optional actions', () => {
+    render(
+      <Panel
+        renderTitle={<span>Panel Title</span>}
+        renderActions={<button type="button">Action</button>}
+      >
+        <p>Panel Content</p>
+      </Panel>
+    );
 
-const title = (title = 'Title card') => (
-  <h6>{title}</h6>
-);
+    expect(screen.getByText('Panel Title')).toBeInTheDocument();
+    expect(screen.getByText('Panel Content')).toBeInTheDocument();
+    expect(screen.getByRole('button', {name: 'Action'})).toBeInTheDocument();
+  });
 
-const content = (content = 'Content here') => (
-  <div className="nb-demo-block">
-    <span>{content}</span>
-  </div>
-);
-
-describe("Panel", () => {
-  panelRoundVariants.forEach((round) => {
-    panelOutlineVariants.forEach((outline) => {
-
-      it(`renders correctly with round: ${round}, outline: ${outline}, with actions and title`, () => {
-        const {container} = render(
-          <Panel
-            key={`${round}-${outline}`}
-            className="nb-demo-panels__panel"
-            round={round}
-            outline={outline}
-            renderTitle={title(`${round}-${outline}`)}
-            renderActions={actions}
-          >
-            {content(`${round}-${outline}-actions & title`)}
+  it('applies every surface and outline variant cleanly', () => {
+    panelSurfaceVariants.forEach((surface) => {
+      panelOutlineVariants.forEach((outline) => {
+        const {container, unmount} = render(
+          <Panel surface={surface} outline={outline}>
+            <span>Specimen</span>
           </Panel>
         );
-
-        expect(container).toMatchSnapshot();
-      });
-
-      it(`renders correctly with round: ${round}, outline: ${outline}, with title only`, () => {
-        const {container} = render(
-          <Panel
-            key={`${round}-${outline}-no-actions`}
-            className="nb-demo-panels__panel"
-            round={round}
-            outline={outline}
-            renderTitle={title(`${round}-${outline}-no actions`)}
-          >
-            {content(`${round}-${outline}-title only`)}
-          </Panel>
-        );
-
-        expect(container).toMatchSnapshot();
-      });
-
-      it(`renders correctly with round: ${round}, outline: ${outline}, with content only`, () => {
-        const {container} = render(
-          <Panel
-            key={`${round}-${outline}-no`}
-            className="nb-demo-panels__panel"
-            round={round}
-            outline={outline}
-          >
-            {content(`${round}-${outline}-content only`)}
-          </Panel>
-        );
-
-        expect(container).toMatchSnapshot();
+        const inner = container.querySelector('.nb-panel__inner');
+        expect(inner).toHaveClass(`nb-panel--surface-${surface}`);
+        expect(inner).toHaveClass(`nb-panel--outline-${outline}`);
+        unmount();
       });
     });
+  });
+
+  it('stops click propagation on the inner surface while invoking onClick', () => {
+    const parentClick = vi.fn();
+    const panelClick = vi.fn();
+    render(
+      <div onClick={parentClick}>
+        <Panel onClick={panelClick}>
+          <span>Clickable</span>
+        </Panel>
+      </div>
+    );
+
+    fireEvent.click(screen.getByText('Clickable'));
+    expect(panelClick).toHaveBeenCalledTimes(1);
+    expect(parentClick).not.toHaveBeenCalled();
   });
 });

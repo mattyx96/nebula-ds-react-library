@@ -1,24 +1,18 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {Button} from '../../button/Button';
-import {Panel} from "../Panel.tsx";
-import {Text} from "../../typography/Typography";
-import {panelOutlineVariants, panelRoundVariants} from "../../../variants/panel";
+import {Panel} from '../Panel.tsx';
+import {Text} from '../../typography/Typography';
+import {panelOutlineVariants, panelSurfaceVariants} from '../../../variants/panel';
 
 const actions = (
   <div className="nb-demo-actions">
     <Button className="nb-demo-w-full nb-demo-span-3" size="S" variant="standard" text="Cancel"/>
-    <Button className="nb-demo-w-full nb-demo-span-2" rounded="R" size="S" variant="filled" text="Do it"/>
+    <Button className="nb-demo-w-full nb-demo-span-2" rounded="R" size="S" variant="filled" text="Confirm"/>
   </div>
 );
 
-const title = (title = 'Title card') => (
-  <Text component="h6" variant="header6">{title}</Text>
-);
-
-const content = (content = 'Content here') => (
-  <div className="nb-demo-block">
-    <Text component="span" variant="body1">{content}</Text>
-  </div>
+const title = (text = 'Module details') => (
+  <Text component="h6" variant="header6">{text}</Text>
 );
 
 const meta = {
@@ -26,144 +20,85 @@ const meta = {
   component: Panel,
   tags: ['autodocs', '!dev'],
   parameters: {
-    layout: 'centered',
+    layout: 'padded',
     docs: {
       description: {
         component: [
-          'The Nebula **card**: an optional title above, body content, optional actions below. Use it to group lightweight content; use `ScoopedPanel` for a whole page shell or action-docked surface.',
-          '`outline` (`50|200|500|700`) sets border strength, `round` (`no|xs|lg`) the bottom-left corner. Give the title as `<Text component="h6" variant="header6">`.',
-          'The inner surface swallows click events (`stopPropagation`) so a panel inside a clickable container acts as one unit — pass `onClick` for the panel\'s own action.',
-          'Historical name: the component was renamed from `Paper` to `Panel`; `Paper` remains a deprecated alias.',
+          'The Nebula **hierarchy surface**: a clean, uniform-radius container used to group nested content inside pages or `ScoopedPanel` hulls (without oversized bottom-left rounding).',
+          '`surface` (`default | subtle | elevated`) establishes visual layering against parent surfaces; `outline` (`50 | 200 | 500 | 700`) adjusts hairline/accent border strength.',
+          'Historical name: `Paper` remains exported as a deprecated alias.',
         ].join('\n\n'),
       },
     },
   },
   argTypes: {
-    round: {
+    surface: {
       control: {type: 'inline-radio'},
-      options: panelRoundVariants,
-      table: {
-        defaultValue: {
-          summary: 'Default',
-        },
-      },
+      options: panelSurfaceVariants,
+      table: {defaultValue: {summary: 'default'}},
     },
     outline: {
       control: {type: 'inline-radio'},
       options: panelOutlineVariants,
-      table: {
-        defaultValue: {
-          summary: 'None',
-        },
-      },
+      table: {defaultValue: {summary: '200'}},
     },
-    children: {
-      control: {disable: true},
-      table: {
-        type: {
-          summary: 'ReactReactNode',
-        },
-      },
-    },
-    renderTitle: {
-      control: {type: 'inline-radio'},
-      options: ['on', 'off'],
-      table: {
-        defaultValue: {
-          summary: 'None',
-        },
-      },
-    },
-    renderActions: {
-      control: {type: 'inline-radio'},
-      options: ['on', 'off'],
-      table: {
-        defaultValue: {
-          summary: 'None',
-        },
-      },
-    },
+    children: {control: {disable: true}},
+    renderTitle: {control: {disable: true}},
+    renderActions: {control: {disable: true}},
   },
   args: {
-    round: 'lg',
-    outline: '500',
-    children: content('Default Content'),
-    renderTitle: 'on',
-    renderActions: 'on',
+    surface: 'subtle',
+    outline: '200',
+    children: null,
   },
 } satisfies Meta<typeof Panel>;
 
 export default meta;
-
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: (args) => (
-    <Panel
-      {...args}
-      renderTitle={args.renderTitle === 'on' && title(`Title card`)}
-      renderActions={args.renderActions === 'on' && actions}
-    >
-      {content(`Default-content`)}
+    <Panel {...args} renderTitle={title('Telemetry Module')} renderActions={actions}>
+      <Text component="p" variant="body2">
+        Uniform-radius hierarchy panel designed to nest cleanly inside pages and ScoopedPanel hulls.
+      </Text>
     </Panel>
   ),
-  args: {
-    round: 'lg',
-    outline: '500',
-    children: content('Default Content'),
-  },
 };
 
-export const WithActionsAndTitle: Story = {
+export const SurfaceHierarchy: Story = {
   render: () => (
     <div className="nb-demo-row--lg">
-      {panelRoundVariants.map((round) =>
-        panelOutlineVariants.map((outline) => (
-          <Panel
-            key={`${round}-${outline}`}
-            round={round}
-            outline={outline}
-            renderTitle={title(`${round}-${outline}`)}
-            renderActions={actions}
-          >
-            {content(`${round}-${outline}-actions & title`)}
-          </Panel>
-        ))
-      )}
+      {panelSurfaceVariants.map((surface) => (
+        <Panel
+          key={surface}
+          surface={surface}
+          outline="200"
+          renderTitle={title(`surface="${surface}"`)}
+        >
+          <Text component="p" variant="body3">
+            Layered background contrast for grouping nested controls.
+          </Text>
+        </Panel>
+      ))}
     </div>
   ),
 };
 
-export const WithTitleOnly: Story = {
+export const OutlineMatrix: Story = {
   render: () => (
     <div className="nb-demo-row--lg">
-      {panelRoundVariants.map((round) =>
+      {panelSurfaceVariants.map((surface) =>
         panelOutlineVariants.map((outline) => (
           <Panel
-            key={`${round}-${outline}-no-actions`}
-            round={round}
+            key={`${surface}-${outline}`}
+            surface={surface}
             outline={outline}
-            renderTitle={title(`${round}-${outline}-no actions`)}
+            renderTitle={title(`${surface} · outline=${outline}`)}
           >
-            {content(`${round}-${outline}-title only`)}
-          </Panel>
-        ))
-      )}
-    </div>
-  ),
-};
-
-export const WithContentOnly: Story = {
-  render: () => (
-    <div className="nb-demo-row--lg">
-      {panelRoundVariants.map((round) =>
-        panelOutlineVariants.map((outline) => (
-          <Panel
-            key={`${round}-${outline}-no`}
-            round={round}
-            outline={outline}
-          >
-            {content(`${round}-${outline}-content only`)}
+            <Text component="p" variant="body3">
+              Hierarchy container specimen.
+            </Text>
           </Panel>
         ))
       )}

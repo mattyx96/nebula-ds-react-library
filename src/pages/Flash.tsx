@@ -59,8 +59,8 @@ export const FlashPage = () => {
         </Text>
         <div className="nb-demo-flash__form">
           <Panel
-            outline="500"
-            round="xs"
+            surface="elevated"
+            outline="200"
             renderTitle={<Text component="h3" variant="header6">Submit telemetry</Text>}
             renderActions={
               <div className="nb-recipe-actions">

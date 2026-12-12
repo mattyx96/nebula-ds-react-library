@@ -21,9 +21,5 @@ export const buttonSizeVariants = ['L', 'M', 'S'] as const satisfies Omit<Button
 export const buttonRoundedVariants = [
   'Default',
   'R',
-  'RTop',
-  'RBottom',
   'L',
-  'LTop',
-  'LBottom',
 ] as const satisfies Omit<ButtonVariants['rounded'], 'null' | 'undefined'>;

@@ -219,7 +219,7 @@ export default function App() {
                 key={entry.id}
                 variant={active ? 'outlined' : 'text'}
                 size="S"
-                rounded={active ? 'RTop' : 'Default'}
+                rounded={active ? 'R' : 'Default'}
                 aria-current={active ? 'page' : undefined}
                 onClick={() => {
                   setPage(entry.id);

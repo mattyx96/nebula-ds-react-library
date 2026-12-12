@@ -159,4 +159,29 @@ describe('Button', () => {
 
     expect(handleClick).not.toHaveBeenCalled();
   });
+
+  it('acts as a responsive Menu trigger when menu prop is passed', async () => {
+    const onSelect = vi.fn();
+    const {getByRole, findByRole} = render(
+      <Button
+        variant="outlined"
+        size="S"
+        rounded="R"
+        text="Actions"
+        menu={{
+          mode: 'menu',
+          items: [
+            {value: 'edit', text: 'Edit'},
+            {value: 'delete', text: 'Delete'},
+          ],
+          onSelect,
+        }}
+      />
+    );
+
+    const trigger = getByRole('button', {name: 'Actions'});
+    expect(trigger).toHaveClass('nb-button--outlined', 'nb-button--size-s', 'nb-button--rounded-r');
+    fireEvent.click(trigger);
+    expect(await findByRole('menuitem', {name: 'Edit'})).toBeInTheDocument();
+  });
 });

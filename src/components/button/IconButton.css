@@ -62,14 +62,10 @@
 }
 
 /* Icon centering compensation when one side is fully rounded */
-.nb-icon-button.nb-button--rounded-r .nb-icon-button__icon,
-.nb-icon-button.nb-button--rounded-rtop .nb-icon-button__icon,
-.nb-icon-button.nb-button--rounded-rbottom .nb-icon-button__icon {
+.nb-icon-button.nb-button--rounded-r .nb-icon-button__icon {
   transform: translateX(calc(var(--nb-btn-comp) - var(--nb-btn-hdef) + var(--nb-btn-tweak)));
 }
 
-.nb-icon-button.nb-button--rounded-l .nb-icon-button__icon,
-.nb-icon-button.nb-button--rounded-ltop .nb-icon-button__icon,
-.nb-icon-button.nb-button--rounded-lbottom .nb-icon-button__icon {
+.nb-icon-button.nb-button--rounded-l .nb-icon-button__icon {
   transform: translateX(calc(var(--nb-btn-hdef) - var(--nb-btn-comp) - var(--nb-btn-tweak)));
 }

@@ -10,7 +10,6 @@ import {EllipsisHorizontalIcon, EllipsisVerticalIcon} from '@heroicons/react/24/
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import {Button} from '../button/Button.tsx';
 import {IconButton} from '../button/IconButton.tsx';
-import {Menu} from '../menu/Menu.tsx';
 import type {MenuItem} from '../../common/types';
 import './ScoopedPanel.css';
 
@@ -28,7 +27,7 @@ export interface ScoopActionItem {
   /** Nebula button emphasis variant. */
   variant?: 'filled' | 'outlined' | 'standard' | 'text';
   /** Explicit rounded corner override (used on vertical stacks; horizontal stacks enforce pill/half-pill rules). */
-  rounded?: 'Default' | 'R' | 'L' | 'RTop' | 'RBottom' | 'LTop' | 'LBottom';
+  rounded?: 'Default' | 'R' | 'L';
   /** Render as an `IconButton` when an icon is provided. */
   iconOnly?: boolean;
   /** Click handler invoked directly or via the responsive overflow menu. */
@@ -127,25 +126,24 @@ export const ScoopActionGroup = (props: ScoopActionGroupProps) => {
       : resolveHorizontalRounded(overflowBefore ? 0 : totalHorizontalSlots - 1);
 
   const overflowMenu = hasOverflow ? (
-    <Menu
+    <IconButton
       size="S"
       variant="standard"
       rounded={overflowRounded}
-      align="end"
-      title={overflowTitle}
-      ariaLabel={overflowLabel}
-      triggerClassName="nb-scoop-action-group__more"
-      trigger={
-        <>
-          {orientation === 'vertical' ? (
-            <EllipsisVerticalIcon width={18} height={18} aria-hidden="true"/>
-          ) : (
-            <EllipsisHorizontalIcon width={18} height={18} aria-hidden="true"/>
-          )}
-          <span className="nb-scoop-action-group__sr-only">{overflowLabel}</span>
-        </>
+      icon={
+        orientation === 'vertical' ? (
+          <EllipsisVerticalIcon aria-hidden="true"/>
+        ) : (
+          <EllipsisHorizontalIcon aria-hidden="true"/>
+        )
       }
-      items={menuItems}
+      aria-label={overflowLabel}
+      menu={{
+        items: menuItems,
+        align: 'end',
+        title: overflowTitle,
+        ariaLabel: overflowLabel,
+      }}
     />
   ) : null;
 

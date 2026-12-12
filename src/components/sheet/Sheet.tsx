@@ -5,7 +5,12 @@ import {clsxMerge} from '../../common/utils/classNameUtils';
 import {restoreNativeFocus} from '../../common/utils/restoreNativeFocus';
 import type {MenuItem} from '../../common/types';
 import {Icon} from '../icon/Icon.tsx';
+import {useTheme} from '../themeProvider/themeContext.ts';
 import {buttonVariants} from '../../variants';
+import {
+  buttonIconIconVariants,
+  iconButtonVariantsExtendsButton,
+} from '../../variants/button/iconButtonVariants.ts';
 import {
   type MenuRounded,
   type MenuSize,
@@ -25,6 +30,14 @@ export interface SheetProps extends SheetElementProps {
   trigger?: ReactNode;
   /** The trigger button label. */
   text?: string;
+  /** Icon rendered inside an icon-only `IconButton` trigger (requires `iconOnly`). */
+  icon?: ReactNode;
+  /** Render the trigger with full `IconButton` sizing & optical centering. */
+  iconOnly?: boolean;
+  /** Accessible label for the trigger button (required when `iconOnly` is true). */
+  triggerAriaLabel?: string;
+  /** Disables the sheet trigger button. */
+  disabled?: boolean;
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
   /** Content rendered in the trigger indicator slot (e.g. a chevron). */
@@ -89,6 +102,10 @@ export const Sheet = (props: SheetProps) => {
     items,
     trigger,
     text,
+    icon,
+    iconOnly,
+    triggerAriaLabel,
+    disabled,
     leftIcon,
     rightIcon,
     indicator,
@@ -108,6 +125,8 @@ export const Sheet = (props: SheetProps) => {
     triggerClassName,
     ...rest
   } = props;
+
+  const {theme, stylePreset} = useTheme();
 
   // Defensive: keep `HTMLElement.prototype.focus` readable in Storybook (see Menu).
   restoreNativeFocus();
@@ -133,6 +152,8 @@ export const Sheet = (props: SheetProps) => {
     if (closeOnSelect !== false) api.setOpen(false);
   };
 
+  const isIconTrigger = Boolean(iconOnly && icon);
+
   return (
     <div
       className={clsxMerge(
@@ -144,22 +165,35 @@ export const Sheet = (props: SheetProps) => {
     >
       <button
         {...api.getTriggerProps()}
+        disabled={disabled}
+        aria-label={triggerAriaLabel}
         className={clsxMerge(
           buttonVariants({size, variant, rounded}),
+          isIconTrigger && iconButtonVariantsExtendsButton({size}),
           'nb-sheet__trigger',
           triggerClassName
         )}
       >
-        {Boolean(leftIcon) && <Icon size={size}>{leftIcon}</Icon>}
-        {Boolean(text) && text}
-        {Boolean(trigger) && trigger}
-        {Boolean(indicator) && (
-          <span className="nb-sheet__indicator">{indicator}</span>
+        {isIconTrigger ? (
+          <div className={clsxMerge(buttonIconIconVariants({size, rounded}))}>
+            {icon}
+          </div>
+        ) : (
+          <>
+            {Boolean(leftIcon) && <Icon size={size}>{leftIcon}</Icon>}
+            {Boolean(text) && text}
+            {Boolean(trigger) && trigger}
+            {Boolean(indicator) && (
+              <span className="nb-sheet__indicator">{indicator}</span>
+            )}
+            {Boolean(rightIcon) && <Icon size={size}>{rightIcon}</Icon>}
+          </>
         )}
-        {Boolean(rightIcon) && <Icon size={size}>{rightIcon}</Icon>}
       </button>
       <Portal>
         <div
+          data-nb-theme={theme}
+          data-nb-style={stylePreset}
           {...api.getPositionerProps()}
           className={clsxMerge(
             'nb-sheet__positioner',

@@ -106,19 +106,3 @@
 .nb-checkbox--rounded-l {
   border-radius: var(--nb-checkbox-radius-big) var(--nb-checkbox-radius) var(--nb-checkbox-radius) var(--nb-checkbox-radius-big);
 }
-
-.nb-checkbox--rounded-rtop {
-  border-radius: var(--nb-checkbox-radius) var(--nb-checkbox-radius-big) var(--nb-checkbox-radius) var(--nb-checkbox-radius);
-}
-
-.nb-checkbox--rounded-rbottom {
-  border-radius: var(--nb-checkbox-radius) var(--nb-checkbox-radius) var(--nb-checkbox-radius-big) var(--nb-checkbox-radius);
-}
-
-.nb-checkbox--rounded-ltop {
-  border-radius: var(--nb-checkbox-radius-big) var(--nb-checkbox-radius) var(--nb-checkbox-radius) var(--nb-checkbox-radius);
-}
-
-.nb-checkbox--rounded-lbottom {
-  border-radius: var(--nb-checkbox-radius) var(--nb-checkbox-radius) var(--nb-checkbox-radius) var(--nb-checkbox-radius-big);
-}

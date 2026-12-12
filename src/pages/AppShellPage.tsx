@@ -20,9 +20,8 @@ import {useFlash} from '../components/flash/flashContext.ts';
 import {useToast} from '../components/toast/toastContext.ts';
 
 /**
- * Dev-app App Shell page built on Nebula 2.0's `ScoopedPanel` and tactile
- * hardware controls, inheriting the root ThemeProvider, FlashProvider, and
- * ToastProvider.
+ * Dev-app App Shell page built on Nebula 2.0's `ScoopedPanel`, uniform-radius
+ * hierarchy `Panel` surfaces, and tactile hardware controls.
  */
 export const AppShellPage = () => {
   const {theme, setTheme} = useTheme();
@@ -54,7 +53,7 @@ export const AppShellPage = () => {
 
   return (
     <ScoopedPanel
-      tabTitle={<Text component="span" variant="header5">Ship status</Text>}
+      tabTitle={<Text component="span" variant="header5">Ship Status</Text>}
       badge={status[0]?.toUpperCase() ?? 'ACTIVE'}
       headerActions={
         <ScoopActionGroup
@@ -110,23 +109,26 @@ export const AppShellPage = () => {
         </div>
       }
     >
-      <Panel
-        outline="500"
-        round="lg"
-        className="nb-demo-w-full"
-        renderTitle={<Text component="h2" variant="header6">Ship configuration</Text>}
-      >
-        <div className="nb-recipe-fields">
+      <div className="nb-lab__grid-2">
+        <Panel surface="default" outline="200">
+          <Text component="span" variant="caption" className="nb-lab__eyebrow">
+            REGISTRY · IDENTIFICATION
+          </Text>
+          <Text component="h2" variant="header4">
+            Ship Configuration
+          </Text>
           <Input
             label="Ship name"
             placeholder="NCC-1701"
             isRequired
+            fullWidth
             value={name}
             onChange={(event) => setName(event.target.value)}
             errors={nameError}
           />
           <Select
-            label="Status"
+            label="Operational status"
+            variant="standard"
             placeholder="Pick a status"
             indicator={<ChevronDownIcon width={16} height={16}/>}
             items={[
@@ -137,6 +139,15 @@ export const AppShellPage = () => {
             value={status}
             onValueChange={setStatus}
           />
+        </Panel>
+
+        <Panel surface="default" outline="200">
+          <Text component="span" variant="caption" className="nb-lab__eyebrow">
+            PROPULSION · DEFENSE
+          </Text>
+          <Text component="h2" variant="header4">
+            Flight Systems
+          </Text>
           <SegmentedControl
             label="Propulsion mode"
             value={driveMode}
@@ -153,13 +164,12 @@ export const AppShellPage = () => {
             checked={shields}
             onCheckedChange={setShields}
           />
-          <Text component="p" variant="body3">
-            Feedback pairs Flash (the whole-UI blink) with Toast (the orbital LCARS capsule) — clear
-            the ship name and click Save changes to test error feedback, or keep it filled for
-            success.
+          <Text component="p" variant="body3" className="nb-app__brand-sub">
+            Clear the ship name and click Save changes to verify paired Flash + orbital Toast
+            validation feedback.
           </Text>
-        </div>
-      </Panel>
+        </Panel>
+      </div>
     </ScoopedPanel>
   );
 };

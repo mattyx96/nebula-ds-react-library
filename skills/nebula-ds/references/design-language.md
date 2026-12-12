@@ -14,18 +14,11 @@ The full authority is the repo's [`docs/DESIGN_LANGUAGE.md`](../../../docs/DESIG
 
 ## The LCARS corner
 
-One heavy corner per element, pointing **away** from the structure the
-element sits against:
+Three streamlined shapes — `Default`, `R`, and `L` (`RTop`/`RBottom`/`LTop`/`LBottom` were removed in 2.0):
 
 ```
-Default  ┌────┐   R      ┌────╮   RTop    ┌────╮
-         └────┘          └────╯           └────┘
-
-L        ╭────┐   RBottom ┌────┐  LTop    ╭────┐
-         ╰────┘           └────╯          ╰────┘
-
-LBottom  ┌────┐
-         ╰────┘
+Default  ┌────┐   R      ┌────╮   L      ╭────┐
+         └────┘          └────╯          ╰────┘
 ```
 
 - **Horizontal button stacking**: adjacent buttons in a row form either a full
@@ -34,9 +27,7 @@ LBottom  ┌────┐
   inward into a sibling (`> - -`, `- > -`, or `> > >` are non-compliant).
 - Footer rows: place secondary actions flat (`Default`) on the left and the
   primary `filled` action on the far right with `rounded="R"` (`- - >`, or
-  `< - >`); an `inverse` frame flips it to the `L*` family (`< - -`).
-- `RTop`/`RBottom`/`LTop`/`LBottom` add compensation padding that shifts the
-  label away from the fat corner — don't fight it with extra padding.
+  `< - >`).
 
 ## Typography
 

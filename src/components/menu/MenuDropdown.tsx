@@ -8,12 +8,15 @@ import type {MenuItem} from '../../common/types';
 import {Icon} from '../icon/Icon.tsx';
 import {buttonVariants} from '../../variants';
 import {
+  buttonIconIconVariants,
+  iconButtonVariantsExtendsButton,
+} from '../../variants/button/iconButtonVariants.ts';
+import {
   menuContentVariants,
   menuVariants,
   type MenuAlign,
   type MenuOutline,
   type MenuRounded,
-  type MenuRound,
   type MenuSize,
   type MenuVariant,
   type MenuVariants,
@@ -39,6 +42,14 @@ export interface MenuDropdownProps extends MenuPropsBase {
   trigger?: ReactNode;
   /** The trigger button label. */
   text?: string;
+  /** Icon rendered inside an icon-only `IconButton` trigger (requires `iconOnly`). */
+  icon?: ReactNode;
+  /** Render the trigger with full `IconButton` sizing & optical centering. */
+  iconOnly?: boolean;
+  /** Accessible label for the trigger button (required when `iconOnly` is true). */
+  triggerAriaLabel?: string;
+  /** Disables the menu trigger button. */
+  disabled?: boolean;
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
   /** Content rendered in the trigger indicator slot (e.g. a chevron). */
@@ -46,7 +57,6 @@ export interface MenuDropdownProps extends MenuPropsBase {
   size?: MenuSize;
   variant?: MenuVariant;
   rounded?: MenuRounded;
-  round?: MenuRound;
   outline?: MenuOutline;
   /** Where the dropdown is placed relative to the trigger. */
   align?: MenuAlign;
@@ -139,13 +149,16 @@ export const MenuDropdown = (props: MenuDropdownProps) => {
     items,
     trigger,
     text,
+    icon,
+    iconOnly,
+    triggerAriaLabel,
+    disabled,
     leftIcon,
     rightIcon,
     indicator,
     size,
     variant,
     rounded,
-    round,
     outline,
     align,
     positioning,
@@ -184,33 +197,44 @@ export const MenuDropdown = (props: MenuDropdownProps) => {
   });
 
   const api = menu.connect(service, normalizeProps);
-
   const triggerProps = api.getTriggerProps();
+  const isIconTrigger = Boolean(iconOnly && icon);
 
   return (
     <div className={clsxMerge('nb-menu', menuVariants({size}), className)} {...rest}>
       <button
         {...triggerProps}
+        disabled={disabled}
+        aria-label={triggerAriaLabel}
         className={clsxMerge(
           buttonVariants({size, variant, rounded}),
+          isIconTrigger && iconButtonVariantsExtendsButton({size}),
           'nb-menu__trigger',
           triggerClassName
         )}
       >
-        {Boolean(leftIcon) && <Icon size={size}>{leftIcon}</Icon>}
-        {Boolean(text) && text}
-        {Boolean(trigger) && trigger}
-        {Boolean(indicator) && (
-          <span {...api.getIndicatorProps()} className="nb-menu__indicator">
-            {indicator}
-          </span>
+        {isIconTrigger ? (
+          <div className={clsxMerge(buttonIconIconVariants({size, rounded}))}>
+            {icon}
+          </div>
+        ) : (
+          <>
+            {Boolean(leftIcon) && <Icon size={size}>{leftIcon}</Icon>}
+            {Boolean(text) && text}
+            {Boolean(trigger) && trigger}
+            {Boolean(indicator) && (
+              <span {...api.getIndicatorProps()} className="nb-menu__indicator">
+                {indicator}
+              </span>
+            )}
+            {Boolean(rightIcon) && <Icon size={size}>{rightIcon}</Icon>}
+          </>
         )}
-        {Boolean(rightIcon) && <Icon size={size}>{rightIcon}</Icon>}
       </button>
       <div {...api.getPositionerProps()} className="nb-menu__positioner">
         <ul
           {...api.getContentProps()}
-          className={clsxMerge(menuContentVariants({round, outline}), contentClassName)}
+          className={clsxMerge(menuContentVariants({outline}), contentClassName)}
         >
           {items.map((item) => (
             <MenuRow

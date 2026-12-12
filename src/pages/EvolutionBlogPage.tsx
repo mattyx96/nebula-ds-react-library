@@ -284,8 +284,8 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
 
         <div className="nb-blog__compare">
           <Panel
-            outline="500"
-            round="xs"
+            surface="subtle"
+            outline="200"
             renderTitle={<Text component="span" variant="header6">Full Pill (&lt; - - &gt;)</Text>}
           >
             <div className="nb-blog__stack-demo">
@@ -296,8 +296,8 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
           </Panel>
 
           <Panel
-            outline="500"
-            round="xs"
+            surface="subtle"
+            outline="200"
             renderTitle={<Text component="span" variant="header6">Half-Pill (- - &gt;)</Text>}
           >
             <div className="nb-blog__stack-demo">

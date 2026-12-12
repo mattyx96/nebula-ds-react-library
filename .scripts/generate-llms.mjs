@@ -25,8 +25,8 @@ const RAW = 'https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/
 
 /** [name, group, source path, one-line description, storybook docs id] */
 const COMPONENTS = [
-  ['Button', 'actions', 'src/components/button/Button.tsx', 'Action button; variant roles: filled=primary (one per view), standard=secondary, outlined=tertiary, text=inline.', 'components-button--docs'],
-  ['IconButton', 'actions', 'src/components/button/IconButton.tsx', 'Icon-only button; requires icon + aria-label.', 'components-iconbutton--docs'],
+  ['Button', 'actions', 'src/components/button/Button.tsx', 'Action button; variant roles: filled=primary (one per view), standard=secondary, outlined=tertiary, text=inline; supports optional menu prop for dropdown/sheet triggers.', 'components-button--docs'],
+  ['IconButton', 'actions', 'src/components/button/IconButton.tsx', 'Icon-only button; requires icon + aria-label; supports optional menu prop.', 'components-iconbutton--docs'],
   ['Icon', 'actions', 'src/components/icon/Icon.tsx', 'Icon sizing wrapper (S/M/L).', null],
   ['Text', 'typography', 'src/components/typography/Typography.tsx', 'Typography: Orbitron display/header roles, Roboto Mono body roles; component tag and visual variant are independent.', 'foundations-typography--docs'],
   ['Input', 'forms', 'src/components/input/Input.tsx', 'Labeled field with helperText, errors list, optional clearable toggle, and LCARS stacked action end-cap.', 'components-input--docs'],
@@ -42,7 +42,7 @@ const COMPONENTS = [
   ['ToastProvider / Toaster / useToast / createToastStore', 'feedback', 'src/components/toast/Toast.tsx', 'Two-segment LCARS orbital capsule + Nebula IconButton toasts via useToast().', 'components-toast--docs'],
   ['FlashProvider / useFlash', 'feedback', 'src/components/flash/FlashProvider.tsx', "Whole-UI blink: flash('error'|'success', {repeats, duration}).", 'components-flash--docs'],
   ['ScoopedPanel / ScoopActionGroup', 'layout', 'src/components/scoopedPanel/ScoopedPanel.tsx', 'Unified SVG sculpted hull (replaces FramePanel & FrameConnector); outside/inside title, independent left & right flanks, uniform cornerRadius, responsive three-dots overflow.', 'components-scoopedpanel--docs'],
-  ['Panel (alias Paper)', 'layout', 'src/components/panel/Panel.tsx', 'Lightweight card: renderTitle above, children, renderActions below; outline 50/200/500/700, round no/xs/lg.', 'components-panel--docs'],
+  ['Panel (alias Paper)', 'layout', 'src/components/panel/Panel.tsx', 'Uniform-radius hierarchy surface: surface default/subtle/elevated, outline 50/200/500/700.', 'components-panel--docs'],
   ['Horizon', 'layout', 'src/components/horizon/Horizon.tsx', 'Kinetic & orbital receding line band (modes: orbital [default], solar, telemetry, classic); aria-hidden it.', 'components-horizon--docs'],
   ['ThemeProvider / useTheme / themes / stylePresets', 'theme', 'src/components/themeProvider/ThemeProvider.tsx', 'Scopes data-nb-theme and data-nb-style (apollo-ceramic default, bauhaus-74, gemini-orbital, classic) to subtree or document.', 'components-themeprovider--docs'],
   ['useBreakpoint', 'hooks', 'src/hook/useBreakpoint.ts', 'Responsive breakpoint state {current, isDesktop, isMobile, isTablet}.', null],
@@ -98,7 +98,7 @@ for (const [title, path, description] of DOCS) {
 lines.push('');
 
 lines.push('## Components');
-lines.push('API detail: the source file (linked) carries JSDoc on every prop; Storybook renders each at the docs path. Variants: size S/M/L; rounded Default/R/L/RTop/RBottom/LTop/LBottom; one filled primary per view.');
+lines.push('API detail: the source file (linked) carries JSDoc on every prop; Storybook renders each at the docs path. Variants: size S/M/L; rounded Default/R/L; one filled primary per view.');
 const byGroup = new Map();
 for (const entry of COMPONENTS) {
   const group = entry[1];

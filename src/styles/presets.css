@@ -150,18 +150,6 @@
   letter-spacing: 0.04em;
 }
 
-:root .nb-panel__inner,
-[data-nb-style='apollo-ceramic'] .nb-panel__inner {
-  background-color: var(--nb-paper-background-primary);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
-}
-
-[data-nb-theme='dark'] .nb-panel__inner,
-[data-nb-theme='dark'][data-nb-style='apollo-ceramic'] .nb-panel__inner,
-[data-nb-theme='dark'] [data-nb-style='apollo-ceramic'] .nb-panel__inner {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
-}
-
 /* ============================================================================
  * PRESET: BAUHAUS '74 (1975 NASA GSM / Modernist 70s editorial)
  * ========================================================================== */
@@ -287,11 +275,6 @@
   --nb-input-background-color-focused: rgb(110 176 222 / 0.14);
   --nb-input-label-text-color-secondary: #b2afa6;
   --nb-input-label-text-color-placeholder: #8a877f;
-}
-
-[data-nb-style='bauhaus-74'] .nb-panel__inner {
-  background-color: var(--nb-paper-background-primary);
-  box-shadow: none;
 }
 
 [data-nb-style='bauhaus-74'] .nb-button {
@@ -432,11 +415,6 @@
   --nb-input-label-text-color-placeholder: #72889e;
 }
 
-[data-nb-style='gemini-orbital'] .nb-panel__inner {
-  background-color: var(--nb-paper-background-primary);
-  box-shadow: none;
-}
-
 [data-nb-style='gemini-orbital'] .nb-button {
   letter-spacing: 0.015em;
 }
@@ -573,10 +551,6 @@
   --nb-input-background-color-focused: rgb(230 135 62 / 0.4);
   --nb-input-label-text-color-secondary: #898989;
   --nb-input-label-text-color-placeholder: #575757;
-}
-
-[data-nb-style='classic'] .nb-panel__inner {
-  box-shadow: none;
 }
 
 [data-nb-style='classic'] .nb-button {

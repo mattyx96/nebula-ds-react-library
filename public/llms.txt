@@ -23,11 +23,11 @@ npm package: https://www.npmjs.com/package/nebula-ds-react-library
 - [Agent-usability plan](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/rework/REWORK-006-agent-usability.md): The plan behind this documentation layer.
 
 ## Components
-API detail: the source file (linked) carries JSDoc on every prop; Storybook renders each at the docs path. Variants: size S/M/L; rounded Default/R/L/RTop/RBottom/LTop/LBottom; one filled primary per view.
+API detail: the source file (linked) carries JSDoc on every prop; Storybook renders each at the docs path. Variants: size S/M/L; rounded Default/R/L; one filled primary per view.
 
 ### actions
-- [Button](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/button/Button.tsx): Action button; variant roles: filled=primary (one per view), standard=secondary, outlined=tertiary, text=inline. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-button--docs.
-- [IconButton](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/button/IconButton.tsx): Icon-only button; requires icon + aria-label. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-iconbutton--docs.
+- [Button](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/button/Button.tsx): Action button; variant roles: filled=primary (one per view), standard=secondary, outlined=tertiary, text=inline; supports optional menu prop for dropdown/sheet triggers. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-button--docs.
+- [IconButton](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/button/IconButton.tsx): Icon-only button; requires icon + aria-label; supports optional menu prop. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-iconbutton--docs.
 - [Icon](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/icon/Icon.tsx): Icon sizing wrapper (S/M/L).
 
 ### typography
@@ -53,7 +53,7 @@ API detail: the source file (linked) carries JSDoc on every prop; Storybook rend
 
 ### layout
 - [ScoopedPanel / ScoopActionGroup](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/scoopedPanel/ScoopedPanel.tsx): Unified SVG sculpted hull (replaces FramePanel & FrameConnector); outside/inside title, independent left & right flanks, uniform cornerRadius, responsive three-dots overflow. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-scoopedpanel--docs.
-- [Panel (alias Paper)](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/panel/Panel.tsx): Lightweight card: renderTitle above, children, renderActions below; outline 50/200/500/700, round no/xs/lg. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-panel--docs.
+- [Panel (alias Paper)](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/panel/Panel.tsx): Uniform-radius hierarchy surface: surface default/subtle/elevated, outline 50/200/500/700. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-panel--docs.
 - [Horizon](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/horizon/Horizon.tsx): Kinetic & orbital receding line band (modes: orbital [default], solar, telemetry, classic); aria-hidden it. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-horizon--docs.
 
 ### theme

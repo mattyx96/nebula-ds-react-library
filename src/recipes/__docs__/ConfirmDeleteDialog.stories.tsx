@@ -45,25 +45,27 @@ const ConfirmDeleteDialog = (props: ConfirmDeleteDialogProps) => {
       variant="outlined"
       rounded="R"
       title={title}
+      badge="CONFIRM"
       description={description}
       role="alertdialog"
       open={open}
       onOpenChange={setOpen}
-    >
-      <div className="nb-recipe-row">
-        <Button variant="standard" size="S" text="Cancel" onClick={() => setOpen(false)} />
-        <Button
-          variant="filled"
-          size="S"
-          rounded="R"
-          text={confirmLabel}
-          onClick={() => {
-            setOpen(false);
-            onConfirm();
-          }}
-        />
-      </div>
-    </Dialog>
+      footerActions={
+        <div className="nb-scooped-panel__bay-row">
+          <Button variant="standard" size="S" text="Cancel" onClick={() => setOpen(false)} />
+          <Button
+            variant="filled"
+            size="S"
+            rounded="R"
+            text={confirmLabel}
+            onClick={() => {
+              setOpen(false);
+              onConfirm();
+            }}
+          />
+        </div>
+      }
+    />
   );
 };
 

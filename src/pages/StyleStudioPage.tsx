@@ -101,8 +101,8 @@ const StylePreviewCard = (props: {
       </div>
 
       <Panel
-        outline="500"
-        round="xs"
+        surface="elevated"
+        outline="200"
         renderTitle={
           <Text component="h4" variant="header6">
             Console Specimen
@@ -119,7 +119,7 @@ const StylePreviewCard = (props: {
 
         <Checkbox
           size="S"
-          rounded="RTop"
+          rounded="R"
           checked={telemetry}
           onCheckedChange={(checked) => setTelemetry(checked === true)}
           label="Live telemetry feed"
@@ -139,12 +139,12 @@ const StylePreviewCard = (props: {
           <IconButton
             variant="standard"
             size="S"
-            rounded="LTop"
+            rounded="L"
             icon={<Cog6ToothIcon/>}
             aria-label="Configure"
           />
           <Button variant="standard" size="S" rounded="Default" text="Base"/>
-          <Button variant="outlined" size="S" rounded="RTop" text="Corner"/>
+          <Button variant="outlined" size="S" rounded="Default" text="Corner"/>
           <Button
             variant="filled"
             size="S"
@@ -190,8 +190,8 @@ export const StyleStudioPage = (props: StyleStudioPageProps) => {
 
       <section className="nb-studio__intro">
         <Panel
-          outline="500"
-          round="xs"
+          surface="elevated"
+          outline="200"
           renderTitle={<Text component="h2" variant="header5">Core Meaning & Goal</Text>}
         >
           <ul className="nb-studio__pillars">
@@ -217,8 +217,8 @@ export const StyleStudioPage = (props: StyleStudioPageProps) => {
         </Panel>
 
         <Panel
-          outline="500"
-          round="xs"
+          surface="elevated"
+          outline="200"
           renderTitle={<Text component="h2" variant="header5">UX/UI Fixes Applied</Text>}
         >
           <ul className="nb-studio__pillars">
@@ -278,8 +278,8 @@ export const StyleStudioPage = (props: StyleStudioPageProps) => {
         </Text>
         <div className="nb-studio__sampler">
           <Panel
-            outline="500"
-            round="xs"
+            surface="elevated"
+            outline="200"
             renderTitle={<Text component="h3" variant="header6">Actions & IconButton</Text>}
             renderActions={
               <Button variant="text" size="S" text="Open Buttons page →" onClick={() => onNavigate('buttons')}/>
@@ -290,13 +290,13 @@ export const StyleStudioPage = (props: StyleStudioPageProps) => {
               <Button variant="outlined" size="S" text="Outlined"/>
               <Button variant="standard" size="S" text="Standard"/>
               <Button variant="text" size="S" text="Text"/>
-              <IconButton variant="standard" size="S" rounded="LTop" icon={<BellIcon/>} aria-label="Alerts"/>
+              <IconButton variant="standard" size="S" rounded="L" icon={<BellIcon/>} aria-label="Alerts"/>
             </div>
           </Panel>
 
           <Panel
-            outline="500"
-            round="xs"
+            surface="elevated"
+            outline="200"
             renderTitle={<Text component="h3" variant="header6">Overlays: Select, Menu, Sheet, Dialog</Text>}
             renderActions={
               <Button variant="text" size="S" text="Open Overlays page →" onClick={() => onNavigate('selectDialog')}/>
@@ -355,8 +355,8 @@ export const StyleStudioPage = (props: StyleStudioPageProps) => {
           </Panel>
 
           <Panel
-            outline="500"
-            round="xs"
+            surface="elevated"
+            outline="200"
             renderTitle={<Text component="h3" variant="header6">Feedback: Flash + Toast</Text>}
             renderActions={
               <Button variant="text" size="S" text="Open Toast / Flash →" onClick={() => onNavigate('toast')}/>
@@ -386,8 +386,8 @@ export const StyleStudioPage = (props: StyleStudioPageProps) => {
           </Panel>
 
           <Panel
-            outline="500"
-            round="xs"
+            surface="elevated"
+            outline="200"
             renderTitle={<Text component="h3" variant="header6">Nested ThemeProvider Island</Text>}
             renderActions={
               <Button variant="text" size="S" text="Open Landing →" onClick={() => onNavigate('landing')}/>

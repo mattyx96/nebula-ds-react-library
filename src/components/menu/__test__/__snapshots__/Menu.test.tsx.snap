@@ -28,7 +28,7 @@ exports[`Menu > renders the trigger and keeps the content hidden by default 1`] 
   >
     <ul
       aria-labelledby="menu:_r_0_:trigger"
-      class="nb-menu__content nb-menu__content--round-no nb-menu__content--outline-500"
+      class="nb-menu__content nb-menu__content--outline-500"
       data-part="content"
       data-scope="menu"
       data-state="closed"

@@ -37,18 +37,6 @@
   display: none;
 }
 
-.nb-menu__content--round-no {
-  border-bottom-left-radius: var(--nb-border-radius-default);
-}
-
-.nb-menu__content--round-xs {
-  border-bottom-left-radius: var(--nb-paper-border-radius-md);
-}
-
-.nb-menu__content--round-lg {
-  border-bottom-left-radius: var(--nb-paper-border-radius-big);
-}
-
 .nb-menu__content--outline-700 {
   border-color: var(--nb-background-contrast-primary-200);
 }

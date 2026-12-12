@@ -130,7 +130,33 @@ import {
 
 ---
 
-## 3. Upgraded Components
+## 3. Breaking Simplifications: `Panel` Surface Hierarchy & `rounded` Corners
+
+### `Panel` (removed `round="lg" | "xs" | "no"`)
+- Removed the oversized bottom-left `round` variants (`lg`, `xs`, `no`). `Panel`
+  now uses uniform `var(--nb-border-radius-default)` corners and acts as a
+  clean background hierarchy container (matching nested modules inside
+  `ScoopedPanel`).
+- Added `surface?: 'default' | 'subtle' | 'elevated'` (default `'default'`) and
+  defaulted `outline` to `'200'`.
+- **Migration**: Remove `round="..."` from `<Panel>` / `<Paper>` (and `<Menu>`)
+  and optionally pass `surface="default" | "subtle" | "elevated"`.
+
+### `rounded` vocabulary (removed `RTop`, `RBottom`, `LTop`, `LBottom`)
+- Streamlined `rounded` across `Button`, `IconButton`, `Input`, `Checkbox`,
+  `RadioGroup`, `Menu`, `Sheet`, and `Dialog` to `'Default' | 'R' | 'L'`.
+- **Migration**: Replace `RTop` / `RBottom` with `'R'` (or `'Default'` if
+  inside a horizontal stack) and `LTop` / `LBottom` with `'L'` (or `'Default'`).
+
+### `Button` & `IconButton` `menu` option
+- Both `<Button menu={{ items, onSelect }} />` and
+  `<IconButton menu={{ items, onSelect }} />` now accept a `menu` config so any
+  button variant, size, rounded cap, icon, or disabled state can act directly
+  as a responsive dropdown / mobile-sheet trigger.
+
+---
+
+## 4. Upgraded Components
 
 ### `Dialog`
 - Now renders inside a `ScoopedPanel` hull over a **center-luminous frosted
@@ -180,7 +206,7 @@ import {
 
 ---
 
-## 4. New Exported Components
+## 5. New Exported Components
 
 Nebula 2.0 adds three tactile Braun / LCARS hardware controls:
 
@@ -193,7 +219,7 @@ Nebula 2.0 adds three tactile Braun / LCARS hardware controls:
 
 ---
 
-## 5. New Design Language Rule: Horizontal Button Stacking
+## 6. New Design Language Rule: Horizontal Button Stacking
 
 Adjacent buttons in a horizontal row must now form either a **full pill**
 (`< - - - >`) or a **half-pill** (`- - - >` / `< - - -`):
@@ -216,10 +242,12 @@ the full specification.
 
 ---
 
-## 6. Upgrade Checklist
+## 7. Upgrade Checklist
 
 - [ ] Add `IBM Plex Mono` to your HTML font `<link>` (and preset fonts if used)
 - [ ] Replace `<FramePanel>` / `<FrameConnector>` imports with `<ScoopedPanel>` / `<ScoopActionGroup>`
+- [ ] Remove `round="lg" | "xs" | "no"` from `<Panel>` / `<Menu>` and use `surface="default" | "subtle" | "elevated"`
+- [ ] Replace `RTop` / `RBottom` / `LTop` / `LBottom` with `R` / `L` / `Default`
 - [ ] Move `<Dialog>` action buttons into `footerActions` where appropriate
 - [ ] Pass `mode="classic"` on `<Horizon>` if you specifically want flat v0.3 stripes
 - [ ] Audit horizontal button rows so rounded caps sit only on outer ends (`< - - >` or `- - >`)

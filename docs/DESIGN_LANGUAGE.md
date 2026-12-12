@@ -80,40 +80,27 @@ anchor as text; there is no `href` prop.
 `IconButton` takes the same `variant`/`size`/`rounded` vocabulary and a
 required `icon`.
 
-### Corners — `rounded` vocabulary (names are fixed)
+### Corners — `rounded` vocabulary
 
-Nebula's signature is **one fully-rounded corner**; the rest stay small.
+Nebula 2.0 streamlines corners to three horizontal stacking primitives:
 
 ```
-Default   ┌────┐      all four corners small (6–8 px by size)
+Default   ┌────┐      all four corners small (uniform baseline radius)
           └────┘
 
-R         ┌────╮      right side (both corners) fully rounded
+R         ┌────╮      right side fully rounded (caps right end of a stack)
           └────╯
 
-L         ╭────┐      left side (both corners) fully rounded
-          ╰────┘
-
-RTop      ┌────╮      only top-right fully rounded
-          └────┘
-
-RBottom   ┌────┐      only bottom-right fully rounded
-          └────╯
-
-LTop      ╭────┐      only top-left fully rounded
-          ╰────┘
-
-LBottom   ┌────┐      only bottom-left fully rounded
+L         ╭────┐      left side fully rounded (caps left end of a stack)
           ╰────┘
 ```
 
-Read `R`/`L` as "the heavy side". `RTop`/`RBottom`/`LTop`/`LBottom` add
-compensation padding that shifts the label away from the fat corner.
+Read `R`/`L` as "the heavy side". Legacy single-corner variants
+(`RTop`, `RBottom`, `LTop`, `LBottom`) were removed in 2.0.
 
-**Pairing rule**: the heavy corner points away from the structure the button
-sits against. A button in a panel's footer row uses `rounded="R"` (or
-`LBottom`/`RBottom` at the very edge) so the frame reads as one continuous
-shape. Buttons mirrored by `inverse` layouts flip to the `L*` family.
+**Pairing rule**: the heavy side points away from the structure the button
+sits against. A button in a panel's footer row uses `rounded="R"` so the row
+reads as one continuous LCARS bar.
 
 **Horizontal button stacking (pill or half-pill)**: adjacent buttons in a
 horizontal row must form either a **full pill** (`< - - - >`) or a
@@ -131,8 +118,7 @@ Invalid     > > >        repeated caps fight each other
 ```
 
 - **Outer ends only**: inner buttons in a horizontal row always stay
-  `rounded="Default"` (`-`). Only the outer free end(s) carry `L` / `R` (or
-  the matching corner variant).
+  `rounded="Default"` (`-`). Only the outer free end(s) carry `L` / `R`.
 - **Action rows & footers**: place secondary actions flat (`Default`) on the
   left and the primary `filled` action on the far right with `rounded="R"`
   (`- - >`), or cap both outer ends (`< - >`). In an `inverse` layout, mirror
@@ -150,9 +136,10 @@ Invalid     > > >        repeated caps fight each other
   `headerActions`, independent `leftSideActions` & `rightSideActions`, and
   `footerActions`. Pair with `ScoopActionGroup` for automatic responsive
   three-dots overflow menus and compliant horizontal button stacking.
-- **`Panel`** (lightweight card): optional `renderTitle` above, `children`
-  body, `renderActions` below; `outline` (`50|200|500|700`) sets border
-  strength, `round` (`no|xs|lg`) sets the bottom-left corner.
+- **`Panel`** (hierarchy surface): uniform-radius container (no oversized
+  bottom-left rounding) with `surface` (`default | subtle | elevated`) for
+  clear nested background hierarchy inside pages and `ScoopedPanel` hulls, plus
+  `outline` (`50 | 200 | 500 | 700`, default `'200'`).
 - **Tactile controls**: `Switch` (detent rocker), `SegmentedControl` (gliding
   rail), `Slider` (vernier fader with detent stops), and `Input` with optional
   LCARS stacked `action` end-cap.

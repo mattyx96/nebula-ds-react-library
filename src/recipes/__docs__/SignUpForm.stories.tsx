@@ -88,8 +88,8 @@ const SignUpForm = () => {
   return (
     <form className="nb-recipe-form" onSubmit={handleSubmit} noValidate>
       <Paper
-        round="lg"
-        outline="500"
+        surface="elevated"
+        outline="200"
         renderTitle={<Text component="h6" variant="header6">Create your account</Text>}
         renderActions={<Button type="submit" rounded="R">Sign up</Button>}
       >
