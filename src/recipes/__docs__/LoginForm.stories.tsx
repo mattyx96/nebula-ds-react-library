@@ -7,7 +7,7 @@ import {useFlash} from '../../components/flash/flashContext';
 import {ToastProvider} from '../../components/toast/Toast';
 import {useToast} from '../../components/toast/toastContext';
 import {Input} from '../../components/input/Input';
-import {Paper} from '../../components/panel/Panel';
+import {Panel} from '../../components/panel/Panel';
 import {Text} from '../../components/typography/Typography';
 
 type LoginValues = {
@@ -50,7 +50,7 @@ const LoginForm = () => {
 
   return (
     <form className="nb-recipe-form" onSubmit={handleSubmit} noValidate>
-      <Paper
+      <Panel
         surface="elevated"
         outline="200"
         renderTitle={<Text component="h6" variant="header6">Sign in to your console</Text>}
@@ -85,7 +85,7 @@ const LoginForm = () => {
             onCheckedChange={(checked) => setValues({...values, rememberMe: checked === true})}
           />
         </div>
-      </Paper>
+      </Panel>
     </form>
   );
 };
@@ -99,7 +99,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A self-contained sign-in card. Uses `Paper` as the shell with a submit action in `renderActions`, two `Input`s with inline validation and a `Checkbox` for “remember me”. On submit the form flashes `error`/`success` via `Flash` **and** fires a matching `Toast`.',
+          'A self-contained sign-in card. Uses `Panel` (`surface="elevated"`, `outline="200"`) as the shell with a submit action in `renderActions`, two `Input`s with inline validation and a `Checkbox` for “remember me”. On submit the form flashes `error`/`success` via `Flash` **and** fires a matching `Toast`.',
       },
     },
   },

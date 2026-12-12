@@ -8,7 +8,7 @@ import {useFlash} from '../../components/flash/flashContext';
 import {ToastProvider} from '../../components/toast/Toast';
 import {useToast} from '../../components/toast/toastContext';
 import {Input} from '../../components/input/Input';
-import {Paper} from '../../components/panel/Panel';
+import {Panel} from '../../components/panel/Panel';
 import {RadioGroup} from '../../components/radioGroup/RadioGroup';
 import {Select} from '../../components/select/Select';
 import {Text} from '../../components/typography/Typography';
@@ -87,7 +87,7 @@ const SignUpForm = () => {
 
   return (
     <form className="nb-recipe-form" onSubmit={handleSubmit} noValidate>
-      <Paper
+      <Panel
         surface="elevated"
         outline="200"
         renderTitle={<Text component="h6" variant="header6">Create your account</Text>}
@@ -122,6 +122,7 @@ const SignUpForm = () => {
           />
           <Select
             label="Rank"
+            variant="standard"
             placeholder="Pick a rank"
             indicator={chevron}
             items={ranks}
@@ -143,7 +144,7 @@ const SignUpForm = () => {
             invalid={Boolean(termsError)}
           />
         </div>
-      </Paper>
+      </Panel>
     </form>
   );
 };
@@ -157,7 +158,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A full registration form. Shows how to mix `Input`, `Select`, `RadioGroup` and `Checkbox` in one `Paper`, each wired to a single `values` state object with submit-time validation. Fires an `error`/`success` `Flash` and `Toast` on submit.',
+          'A full registration form. Shows how to mix `Input`, `Select` (`variant="standard"` so it does not compete with the primary `filled` submit CTA), `RadioGroup` and `Checkbox` in one `Panel`, each wired to a single `values` state object with submit-time validation. Fires an `error`/`success` `Flash` and `Toast` on submit.',
       },
     },
   },

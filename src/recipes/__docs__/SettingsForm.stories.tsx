@@ -2,15 +2,15 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {useState} from 'react';
 import {ChevronDownIcon} from '@heroicons/react/24/solid';
 import {Button} from '../../components/button/Button';
-import {Checkbox} from '../../components/checkbox/Checkbox';
 import {FlashProvider} from '../../components/flash/FlashProvider';
 import {useFlash} from '../../components/flash/flashContext';
 import {ToastProvider} from '../../components/toast/Toast';
 import {useToast} from '../../components/toast/toastContext';
 import {Input} from '../../components/input/Input';
-import {Paper} from '../../components/panel/Panel';
-import {RadioGroup} from '../../components/radioGroup/RadioGroup';
+import {Panel} from '../../components/panel/Panel';
+import {SegmentedControl} from '../../components/segmentedControl/SegmentedControl';
 import {Select} from '../../components/select/Select';
+import {Switch} from '../../components/switch/Switch';
 import {Text} from '../../components/typography/Typography';
 
 const languages = [
@@ -31,7 +31,7 @@ type SettingsValues = {
   displayName: string;
   email: string;
   language: string[];
-  theme: string | null;
+  theme: string;
   alerts: boolean;
   reports: boolean;
 };
@@ -75,7 +75,7 @@ const SettingsForm = () => {
         save();
       }}
     >
-      <Paper
+      <Panel
         surface="elevated"
         outline="200"
         renderTitle={<Text component="h6" variant="header6">Preferences</Text>}
@@ -102,31 +102,33 @@ const SettingsForm = () => {
           />
           <Select
             label="Language"
+            variant="standard"
             placeholder="Pick a language"
             indicator={chevron}
             items={languages}
             value={values.language}
             onValueChange={(language) => setValues({...values, language})}
           />
-          <RadioGroup
+          <SegmentedControl
             label="Theme"
-            orientation="horizontal"
-            items={themes}
+            options={themes}
             value={values.theme}
             onValueChange={(theme) => setValues({...values, theme})}
           />
-          <Checkbox
-            label="Receive mission alerts"
-            checked={values.alerts}
-            onCheckedChange={(checked) => setValues({...values, alerts: checked === true})}
-          />
-          <Checkbox
-            label="Receive weekly reports"
-            checked={values.reports}
-            onCheckedChange={(checked) => setValues({...values, reports: checked === true})}
-          />
+          <div className="nb-recipe-switches">
+            <Switch
+              label="Receive mission alerts"
+              checked={values.alerts}
+              onCheckedChange={(checked) => setValues({...values, alerts: checked})}
+            />
+            <Switch
+              label="Receive weekly reports"
+              checked={values.reports}
+              onCheckedChange={(checked) => setValues({...values, reports: checked})}
+            />
+          </div>
         </div>
-      </Paper>
+      </Panel>
     </form>
   );
 };
@@ -140,7 +142,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A profile/settings editor. Groups `Input`, `Select`, `RadioGroup` and `Checkbox` in one `Paper`, tracks dirty state against a default snapshot and disables the actions until something changes. Saving fires a success `Flash` and `Toast`.',
+          'A profile/settings editor. Groups `Input`, `Select` (`variant="standard"`), `SegmentedControl`, and `Switch` inside a `Panel` (`surface="elevated"`), tracks dirty state against a default snapshot, and pairs half-pill footer actions (`Reset` + `Save changes`) with `Flash` and `Toast` feedback.',
       },
     },
   },

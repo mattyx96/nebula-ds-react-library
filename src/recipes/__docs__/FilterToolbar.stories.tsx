@@ -62,9 +62,12 @@ const FilterToolbar = () => {
           className="nb-recipe-toolbar__grow"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
+          clearable
+          onClear={() => setSearch('')}
         />
         <Select
           label="Class"
+          variant="standard"
           placeholder="All classes"
           indicator={chevron}
           items={classes}
@@ -113,7 +116,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A search + filter toolbar for a list. Combines `Input`, `Select` and `Checkbox` into one derived filter query, with a `Button` to reset. No extra state library needed — the filtered list is computed straight from the three filters.',
+          'A search + filter toolbar for a list. Combines a `clearable` `Input`, `Select` (`variant="standard"`), and `Checkbox` into one derived filter query, with a `Button` to reset. No extra state library needed — the filtered list is computed straight from the three filters.',
       },
     },
   },

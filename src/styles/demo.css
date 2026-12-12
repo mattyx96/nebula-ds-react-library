@@ -739,3 +739,22 @@
   color: var(--nb-input-color-error);
   display: block;
 }
+
+.nb-recipe-workspace {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.nb-recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--nb-5);
+  width: 100%;
+}
+
+.nb-recipe-switches {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nb-4);
+}

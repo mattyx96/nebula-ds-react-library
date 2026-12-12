@@ -15,10 +15,12 @@ instead — do not copy maintainer rules into a consumer project.
    `pnpm generate-themes` from the `nebula-ds-tokens` package. Change the
    tokens upstream, then regenerate.
 3. **Variant names are frozen.** `filled | standard | outlined | text`,
-   `size S | M | L`, and the `rounded` vocabulary
-   (`Default, R, L, RTop, RBottom, LTop, LBottom`) stay as they are
-   (owner decision, 2026-11-24). Their *semantics* are documented in the
-   design language — extend documentation, never rename.
+   `size S | M | L`, and the streamlined 2.0 `rounded` vocabulary
+   (`Default, R, L` — corner-split `RTop/RBottom/LTop/LBottom` were removed in
+   2.0) stay as they are. `Panel` uses `surface="default | subtle | elevated"`
+   and `outline="50 | 200 | 500 | 700"` (no `round` prop). Their *semantics*
+   are documented in `docs/DESIGN_LANGUAGE.md` — extend documentation, never
+   rename.
 4. **Pin `@zag-js/*` at `1.43.0`.** `1.43.1` has a type-skew that breaks
    `useMachine` typing. Upgrade deliberately, never by caret.
 5. **`restoreNativeFocus()` is load-bearing.** Storybook redefines
@@ -46,8 +48,12 @@ instead — do not copy maintainer rules into a consumer project.
   demo-only classes from `src/styles/demo.css` (`nb-demo-*`, `nb-recipe-*`).
 - A story must not accept `args` it ignores: use `render: (args) => …`, or
   set `control: false` for the prop.
-- Known typos kept for history: `src/components/framePanel/__docs___`
-  (three underscores).
+- Built-in style presets (`apollo-ceramic` default, `bauhaus-74`,
+  `gemini-orbital`, `classic`) live in `src/styles/presets.css` (imported by
+  `src/styles/index.css`) so generated token files stay untouched. Whenever a
+  preset overrides `--nb-button-spacing-{xs,md,lg}-h-default`, it must also
+  override `--nb-button-spacing-{xs,md,lg}-compensation` so `IconButton`
+  optical centering stays balanced.
 
 ## Verification
 
@@ -79,13 +85,13 @@ owner: link to the owning file instead of copying a rule.
 
 ## Gotchas that have bitten before
 
-- `ThemeProvider` (default `target="subtree"`) sets `data-nb-theme` on a
-  wrapper `<div>`, **not** on `<html>`. When reading theme-scoped CSS vars
-  via `getComputedStyle`, read from the themed wrapper element, not
-  `document.documentElement`. Whole-page apps use `target="document"`,
-  which mirrors the attribute onto `<html>` before paint — portals
-  (toast/menu/dialog) inherit the theme only in that mode, and that
-  guarantee is covered by a test; keep it.
+- `ThemeProvider` (default `target="subtree"`) sets `data-nb-theme` and
+  `data-nb-style` on a wrapper `<div>`, **not** on `<html>`. When reading
+  theme-scoped CSS vars via `getComputedStyle`, read from the themed wrapper
+  element, not `document.documentElement`. Whole-page apps use
+  `target="document"`, which mirrors both attributes onto `<html>` before
+  paint — portals (toast/menu/dialog) inherit the theme and style preset only
+  in that mode, and that guarantee is covered by a test; keep it.
 - `.storybook/preview.tsx` imports `../dist/style.css`, so Storybook needs
   `pnpm build` first — `pnpm storybook` does it for you; a bare
   `storybook dev` will fail on a clean checkout.

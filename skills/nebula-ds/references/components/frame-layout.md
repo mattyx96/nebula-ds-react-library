@@ -1,89 +1,115 @@
 # Frame & layout
 
-The structural family. Composition order in a page: `FramePanel` (the page)
-→ `Panel` (cards inside) → `FrameConnector`/`Horizon` for extension and
-decoration.
+> **2.0 note**: `FramePanel` and `FrameConnector` were removed in Nebula 2.0
+> and replaced by the unified sculpted SVG hull `ScoopedPanel` + `ScoopActionGroup`.
+> `Panel`'s oversized bottom-left `round="lg" | "xs"` prop was also removed in
+> favour of uniform corners and explicit `surface` hierarchy.
 
-## FramePanel — the page frame
+## ScoopedPanel + ScoopActionGroup (the page / workspace hull)
 
 ```jsx
-<FramePanel
-  title="Ship status"                    // XOR with renderTitle
-  renderHeader={<ThemeToggle/>}
-  renderSide={<IconActions/>}
-  renderFooter={<SaveBackRow/>}
+<ScoopedPanel
+  tabTitle={<Text component="span" variant="header5">Nebula Command</Text>}
+  badge="TELEMETRY"
+  titlePlacement="outside"
+  headerActions={
+    <ScoopActionGroup
+      items={[
+        {id: 'alerts', label: 'Alerts', icon: <BellIcon aria-hidden="true"/>, iconOnly: true},
+        {id: 'share', label: 'Share', icon: <ShareIcon aria-hidden="true"/>},
+        {id: 'export', label: 'Export', icon: <ArrowDownTrayIcon aria-hidden="true"/>, variant: 'outlined'},
+      ]}
+    />
+  }
+  leftSideActions={
+    <ScoopActionGroup
+      orientation="vertical"
+      items={[
+        {id: 'telemetry', label: 'Telemetry', icon: <SignalIcon aria-hidden="true"/>, iconOnly: true, variant: 'filled', rounded: 'L'},
+        {id: 'config', label: 'Config', icon: <Cog6ToothIcon aria-hidden="true"/>, iconOnly: true, rounded: 'L'},
+      ]}
+    />
+  }
+  rightSideActions={
+    <ScoopActionGroup
+      orientation="vertical"
+      items={[
+        {id: 'bookmark', label: 'Bookmark', icon: <BookmarkIcon aria-hidden="true"/>, iconOnly: true, rounded: 'R'},
+      ]}
+    />
+  }
+  footerActions={
+    <ScoopActionGroup
+      items={[
+        {id: 'reset', label: 'Reset', onClick: reset},
+        {id: 'commit', label: 'Commit', icon: <ArrowRightIcon aria-hidden="true"/>, variant: 'filled', onClick: save},
+      ]}
+    />
+  }
 >
-  {content}
-</FramePanel>
+  {body}
+</ScoopedPanel>
 ```
 
-**Title**: exactly one of `title` (string → Orbitron `header1`) or
-`renderTitle` (custom node). Passing both is a type error; neither is too.
+### ScoopedPanel props
 
-**Slot map** (default; `inverse` mirrors every position):
+| Prop | Default | Purpose |
+| --- | --- | --- |
+| `tabTitle` | — | Top-left title node (shares the top row with `headerActions` whenever width allows). |
+| `titlePlacement` | `'outside'` | `'outside'` carves a symmetric concave bay for the title; `'inside'` keeps the hull roof at full top height across the title and cuts only around `headerActions`. |
+| `badge` | — | Compact status pill next to `tabTitle`. |
+| `headerActions` | — | Top-right action bay. |
+| `leftSideActions` | — | Left vertical flank (navigation decks, `rounded="L"`). |
+| `rightSideActions` | — | Right vertical flank (quick utilities, `rounded="R"`). |
+| `footerActions` | — | Bottom action bay (aligned by `footerAlign`). |
+| `footerAlign` | `'right'` | `'right'` or `'left'`. |
+| `accentBorder` | `false` | Emphasizes the continuous SVG hull border in `--nb-primary-500`. |
+| `cornerRadius` | preset `--nb-scoop-base-r` | Explicit uniform compass radius (in px) shared across every outer corner, convex shoulder, and concave fillet. |
+| `dockGap` | `12` | Air gap in px between the hull walls and docked action bays. |
 
-| Slot | Default position | With `inverse` | Mobile |
-| --- | --- | --- | --- |
-| `title`/`renderTitle` | header left | header right | unchanged |
-| `renderHeader` | header right (after connector) | header left | unchanged |
-| `renderSideHeader` | header left (before title) | header right | unchanged |
-| `renderSide` | body left column | body right column | strip above body |
-| `renderFooter` | footer right | footer left | unchanged |
+### ScoopActionGroup props
 
-Class hooks: `className`, `headerClassName`, `footerClassName`,
-`sideClassName`, `bodyContainerClassName` (outer body container),
-`verticalFrameConnectorContainerClassName`.
+- `items: ScoopActionItem[]` — `{ id, label, icon?, variant?, rounded?, iconOnly?, onClick? }`.
+- `orientation`: `'horizontal'` (header/footer bays) or `'vertical'` (left/right flanks).
+- `stackShape`: `'half-right'` (`- - >`, default), `'half-left'` (`< - -`), or `'pill'` (`< - - >`).
+  Automatically enforces Nebula's horizontal button stacking grammar in both expanded and compact modes.
+- `compactMax`: max visible actions when container width `< 560px` (defaults to `1` horizontal, `2` vertical); extras collapse automatically into a three-dots overflow `IconButton` with `menu` (which opens a `Sheet` on mobile).
+- `overflowLabel` / `overflowTitle`: accessible label and mobile sheet title for the overflow menu.
 
-**Connector collapse is intended**: header connector hides under ~70/50 px,
-drops to one node under ~140/150 px; footer node hides under ~240/103 px;
-side node under ~200/160 px height. Sizes follow `useBreakpoint()`
-(M desktop / S below). Do not "fix" collapsed nodes by disabling the
-thresholds.
-
-**Content width**: the body is a row flex — a **lone child fills the frame
-width** automatically; additional children shrink-wrap, so give siblings
-their own `flex: 1 1 0%; min-width: 0` class. On 0.3.x (before the lone-child
-stretch shipped) apply that class to every child.
-
-Full page reference: [`examples/app-shell`](../../../../examples/app-shell)
-(header actions, side stack, footer with one primary, lifted form state,
-flash+toast).
-
-## Panel — the card
+## Panel (hierarchy card; deprecated alias `Paper`)
 
 ```jsx
-<Panel outline="500" round="lg"
-       renderTitle={<Text component="h6" variant="header6">Crew</Text>}
-       renderActions={<Button variant="filled" rounded="R">Save</Button>}>
-  <Text component="p" variant="body1">…</Text>
+<Panel
+  surface="default"
+  outline="200"
+  renderTitle={<Text component="h6" variant="header6">Propulsion & Trim</Text>}
+  renderActions={<Button type="submit" rounded="R">Save</Button>}
+>
+  {content}
 </Panel>
 ```
 
-- `outline` `50|200|500|700` = border strength; `round` `no|xs|lg` =
-  bottom-left corner.
-- The inner surface swallows clicks (`stopPropagation`) so the card acts as
-  one unit inside a clickable container; pass `onClick` for the card's own
-  action.
-- Historical name: `Paper` (deprecated alias, still exported).
+- Uniform clean border radius (`round` was removed in 2.0).
+- `surface`: `'default'` (primary page background — ideal inside a `ScoopedPanel`),
+  `'subtle'` (soft recessed tint), or `'elevated'` (lifted card on a bare page).
+- `outline`: `'50' | '200'` (default) `| '500' | '700'` — hairline or accent border weight.
+- `renderTitle`: header above the card body (use `<Text component="h6" variant="header6">`).
+- `renderActions`: footer row inside the panel.
 
-## FrameConnector — the structural joint
-
-Two curved nodes + a bridge. `FramePanel` renders it internally; use it
-directly only to extend a frame's geometry.
+## Horizon
 
 ```jsx
-<FrameConnector size="M" vertical/>
-<FrameConnector divider/>                                   {/* bridge only */}
-<FrameConnector firstNode={{hidden: true}} secondNode={{fill: 'var(--nb-frame-background-primary)'}}/>
+<Horizon aria-hidden="true"/>
+<Horizon mode="solar" inverse aria-hidden="true"/>
+<Horizon mode="telemetry" scanning aria-hidden="true"/>
 ```
 
-Per node: `hidden`, `fill` (defaults to the theme frame token), `size`,
-`className`. Bridge: `size`, `className`. Standalone shape:
-`FrameConnectorNode`.
-
-## Horizon — decorative band
-
-Lines that decay in thickness/spacing; theme-aware default color; re-fits
-on resize. Pure decoration → `aria-hidden="true"`. `inverse` draws bottom-up.
-Tune with `numLines`, `lineThickness`, `distance`, `distanceGrowthFactor`,
-`thicknessDecayFactor`, `height`, `width`.
+- Decorative receding-line SVG band. Always pass `aria-hidden="true"` when purely decorative.
+- `mode`:
+  - `'orbital'` *(default)* — planetary horizon curvature driven by `curvature` (default `42`).
+  - `'solar'` — 1970s chromatic warm-palette decay across receding bands.
+  - `'telemetry'` — animated oscilloscope scan wave (`scanning={true}` by default).
+  - `'classic'` — original v0.3 flat monochrome receding stripes.
+- Layout & tuning: `inverse` (bottom-up), `numLines` (15), `lineThickness` (13),
+  `distance` (15), `distanceGrowthFactor` (1.2), `thicknessDecayFactor` (0.9),
+  `color` (optional CSS var override), `width`, `height`.

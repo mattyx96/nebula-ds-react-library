@@ -9,7 +9,7 @@ in the top-level references, not here.
 | `Button`, `IconButton`, `Icon`, `Text` | [Actions & display](actions.md) |
 | `Input`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `SegmentedControl`, `Slider` | [Forms](forms.md) |
 | `Menu` (auto dropdown→sheet), `Sheet`, `Dialog`, `ToastProvider`, `Toaster`, `useToast`, `createToastStore`, `FlashProvider`, `useFlash` | [Overlays & feedback](overlays.md) |
-| `ScoopedPanel`, `ScoopActionGroup`, `Panel` (alias `Paper`), `Horizon` | [Frame & layout](frame-layout.md) |
+| `ScoopedPanel`, `ScoopActionGroup`, `Panel` (deprecated alias `Paper`), `Horizon` | [Frame & layout](frame-layout.md) |
 | `ThemeProvider`, `useTheme`, `themes`, `stylePresets` | [Theming](../theming.md) |
 | `useBreakpoint` | [Composition](../composition.md) |
 | `config` (token objects: `lightJsTokens`, `darkJsTokens`, `tw`, `utilities`) | [Theming](../theming.md#reading-token-values-in-js) |
@@ -20,15 +20,18 @@ in the top-level references, not here.
 | --- | --- | --- |
 | A primary action | `Button variant="filled"` (one per view/panel) | two filled buttons |
 | An icon action | `IconButton` + `aria-label` | `Button` with only an icon child |
-| One choice from few options | `RadioGroup` | `Select` |
-| One choice from many options | `Select` | `RadioGroup` |
+| A button that opens an action menu | `<Button menu={...} />`, `<IconButton menu={...} />`, or `Menu` | hand-rolled `useBreakpoint` switch |
+| Instant binary setting (on/off) | `Switch` | `Checkbox` (save for form agreements/multi-select) |
+| Short mutually-exclusive mode picker (2–4 items) | `SegmentedControl` | `Select` |
+| Numeric range / trim control | `Slider` (with optional `stops`) | raw `<input type="range">` |
+| One choice from a few form options | `RadioGroup` | `Select` |
+| One choice from many options | `Select` (`variant="standard"` in forms) | `RadioGroup` |
 | Multiple choices | `Checkbox` / `Select multiple` | `RadioGroup` |
-| An action menu | `Menu` (auto sheet on mobile) | hand-rolled `useBreakpoint` switch |
 | A custom bottom drawer | `Sheet` | `Menu` |
-| A destructive confirm | `Dialog role="alertdialog"` | window.confirm |
+| A destructive confirm | `Dialog role="alertdialog"` + `footerActions` | `window.confirm` |
 | Submit feedback | `flash()` + `toast.*` together | toast alone |
-| A page/section or action-docked card | `ScoopedPanel` + `ScoopActionGroup` | hand-drawn hull divs |
-| A lightweight card/grouping | `Panel` | styled div |
+| A page/workspace or action-docked hull | `ScoopedPanel` + `ScoopActionGroup` | hand-drawn hull divs (or removed `FramePanel`) |
+| A nested card / surface hierarchy group | `Panel` (`surface="default \| subtle \| elevated"`) | styled div |
 
 Version note: features land in released versions — check the installed
 package before using something you saw on repository `main`.
