@@ -1,88 +1,127 @@
-/* Nebula Typography — plain CSS (moved from src/variants/typography/index.css). */
+/* Nebula Typography — plain CSS (moved from src/variants/typography/index.css).
+ * Fluid clamp() scales combine font-relative rem with vw (max <= 2.5x min) so
+ * headings stay legible across viewports and honor browser zoom, and override
+ * the legacy overly-tall 1.8-2.2 heading line-heights from primitives.css.
+ */
 
 .nb-text {
   margin: 0;
+  overflow-wrap: break-word;
 }
 
 .nb-text--display1 {
   color: var(--nb-background-contrast-primary-500);
   font: var(--nb-display1);
-  font-size: clamp(var(--nb-font-size-11), -3.375rem + 14vw, var(--nb-font-size-12));
+  font-size: clamp(var(--nb-font-size-9), 1.8rem + 2.4vw, var(--nb-font-size-12));
+  line-height: var(--nb-line-heights-1);
+  letter-spacing: var(--nb-display-tracking, var(--nb-letter-spacing-0));
+  text-wrap: balance;
 }
 
 .nb-text--display2 {
   color: var(--nb-background-contrast-primary-500);
   font: var(--nb-display2);
-  font-size: clamp(var(--nb-font-size-10), -3.375rem + 14vw, var(--nb-font-size-11));
+  font-size: clamp(var(--nb-font-size-8), 1.55rem + 2vw, var(--nb-font-size-11));
+  line-height: var(--nb-line-heights-1);
+  letter-spacing: var(--nb-display-tracking, var(--nb-letter-spacing-1));
+  text-wrap: balance;
 }
 
 .nb-text--header1 {
   color: var(--nb-background-contrast-primary-500);
   font: var(--nb-header1);
-  font-size: clamp(var(--nb-font-size-8), -3.375rem + 14vw, var(--nb-font-size-10));
+  font-size: clamp(var(--nb-font-size-8), 1.5rem + 1.2vw, var(--nb-font-size-10));
+  line-height: var(--nb-line-heights-1);
+  letter-spacing: var(--nb-heading-tracking, var(--nb-letter-spacing-2));
+  text-wrap: balance;
 }
 
 .nb-text--header2 {
   color: var(--nb-background-contrast-primary-500);
   font: var(--nb-header2);
-  font-size: clamp(var(--nb-font-size-7), -3.375rem + 14vw, var(--nb-font-size-9));
+  font-size: clamp(var(--nb-font-size-7), 1.2rem + 0.75vw, var(--nb-font-size-8));
+  line-height: var(--nb-line-heights-2);
+  letter-spacing: var(--nb-heading-tracking, var(--nb-letter-spacing-3));
+  text-wrap: balance;
 }
 
 .nb-text--header3 {
   color: var(--nb-background-contrast-primary-500);
   font: var(--nb-header3);
-  font-size: clamp(var(--nb-font-size-6), -3.375rem + 14vw, var(--nb-font-size-8));
+  font-size: clamp(var(--nb-font-size-6), 1.05rem + 0.45vw, var(--nb-font-size-7));
+  line-height: var(--nb-line-heights-2);
+  letter-spacing: var(--nb-heading-tracking, var(--nb-letter-spacing-3));
+  text-wrap: balance;
 }
 
 .nb-text--header4 {
   color: var(--nb-background-contrast-primary-500);
   font: var(--nb-header4);
-  font-size: clamp(var(--nb-font-size-5), -3.375rem + 14vw, var(--nb-font-size-7));
+  font-size: clamp(var(--nb-font-size-5), 0.98rem + 0.25vw, var(--nb-font-size-6));
+  line-height: var(--nb-line-heights-3);
+  letter-spacing: var(--nb-heading-tracking, var(--nb-letter-spacing-3));
+  text-wrap: balance;
 }
 
 .nb-text--header5 {
   color: var(--nb-background-contrast-primary-500);
   font: var(--nb-header5);
-  font-size: clamp(var(--nb-font-size-4), -3.375rem + 14vw, var(--nb-font-size-6));
+  font-size: clamp(var(--nb-font-size-4), 0.92rem + 0.15vw, var(--nb-font-size-5));
+  line-height: var(--nb-line-heights-3);
+  text-wrap: balance;
 }
 
 .nb-text--header6 {
   color: var(--nb-background-contrast-primary-500);
   font: var(--nb-header6);
-  font-size: clamp(var(--nb-font-size-3), -3.375rem + 14vw, var(--nb-font-size-5));
+  font-size: clamp(var(--nb-font-size-3), 0.86rem + 0.12vw, var(--nb-font-size-4));
+  line-height: var(--nb-line-heights-4);
+  text-wrap: balance;
 }
 
 .nb-text--body1 {
   color: var(--nb-background-contrast-primary-500);
   font: var(--nb-body1);
+  line-height: var(--nb-line-heights-5);
+  text-wrap: pretty;
 }
 
 .nb-text--body2 {
   color: var(--nb-background-contrast-primary-500);
   font: var(--nb-body2);
+  line-height: var(--nb-line-heights-5);
+  text-wrap: pretty;
 }
 
 .nb-text--body3 {
   color: var(--nb-background-contrast-primary-500);
   font: var(--nb-body3);
+  line-height: var(--nb-line-heights-4);
+  text-wrap: pretty;
 }
 
 .nb-text--body4 {
   color: var(--nb-background-contrast-primary-500);
   font: var(--nb-body4);
+  line-height: var(--nb-line-heights-4);
 }
 
 .nb-text--body5 {
   color: var(--nb-background-contrast-primary-500);
   font: var(--nb-body5);
+  line-height: var(--nb-line-heights-3);
 }
 
 .nb-text--button {
   color: var(--nb-background-contrast-primary-500);
   font: var(--nb-button);
+  font-size: var(--nb-font-size-3);
+  line-height: var(--nb-line-heights-2);
 }
 
 .nb-text--caption {
   color: var(--nb-background-contrast-primary-500);
   font: var(--nb-caption);
+  font-size: var(--nb-font-size-2);
+  line-height: var(--nb-line-heights-3);
 }

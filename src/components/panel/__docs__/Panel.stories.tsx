@@ -30,7 +30,7 @@ const meta = {
     docs: {
       description: {
         component: [
-          'The Nebula **card**: an optional title above, body content, optional actions below. Use it to group content; use `FramePanel` for a whole page or major section.',
+          'The Nebula **card**: an optional title above, body content, optional actions below. Use it to group lightweight content; use `ScoopedPanel` for a whole page shell or action-docked surface.',
           '`outline` (`50|200|500|700`) sets border strength, `round` (`no|xs|lg`) the bottom-left corner. Give the title as `<Text component="h6" variant="header6">`.',
           'The inner surface swallows click events (`stopPropagation`) so a panel inside a clickable container acts as one unit — pass `onClick` for the panel\'s own action.',
           'Historical name: the component was renamed from `Paper` to `Panel`; `Paper` remains a deprecated alias.',

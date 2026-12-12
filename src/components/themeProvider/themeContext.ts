@@ -4,16 +4,31 @@ export const themes = ['light', 'dark'] as const;
 
 export type Theme = (typeof themes)[number];
 
+export const stylePresets = [
+  'apollo-ceramic',
+  'bauhaus-74',
+  'gemini-orbital',
+  'classic',
+] as const;
+
+export type StylePreset = (typeof stylePresets)[number];
+
 export type ThemeContextValue = {
   theme: Theme;
   setTheme: (theme: Theme) => void;
   themes: readonly Theme[];
+  stylePreset: StylePreset;
+  setStylePreset: (preset: StylePreset) => void;
+  stylePresets: readonly StylePreset[];
 };
 
 const defaultContext: ThemeContextValue = {
   theme: 'light',
   setTheme: () => {},
   themes,
+  stylePreset: 'apollo-ceramic',
+  setStylePreset: () => {},
+  stylePresets,
 };
 
 export const ThemeContext = createContext<ThemeContextValue | null>(null);

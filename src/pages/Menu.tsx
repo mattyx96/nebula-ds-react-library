@@ -29,6 +29,16 @@ export const MenuPage = () => {
 
   return (
     <>
+      <div className="nb-demo-page-header">
+        <Text component="h1" variant="header2">
+          Menu (Responsive Dropdown → Sheet)
+        </Text>
+        <Text component="p" variant="body2" className="nb-demo-page-header__sub">
+          Repaired size-S item typography (10px → 12px) and bottom-sheet portal sizing. Shrink
+          below 768px to see automatic bottom-sheet conversion.
+        </Text>
+      </div>
+
       <section className="nb-demo-menu__section">
         <Text component="h2" variant="header2" className="nb-demo-menu__title">
           Default

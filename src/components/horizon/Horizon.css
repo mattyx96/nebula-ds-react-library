@@ -1,0 +1,40 @@
+/* Nebula Horizon — Orbital, Solar Chromatic, Telemetry Wave & Classic modes */
+
+.nb-horizon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.nb-horizon--classic {
+  height: auto;
+}
+
+.nb-horizon__line {
+  transition: d 240ms ease, stroke 200ms ease;
+}
+
+.nb-horizon--telemetry.nb-horizon--scanning .nb-horizon__line {
+  animation: nb-horizon-scan 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes nb-horizon-scan {
+  0% {
+    opacity: 0.35;
+    transform: translateY(0px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+  100% {
+    opacity: 0.55;
+    transform: translateY(1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-horizon--telemetry.nb-horizon--scanning .nb-horizon__line {
+    animation: none;
+  }
+}

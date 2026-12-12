@@ -7,10 +7,11 @@ npm package: https://www.npmjs.com/package/nebula-ds-react-library
 
 ## Docs
 - [Consumer contract (README)](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/README.md): Install (fonts + style import + providers), component map, quick usage, theming, release workflow.
-- [Design language](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/docs/DESIGN_LANGUAGE.md): CANONICAL visual authority: variant roles, LCARS corner vocabulary, hard rules (no literal colors/sizes), do/don't examples.
+- [Design language](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/docs/DESIGN_LANGUAGE.md): CANONICAL visual authority: variant roles, LCARS corner & horizontal stacking grammar, hard rules (no literal colors/sizes), do/don't examples.
+- [Migration guide (v0.3 -> v2.0)](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/docs/MIGRATION.md): Breaking-change upgrade guide: Apollo Ceramic default, stylePresets, FramePanel/FrameConnector -> ScoopedPanel, upgraded Dialog/Toast/Input/Horizon, new controls.
 - [Palette](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/docs/PALETTE.md): Color roles, semantic tokens light/dark side by side, contrast constraints.
 - [Maintainer rules (AGENTS.md)](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/AGENTS.md): Rules for agents editing the repo: frozen variant names, zag pin, generated files, docs ownership.
-- [App shell example](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/examples/app-shell/README.md): THE FramePanel recipe: complete page in the frame with a slot map.
+- [App shell example](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/examples/app-shell/README.md): Complete page recipe inside ScoopedPanel with ScoopActionGroup, tactile controls, and Flash+Toast feedback.
 - [Examples index](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/examples/README.md): Copyable compositions.
 - [Consumer skill](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/skills/nebula-ds/SKILL.md): Installable agent skill: workflow, consumer rules, load-by-task routing to references/.
 - [Skill: design language](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/skills/nebula-ds/references/design-language.md): Consumer view of the visual system.
@@ -33,35 +34,37 @@ API detail: the source file (linked) carries JSDoc on every prop; Storybook rend
 - [Text](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/typography/Typography.tsx): Typography: Orbitron display/header roles, Roboto Mono body roles; component tag and visual variant are independent. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/foundations-typography--docs.
 
 ### forms
-- [Input](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/input/Input.tsx): Labeled field with helperText and errors list. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-input--docs.
+- [Input](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/input/Input.tsx): Labeled field with helperText, errors list, optional clearable toggle, and LCARS stacked action end-cap. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-input--docs.
 - [Select](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/select/Select.tsx): Listbox; value is string[] even single-select; multiple supported. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-select--docs.
 - [Checkbox](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/checkbox/Checkbox.tsx): Checkbox incl. "indeterminate"; form participation via name/value. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-checkbox--docs.
 - [RadioGroup](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/radioGroup/RadioGroup.tsx): Single-choice group from items array. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-radiogroup--docs.
+- [Switch](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/switch/Switch.tsx): Braun/LCARS detent rocker switch with ridged sliding thumb and ON/OFF readout. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-switch--docs.
+- [SegmentedControl](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/segmentedControl/SegmentedControl.tsx): Sculpted LCARS rail with gliding active capsule. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-segmentedcontrol--docs.
+- [Slider](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/slider/Slider.tsx): Vernier detent fader with ridged thumb, graduated ticks, live readout, and optional snap stops. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-slider--docs.
 
 ### overlays
 - [Menu](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/menu/Menu.tsx): Dropdown that becomes a bottom sheet on mobile (mode="auto"); items with icons/separators/disabled. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-menu--docs.
 - [Sheet](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/sheet/Sheet.tsx): Standalone bottom drawer with the Menu items API. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-sheet--docs.
-- [Dialog](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/dialog/Dialog.tsx): Modal dialog; role="alertdialog" for destructive confirms. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-dialog--docs.
+- [Dialog](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/dialog/Dialog.tsx): Modal dialog in a ScoopedPanel hull over a frosted center-luminous backdrop; supports titlePlacement and footerActions. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-dialog--docs.
 
 ### feedback
-- [ToastProvider / Toaster / useToast / createToastStore](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/toast/Toast.tsx): Toasts via useToast(): .create/.success/.error/.warning/.info/.loading; provider or module-level store. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-toast--docs.
+- [ToastProvider / Toaster / useToast / createToastStore](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/toast/Toast.tsx): Two-segment LCARS orbital capsule + Nebula IconButton toasts via useToast(). Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-toast--docs.
 - [FlashProvider / useFlash](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/flash/FlashProvider.tsx): Whole-UI blink: flash('error'|'success', {repeats, duration}). Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-flash--docs.
 
 ### layout
-- [FramePanel](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/framePanel/FramePanel.tsx): LCARS page frame; title XOR renderTitle; renderHeader/renderSide/renderFooter slots; inverse mirrors; connectors auto-collapse; a lone content child fills the frame width. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-framepanel--docs.
-- [Panel (alias Paper)](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/panel/Panel.tsx): Card: renderTitle above, children, renderActions below; outline 50/200/500/700, round no/xs/lg. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-panel--docs.
-- [FrameConnector / FrameConnectorNode](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/frameConnector/FrameConnector.tsx): Structural node+bridge element; divider, vertical, per-node hidden/fill. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-frameconnector--docs.
-- [Horizon](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/horizon/Horizon.tsx): Decorative decaying line band, theme-aware default color; aria-hidden it. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-horizon--docs.
+- [ScoopedPanel / ScoopActionGroup](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/scoopedPanel/ScoopedPanel.tsx): Unified SVG sculpted hull (replaces FramePanel & FrameConnector); outside/inside title, independent left & right flanks, uniform cornerRadius, responsive three-dots overflow. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-scoopedpanel--docs.
+- [Panel (alias Paper)](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/panel/Panel.tsx): Lightweight card: renderTitle above, children, renderActions below; outline 50/200/500/700, round no/xs/lg. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-panel--docs.
+- [Horizon](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/horizon/Horizon.tsx): Kinetic & orbital receding line band (modes: orbital [default], solar, telemetry, classic); aria-hidden it. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-horizon--docs.
 
 ### theme
-- [ThemeProvider / useTheme / themes](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/themeProvider/ThemeProvider.tsx): Scopes data-nb-theme to a subtree (default) or the whole document (target="document") — portalled overlays follow the document theme. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-themeprovider--docs.
+- [ThemeProvider / useTheme / themes / stylePresets](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/components/themeProvider/ThemeProvider.tsx): Scopes data-nb-theme and data-nb-style (apollo-ceramic default, bauhaus-74, gemini-orbital, classic) to subtree or document. Storybook: https://nebula-ds-react-library.irongalaxy.space/?path=/docs/components-themeprovider--docs.
 
 ### hooks
 - [useBreakpoint](https://raw.githubusercontent.com/mattyx96/nebula-ds-react-library/main/src/hook/useBreakpoint.ts): Responsive breakpoint state {current, isDesktop, isMobile, isTablet}.
 
 ## Rules agents break most often
-1. One `filled` Button per view/panel; the rest standard/outlined/text.
-2. `FramePanel` title XOR renderTitle — exactly one, never both, never neither.
+1. One `filled` Button per view/panel; horizontal button rows form pills (`< - - >`) or half-pills (`- - >`), never inward-pointing caps (`> - -`).
+2. Use `ScoopedPanel` + `ScoopActionGroup` for page shells and action-docked cards (`FramePanel` and `FrameConnector` were removed in 2.0).
 3. `Menu` switches to a bottom sheet on mobile by itself (mode="auto") — do not hand-roll a useBreakpoint switch.
 4. Feedback = flash() AND toast together on submit results.
 5. No literal colors/fonts/sizes/spacings/radii — var(--nb-*) tokens or Text variants only.

@@ -159,7 +159,13 @@ export const Sheet = (props: SheetProps) => {
         {Boolean(rightIcon) && <Icon size={size}>{rightIcon}</Icon>}
       </button>
       <Portal>
-        <div {...api.getPositionerProps()} className="nb-sheet__positioner">
+        <div
+          {...api.getPositionerProps()}
+          className={clsxMerge(
+            'nb-sheet__positioner',
+            `nb-sheet--size-${(size ?? 'M').toLowerCase()}`
+          )}
+        >
           <div {...api.getBackdropProps()} className="nb-sheet__backdrop" />
           <div
             {...api.getContentProps()}

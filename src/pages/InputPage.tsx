@@ -4,6 +4,8 @@ import {Checkbox} from '../components/checkbox/Checkbox.tsx';
 import {RadioGroup} from '../components/radioGroup/RadioGroup.tsx';
 import {Text} from '../components/typography/Typography.tsx';
 import {Button} from '../components/button/Button.tsx';
+import {useFlash} from '../components/flash/flashContext.ts';
+import {useToast} from '../components/toast/toastContext.ts';
 import {inputRoundedVariants, inputSizeVariants, inputVariantVariants} from '../variants/input';
 import {checkboxRoundedVariants, checkboxSizeVariants} from '../variants/checkbox';
 import {radioRoundedVariants, radioSizeVariants} from '../variants/radioGroup';
@@ -13,13 +15,37 @@ export const InputPage = () => {
   const [email, setEmail] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const {flash} = useFlash();
+  const toast = useToast();
 
   const nameError = submitted && name.trim().length === 0 ? ['Name is required'] : undefined;
   const emailError =
     submitted && !/^\S+@\S+\.\S+$/.test(email) ? ['Enter a valid email address'] : undefined;
 
+  const handleSubmit = () => {
+    setSubmitted(true);
+    const validName = name.trim().length > 0;
+    const validEmail = /^\S+@\S+\.\S+$/.test(email);
+    if (!validName || !validEmail) {
+      flash('error');
+      toast.error({title: 'Invalid form', description: 'Fix the highlighted fields.'});
+      return;
+    }
+    flash('success');
+    toast.success({title: 'Crew registered', description: `Welcome aboard, ${name}.`});
+  };
+
   return (
     <>
+      <div className="nb-demo-page-header">
+        <Text component="h1" variant="header2">
+          Form Controls: Input, Checkbox & RadioGroup
+        </Text>
+        <Text component="p" variant="body2" className="nb-demo-page-header__sub">
+          Repaired helper/error text sizing hierarchy, size-scaled Checkbox & RadioGroup labels
+          (via CSS <code>:has()</code>), and underline-only text variant radius handling.
+        </Text>
+      </div>
       <section className="nb-demo-menu__section">
         <Text component="h2" variant="header2" className="nb-demo-menu__title">
           Sizes
@@ -171,7 +197,7 @@ export const InputPage = () => {
               setRememberMe(false);
               setSubmitted(false);
             }}/>
-            <Button variant="filled" size="S" rounded="R" text="Submit" onClick={() => setSubmitted(true)}/>
+            <Button variant="filled" size="S" rounded="R" text="Submit" onClick={handleSubmit}/>
           </div>
         </div>
       </section>

@@ -132,18 +132,18 @@
   transform: rotate(180deg);
 }
 
-/* ---- Sizes (items scale with the trigger size) ---- */
+/* ---- Sizes (items scale with the trigger size; keep >= 12px for readability) ---- */
 .nb-menu--size-s .nb-menu__item {
   padding: var(--nb-2) var(--nb-3);
-  font-size: var(--nb-font-size-1);
+  font-size: var(--nb-font-size-2);
 }
 
 .nb-menu--size-m .nb-menu__item {
   padding: var(--nb-3) var(--nb-4);
-  font-size: var(--nb-font-size-2);
+  font-size: var(--nb-font-size-3);
 }
 
 .nb-menu--size-l .nb-menu__item {
   padding: var(--nb-4) var(--nb-5);
-  font-size: var(--nb-font-size-3);
+  font-size: var(--nb-font-size-4);
 }

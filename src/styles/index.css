@@ -5,11 +5,13 @@
 @import './tokens/primitives.css';
 @import './themes/light.css';
 @import './themes/dark.css';
+@import './presets.css';
 
 @import '../components/icon/Icon.css';
 @import '../components/button/Button.css';
 @import '../components/button/IconButton.css';
 @import '../components/panel/Panel.css';
+@import '../components/scoopedPanel/ScoopedPanel.css';
 @import '../components/menu/Menu.css';
 @import '../components/sheet/Sheet.css';
 @import '../components/select/Select.css';
@@ -17,9 +19,11 @@
 @import '../components/input/Input.css';
 @import '../components/checkbox/Checkbox.css';
 @import '../components/radioGroup/RadioGroup.css';
+@import '../components/switch/Switch.css';
+@import '../components/segmentedControl/SegmentedControl.css';
+@import '../components/slider/Slider.css';
+@import '../components/horizon/Horizon.css';
 @import '../components/typography/Typography.css';
-@import '../components/frameConnector/FrameConnector.css';
-@import '../components/framePanel/FramePanel.css';
 @import '../components/themeProvider/ThemeProvider.css';
 @import '../components/flash/Flash.css';
 @import '../components/toast/Toast.css';

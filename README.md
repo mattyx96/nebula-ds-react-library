@@ -6,6 +6,7 @@ orange, structure drawn as frames, everything token-driven.
 
 - **Storybook:** https://nebula-ds-react-library.irongalaxy.space
 - **Design language (read this before styling anything):** [`docs/DESIGN_LANGUAGE.md`](docs/DESIGN_LANGUAGE.md)
+- **Migration guide (v0.3 → v2.0 breaking changes):** [`docs/MIGRATION.md`](docs/MIGRATION.md)
 - **Palette and color roles:** [`docs/PALETTE.md`](docs/PALETTE.md)
 - **Copyable full-page examples:** [`examples/`](examples/)
 - **Tokens repository:** https://github.com/mattyx96/nebula-ds-tokens
@@ -20,13 +21,12 @@ bundled).
 pnpm add nebula-ds-react-library @heroicons/react class-variance-authority clsx
 ```
 
-**1. Load the fonts** — Orbitron and Roboto Mono are required, in `<head>`:
+**1. Load the fonts** — Orbitron and IBM Plex Mono are used by the default Apollo Ceramic preset (add Space Grotesk / Space Mono / Exo 2 / Roboto Mono if using other presets):
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
 ```
 
 **2. Import the stylesheet** once, in your entry file:
@@ -87,12 +87,12 @@ import { PlusIcon, TrashIcon } from '@heroicons/react/24/solid';
 | Group | Exports |
 | --- | --- |
 | **Actions** | `Button`, `IconButton` |
-| **Forms** | `Input`, `Select`, `Checkbox`, `RadioGroup` |
-| **Overlays** | `Dialog`, `Sheet`, `Menu` (responsive menu → sheet), `ToastProvider`, `Toaster`, `useToast`, `createToastStore` |
+| **Forms & hardware** | `Input` (with optional LCARS stacked `action`), `Select`, `Checkbox`, `RadioGroup`, `Switch`, `SegmentedControl`, `Slider` |
+| **Overlays** | `Dialog` (frosted backdrop + `ScoopedPanel` hull), `Sheet`, `Menu` (responsive menu → sheet), `ToastProvider`, `Toaster`, `useToast`, `createToastStore` |
 | **Feedback** | `FlashProvider`, `useFlash` (`flash('error' \| 'success')` blinks the whole UI) |
-| **Layout & frames** | `FramePanel` (page frame), `Panel` (card, alias `Paper`), `FrameConnector`, `Horizon` (decorative line band) |
-| **Typography** | `Text` — Orbitron display/headers (`display1-2`, `header1-6`, `button`, `caption`), Roboto Mono body (`body1-5`) |
-| **Theme & utils** | `ThemeProvider`, `useTheme`, `themes`, `Icon` (icon sizing wrapper), `useBreakpoint` |
+| **Layout & hulls** | `ScoopedPanel`, `ScoopActionGroup` (unified sculpted hull — replaces `FramePanel` & `FrameConnector`), `Panel` (card, alias `Paper`), `Horizon` (`orbital` / `solar` / `telemetry` / `classic`) |
+| **Typography** | `Text` — display/headers (`display1-2`, `header1-6`, `button`, `caption`), monospace body (`body1-5`) |
+| **Theme & utils** | `ThemeProvider` (`theme` + `stylePreset`), `useTheme`, `themes`, `stylePresets`, `Icon`, `useBreakpoint` |
 | **Tokens** | `config` namespace from `nebula-ds-tokens` (`lightJsTokens`, `darkJsTokens`, `tw`, `utilities`) |
 
 ### The two contract rules agents break most often

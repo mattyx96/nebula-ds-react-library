@@ -1,4 +1,5 @@
-import {forwardRef, useId, type ComponentPropsWithRef} from 'react';
+import {forwardRef, useId, type ComponentPropsWithRef, type ReactNode} from 'react';
+import {XMarkIcon} from '@heroicons/react/24/solid';
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import type {InputRounded, InputSize, InputVariant} from '../../variants/input';
 import {inputVariants} from '../../variants/input';
@@ -10,7 +11,7 @@ export interface InputProps extends InputElementProps {
   /** Label rendered above the input. */
   label?: string;
   /** Custom content for the label slot (replaces `label`). */
-  labelContent?: React.ReactNode;
+  labelContent?: ReactNode;
   /** Text shown as a helper/description under the input. */
   helperText?: string;
   /** Error messages rendered under the input. */
@@ -22,13 +23,23 @@ export interface InputProps extends InputElementProps {
   fullWidth?: boolean;
   /** Renders a required asterisk next to the label. */
   isRequired?: boolean;
+  /**
+   * Optional action button paired to the right in an LCARS two-segment stack
+   * (e.g. `<Button size="M" variant="filled" rounded="R" text="Send" />`).
+   * Automatically shapes the field well as a matching `rounded="L"` capsule.
+   */
+  action?: ReactNode;
+  /** Show an inline clear (`×`) button inside a stacked input when `onClear` is provided and `value` is non-empty. */
+  clearable?: boolean;
+  /** Callback invoked when the inline clear button is clicked. */
+  onClear?: () => void;
   className?: string;
   labelClassName?: string;
 }
 
 /**
- * Text input. Handles label, errors, helper text and the design-system
- * variants/sizes/rounding. The standard input of the design system.
+ * Text input. Handles label, errors, helper text, design-system
+ * variants/sizes/rounding, and optional LCARS stacked action pairing (`action`).
  */
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   (
@@ -42,9 +53,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       rounded,
       fullWidth,
       isRequired,
+      action,
+      clearable,
+      onClear,
       className,
       labelClassName,
       id,
+      value,
       ...rest
     },
     ref
@@ -53,9 +68,22 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     const inputId = id ?? generatedId;
 
     const isInvalid = Boolean(errors && errors.length > 0);
+    const hasClear =
+      Boolean(clearable && onClear) &&
+      typeof value === 'string' &&
+      value.length > 0 &&
+      !rest.disabled;
+
+    const useStackedShell = Boolean(action || clearable);
 
     return (
-      <div className={clsxMerge('nb-input__wrapper', fullWidth && 'nb-input__wrapper--full', className)}>
+      <div
+        className={clsxMerge(
+          'nb-input__wrapper',
+          (fullWidth || useStackedShell) && 'nb-input__wrapper--full',
+          className
+        )}
+      >
         {(label || labelContent) && (
           <label htmlFor={inputId} className={clsxMerge('nb-input__label', labelClassName)}>
             {labelContent ?? (
@@ -66,17 +94,53 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             )}
           </label>
         )}
-        <input
-          id={inputId}
-          ref={ref}
-          aria-invalid={isInvalid || undefined}
-          className={clsxMerge(
-            inputVariants({size, variant, rounded}),
-            isInvalid && 'nb-input--invalid',
-            rest.disabled && 'nb-input__field--disabled',
-          )}
-          {...rest}
-        />
+
+        {useStackedShell ? (
+          <div className="nb-input__stack">
+            <div
+              className={clsxMerge(
+                'nb-input__well',
+                !action && 'nb-input__well--solo',
+                isInvalid && 'nb-input__well--invalid',
+                rest.disabled && 'nb-input__well--disabled'
+              )}
+            >
+              <input
+                id={inputId}
+                ref={ref}
+                value={value}
+                aria-invalid={isInvalid || undefined}
+                className="nb-input__well-field"
+                {...rest}
+              />
+              {hasClear && (
+                <button
+                  type="button"
+                  className="nb-input__clear"
+                  aria-label="Clear input"
+                  onClick={onClear}
+                >
+                  <XMarkIcon width={14} height={14}/>
+                </button>
+              )}
+            </div>
+            {action && <div className="nb-input__action">{action}</div>}
+          </div>
+        ) : (
+          <input
+            id={inputId}
+            ref={ref}
+            value={value}
+            aria-invalid={isInvalid || undefined}
+            className={clsxMerge(
+              inputVariants({size, variant, rounded}),
+              isInvalid && 'nb-input--invalid',
+              rest.disabled && 'nb-input__field--disabled'
+            )}
+            {...rest}
+          />
+        )}
+
         {isInvalid ? (
           <span className="nb-input__error">{errors?.map((e, i) => <span key={i}>{e}</span>)}</span>
         ) : (

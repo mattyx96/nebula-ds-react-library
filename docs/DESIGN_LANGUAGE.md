@@ -10,15 +10,15 @@ Nebula is a retro-futuristic system: 1970s space-age optimism, Bauhaus geometry,
 and the structural language of Star Trek's LCARS interface.
 
 - **Typography**: `Orbitron` (500–800) carries display, headers, buttons and
-  captions; `Roboto Mono` (400) carries all body copy and field labels. Body
-  text being monospace is deliberate — it reads as a ship's console.
-- **Color**: one vivid orange (`#E6873E`, `--nb-primary-500`) reserved for
-  primary actions and structure, one red-orange (`#E35A3D`,
-  `--nb-secondary-500`) for pressed/emergency states, on warm bone neutrals.
-  See [`PALETTE.md`](PALETTE.md).
-- **Structure over decoration**: pages are frames (`FramePanel`), cards are
-  panels (`Panel`), and the curved "frame connector" nodes are load-bearing
-  structure, never ornament.
+  captions; `IBM Plex Mono` (default Apollo Ceramic) / `Roboto Mono` (Classic)
+  carries all body copy and field labels. Body text being monospace is
+  deliberate — it reads as a ship's console.
+- **Style presets**: Apollo Ceramic ships as the 2.0 default, alongside
+  built-in `bauhaus-74`, `gemini-orbital`, and `classic` presets selectable on
+  `<ThemeProvider stylePreset={...}>`.
+- **Structure over decoration**: pages and action-docked surfaces are unified
+  sculpted SVG hulls (`ScoopedPanel`), lightweight cards are `Panel`, and
+  `Horizon` provides orbital, solar, telemetry, or classic decorative bands.
 - **One heavy corner per element**: a single fully-rounded corner is the
   signature LCARS gesture (see Corners).
 
@@ -51,9 +51,9 @@ them is a review failure, not a style preference.
    through their props (`size`, `variant`, `rounded`, `outline`, `className`).
    `className` may add layout (flex, grid, margin) but must not override
    component internals.
-8. **Don't hand-roll LCARS shapes.** A page frame is `FramePanel`, a card is
-   `Panel`, a connector is `FrameConnector`, a decorative band is `Horizon`.
-   Compose them; never draw the geometry yourself.
+8. **Don't hand-roll LCARS shapes.** A page shell or action-docked container
+   is `ScoopedPanel`, a lightweight card is `Panel`, a decorative band is
+   `Horizon`. Compose them; never draw the geometry yourself.
 9. **Icons** come from `@heroicons/react` (peer dependency) and are passed
    through `leftIcon` / `rightIcon` (Button), `icon` (IconButton/Menu items)
    or the `Icon` sizing wrapper. 16 px inside menus and selects, the
@@ -115,22 +115,47 @@ sits against. A button in a panel's footer row uses `rounded="R"` (or
 `LBottom`/`RBottom` at the very edge) so the frame reads as one continuous
 shape. Buttons mirrored by `inverse` layouts flip to the `L*` family.
 
-### Panels and frames
+**Horizontal button stacking (pill or half-pill)**: adjacent buttons in a
+horizontal row must form either a **full pill** (`< - - - >`) or a
+**half-pill** (`- - - >` / `< - - -`). Never point a heavy rounded cap inward
+into an adjacent sibling button.
 
-- **`Panel`** (a card): optional `renderTitle` above, `children` body,
-  `renderActions` below; `outline` (`50|200|500|700`) sets border strength,
-  `round` (`no|xs|lg`) sets the bottom-left corner. Use for grouping content.
-- **`FramePanel`** (a page): the LCARS frame around a whole page or a major
-  section. Slots: `title`/`renderTitle` (exactly one, XOR), `renderHeader`
-  (actions opposite the title), `renderSideHeader`, `renderSide` (side action
-  stack — becomes a top strip on mobile), `renderFooter`, `inverse` (mirrors
-  the whole frame). The frame connectors collapse automatically below
-  internal width thresholds; never disable that behaviour manually.
-  Slot-by-slot detail lives in
-  [`skills/nebula-ds/references/components/frame-layout.md`](../skills/nebula-ds/references/components/frame-layout.md)
-  and [`examples/app-shell`](../examples/app-shell).
-- **`FrameConnector`**: the curved node + bridge elements. Sizing `S/M/L`,
-  `vertical`, `divider` (bridge only), per-node `hidden`/`fill`/`className`.
+```
+Full pill   < - - - >    rounded="L"  Default  Default  rounded="R"
+Half-pill   - - - >      Default      Default  Default  rounded="R"
+Mirrored    < - - -      rounded="L"  Default  Default  Default
+
+Invalid     > - -        cap points inward into the next button
+Invalid     - > -        cap breaks the middle of the stack
+Invalid     > > >        repeated caps fight each other
+```
+
+- **Outer ends only**: inner buttons in a horizontal row always stay
+  `rounded="Default"` (`-`). Only the outer free end(s) carry `L` / `R` (or
+  the matching corner variant).
+- **Action rows & footers**: place secondary actions flat (`Default`) on the
+  left and the primary `filled` action on the far right with `rounded="R"`
+  (`- - >`), or cap both outer ends (`< - >`). In an `inverse` layout, mirror
+  the half-pill to `< - -`.
+- **Responsive overflow (`⋯`)**: when a horizontal row collapses extra actions
+  into an overflow menu trigger, keep the rounded cap on the outermost visible
+  button — never leave a rounded cap pointing into the overflow trigger.
+
+### Panels and hulls
+
+- **`ScoopedPanel`** (page shell & action-docked surface — replaces legacy
+  `FramePanel` & `FrameConnector`): continuous ResizeObserver-driven SVG hull
+  with uniform compass corners (`--nb-scoop-base-r` / `cornerRadius`), outside
+  title by default (`titlePlacement="outside" | "inside"`), top-right
+  `headerActions`, independent `leftSideActions` & `rightSideActions`, and
+  `footerActions`. Pair with `ScoopActionGroup` for automatic responsive
+  three-dots overflow menus and compliant horizontal button stacking.
+- **`Panel`** (lightweight card): optional `renderTitle` above, `children`
+  body, `renderActions` below; `outline` (`50|200|500|700`) sets border
+  strength, `round` (`no|xs|lg`) sets the bottom-left corner.
+- **Tactile controls**: `Switch` (detent rocker), `SegmentedControl` (gliding
+  rail), `Slider` (vernier fader with detent stops), and `Input` with optional
+  LCARS stacked `action` end-cap.
 
 ### Typography — `Text` variants
 
@@ -184,8 +209,8 @@ hand-edit them.
 </div>
 ```
 
-**Don't** — drawing a frame by hand with divs and SVGs.
-**Do** — `<FramePanel title="Ship status" renderHeader={…} renderFooter={…}>`.
+**Don't** — drawing a sculpted hull by hand with divs and SVGs.
+**Do** — `<ScoopedPanel tabTitle="Ship status" headerActions={…} footerActions={…}>`.
 
 **Don't** — `<h3 style={{fontFamily: 'Orbitron', fontSize: 30}}>` headings.
 **Do** — `<Text component="h3" variant="header3">`.

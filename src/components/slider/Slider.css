@@ -1,0 +1,120 @@
+/* Nebula Slider — Vernier Detent Fader */
+
+.nb-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nb-3);
+  width: 100%;
+}
+
+.nb-slider--disabled {
+  opacity: var(--nb-button-opacity-disabled);
+}
+
+.nb-slider__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--nb-2);
+}
+
+.nb-slider__label {
+  font-family: var(--nb-font-families-orbitron);
+  font-size: var(--nb-font-size-2);
+  font-weight: var(--nb-font-weights-orbitron-2);
+  color: var(--nb-background-contrast-primary-500);
+}
+
+.nb-slider__readout {
+  color: var(--nb-primary-500);
+}
+
+.nb-slider__well {
+  position: relative;
+  height: var(--nb-8);
+  border-radius: var(--nb-border-radius-50) var(--nb-border-radius-250) var(--nb-border-radius-250)
+    var(--nb-border-radius-50);
+  background-color: var(--nb-background-secondary-default);
+  border: var(--nb-border-1) solid var(--nb-background-accent-500);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.nb-slider__well:focus-within {
+  border-color: var(--nb-primary-500);
+  box-shadow: 0 0 0 var(--nb-border-0-5) var(--nb-primary-500);
+}
+
+.nb-slider__fill {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  background-color: color-mix(in oklab, var(--nb-primary-500) 28%, transparent);
+  pointer-events: none;
+}
+
+.nb-slider__ticks {
+  position: absolute;
+  inset-inline: var(--nb-4);
+  bottom: var(--nb-1);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.nb-slider__tick {
+  width: var(--nb-border-0-5);
+  height: var(--nb-2);
+  background-color: var(--nb-background-contrast-primary-200);
+  opacity: 0.45;
+}
+
+.nb-slider__tick--major {
+  height: var(--nb-4);
+  width: var(--nb-border-1);
+  opacity: 0.8;
+}
+
+.nb-slider__thumb {
+  position: absolute;
+  top: var(--nb-1);
+  width: 30px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nb-border-2);
+  border-radius: var(--nb-border-radius-20) var(--nb-border-radius-200) var(--nb-border-radius-200)
+    var(--nb-border-radius-20);
+  background-color: var(--nb-paper-background-primary);
+  border: var(--nb-border-1) solid var(--nb-primary-500);
+  pointer-events: none;
+}
+
+.nb-slider__grip {
+  width: var(--nb-border-1);
+  height: var(--nb-4);
+  border-radius: var(--nb-border-0-5);
+  background-color: var(--nb-background-accent-500);
+}
+
+.nb-slider__native {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.nb-slider__native:disabled {
+  cursor: not-allowed;
+}
+
+.nb-slider__stops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nb-1);
+}

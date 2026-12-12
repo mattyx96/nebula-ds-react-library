@@ -10,8 +10,18 @@
 
 html {
   font-family: var(--nb-font-families-orbitron);
+  color-scheme: light;
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
+}
+
+:root[data-nb-theme='dark'],
+[data-nb-theme='dark'] {
+  color-scheme: dark;
+}
+
+[data-nb-theme='light'] {
+  color-scheme: light;
 }
 
 body {

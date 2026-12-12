@@ -1,0 +1,226 @@
+# Nebula Design System — Migration Guide (v0.3 → v2.0)
+
+Nebula 2.0 is a **major visual and architectural upgrade**. Updating
+`nebula-ds-react-library` brings the **Apollo Ceramic** visual system, unified
+sculpted `ScoopedPanel` hulls, frosted modals, two-segment orbital LCARS
+toasts, tactile hardware controls (`Switch`, `SegmentedControl`, `Slider`),
+repaired fluid typography, and corrected `IconButton` optical centering
+straight into every consuming product.
+
+Because 2.0 removes legacy `FramePanel` and `FrameConnector` and changes
+several defaults, follow this guide when upgrading from `0.3.x`.
+
+---
+
+## 1. Visual Default & Style Presets (`ThemeProvider`)
+
+### What changed
+- **Apollo Ceramic** is now the default visual preset shipped in
+  `nebula-ds-react-library/style`:
+  - Fonts: `Orbitron` (display/headers/buttons) + `IBM Plex Mono` (body/fields)
+  - Palette: warm alabaster (`#F4F2EC`) light & deep anodized slate (`#1B1D20`) dark
+  - Control heights: `S 36px / M 46px / L 56px` (down from `43 / 59 / 69px`)
+- `ThemeProvider` and `useTheme()` now expose `stylePreset` / `setStylePreset`
+  with four built-in presets:
+  - `'apollo-ceramic'` *(default)*
+  - `'bauhaus-74'` (`Space Grotesk` + `Space Mono`)
+  - `'gemini-orbital'` (`Exo 2` + `Space Mono`)
+  - `'classic'` *(original v0.3 bone & charcoal tokens, with all UX fixes applied)*
+
+### Action required
+1. **Load `IBM Plex Mono`** in your app's `<head>` (plus `Space Grotesk`,
+   `Space Mono`, or `Exo 2` if you plan to use those presets):
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@400..900&display=swap"
+  rel="stylesheet"
+/>
+```
+
+2. **Want to keep the v0.3 bone palette while migrating gradually?** Pass
+   `stylePreset="classic"` to your root `ThemeProvider`:
+
+```tsx
+<ThemeProvider theme="light" stylePreset="classic" target="document">
+  {children}
+</ThemeProvider>
+```
+
+---
+
+## 2. Breaking Removal: `FramePanel` & `FrameConnector` → `ScoopedPanel`
+
+`FramePanel`, `FrameConnector`, and `FrameConnectorNode` have been **removed**
+in favor of the unified **`ScoopedPanel`** and **`ScoopActionGroup`**.
+
+### Prop mapping
+
+| v0.3 `FramePanel` prop | v2.0 `ScoopedPanel` prop | Notes |
+| --- | --- | --- |
+| `title` / `renderTitle` | `tabTitle` (+ optional `badge`, `titlePlacement`) | `titlePlacement` defaults to `'outside'`; pass `'inside'` to keep the title under the raised roof |
+| `renderHeader` | `headerActions` | Docked top-right on the same row as `tabTitle` |
+| `renderSide` | `leftSideActions` and/or `rightSideActions` | Independent left & right flank coves — can be used simultaneously |
+| `inverse` | *(removed)* | Put actions directly in `rightSideActions` / `footerAlign="left"` instead |
+| `renderFooter` | `footerActions` (+ `footerAlign`) | Bottom-right by default |
+| `renderSideHeader` | *(removed)* | Place compact utility controls in `headerActions` |
+| *(none)* | `cornerRadius` / `dockGap` / `accentBorder` | Single uniform compass radius across all outer corners and concave fillets |
+
+### Before (v0.3)
+
+```tsx
+import {Button, FramePanel, IconButton} from 'nebula-ds-react-library';
+
+<FramePanel
+  title="Ship status"
+  renderHeader={<Button size="S" variant="standard" text="Export" />}
+  renderSide={<IconButton size="S" variant="standard" icon={<CogIcon />} aria-label="Settings" />}
+  renderFooter={
+    <>
+      <Button size="S" variant="standard" text="Reset" />
+      <Button size="S" variant="filled" rounded="R" text="Save" />
+    </>
+  }
+>
+  {content}
+</FramePanel>;
+```
+
+### After (v2.0)
+
+```tsx
+import {
+  ScoopActionGroup,
+  ScoopedPanel,
+  Text,
+} from 'nebula-ds-react-library';
+
+<ScoopedPanel
+  tabTitle={<Text component="span" variant="header5">Ship status</Text>}
+  badge="LIVE"
+  headerActions={
+    <ScoopActionGroup
+      items={[{id: 'export', label: 'Export', variant: 'outlined', onClick: onExport}]}
+    />
+  }
+  leftSideActions={
+    <ScoopActionGroup
+      orientation="vertical"
+      items={[{id: 'settings', label: 'Settings', icon: <CogIcon />, iconOnly: true, rounded: 'L'}]}
+    />
+  }
+  footerActions={
+    <ScoopActionGroup
+      items={[
+        {id: 'reset', label: 'Reset', onClick: onReset},
+        {id: 'save', label: 'Save', variant: 'filled', onClick: onSave},
+      ]}
+    />
+  }
+>
+  {content}
+</ScoopedPanel>;
+```
+
+> **Note:** Lightweight cards can continue using `<Panel>` unchanged. Standalone
+> `<FrameConnector divider />` bars can be replaced with standard hairline
+> dividers (`border-top: var(--nb-border-0-5) solid var(--nb-background-accent-200)`).
+
+---
+
+## 3. Upgraded Components
+
+### `Dialog`
+- Now renders inside a `ScoopedPanel` hull over a **center-luminous frosted
+  backdrop** (`blur(22px)`) that matches both Light and Dark themes.
+- Close trigger is now a real Nebula `<IconButton size="S" variant="standard" rounded="R" />`.
+- **New optional props**: `titlePlacement` (`'outside' | 'inside'`), `badge`,
+  `footerActions`, `accentBorder` (default `true`), `cornerRadius`.
+- Existing `open`, `defaultOpen`, `onOpenChange`, `title`, `description`,
+  `trigger`, `text`, and `children` props continue to work. Move modal action
+  rows from `children` into `footerActions` to dock them cleanly into the
+  bottom-right cutout.
+
+### `Toast`
+- Upgraded to a **two-segment LCARS stack**: a `rounded="L"` orbital countdown
+  capsule paired across an `8px` air gap with a real Nebula
+  `<IconButton size="M" variant="standard" rounded="R" />` dismiss cap.
+- `ToastProvider`, `Toaster`, `useToast()`, and `createToastStore()` keep the
+  exact same API — no code changes required.
+- Portalled viewports now forward both `data-nb-theme` and `data-nb-style`.
+
+### `Input`
+- Existing single-field `<Input />` usage is unchanged.
+- **New optional props** for LCARS stacked command / search bars:
+  - `action`: renders a paired `rounded="L"` input well + `8px` air gap + your
+    `<Button size="M" rounded="R" />` end-cap.
+  - `clearable` + `onClear`: renders an inline `×` clear button when non-empty.
+
+```tsx
+<Input
+  label="Command Transceiver"
+  value={command}
+  onChange={(e) => setCommand(e.target.value)}
+  clearable
+  onClear={() => setCommand('')}
+  action={
+    <Button type="submit" size="M" variant="filled" rounded="R" text="Send" />
+  }
+/>
+```
+
+### `Horizon`
+- **Breaking default change**: `mode` now defaults to `'orbital'` (planetary
+  horizon curve) instead of flat stripes.
+- Available modes: `'orbital' | 'solar' | 'telemetry' | 'classic'`.
+- New props: `curvature` (default `42`), `scanning` (default `true`).
+- Pass `mode="classic"` to restore v0.3 straight monochrome stripes.
+
+---
+
+## 4. New Exported Components
+
+Nebula 2.0 adds three tactile Braun / LCARS hardware controls:
+
+- **`Switch`**: detent rocker switch (`label`, `description`, `checked`,
+  `defaultChecked`, `onCheckedChange`, `onLabel`, `offLabel`, `disabled`).
+- **`SegmentedControl`**: gliding capsule rail (`label`, `options`, `value`,
+  `defaultValue`, `onValueChange`, `disabled`).
+- **`Slider`**: vernier detent fader (`label`, `value`, `defaultValue`, `min`,
+  `max`, `step`, `unit`, `stops`, `onValueChange`, `disabled`).
+
+---
+
+## 5. New Design Language Rule: Horizontal Button Stacking
+
+Adjacent buttons in a horizontal row must now form either a **full pill**
+(`< - - - >`) or a **half-pill** (`- - - >` / `< - - -`):
+
+```tsx
+// ✅ Half-pill footer (- - >): secondary actions flat, primary filled on far right
+<Button size="S" variant="standard" rounded="Default" text="Discard" />
+<Button size="S" variant="standard" rounded="Default" text="Reset" />
+<Button size="S" variant="filled" rounded="R" text="Commit" />
+
+// ✅ Full pill toolbar (< - >)
+<Button size="S" variant="standard" rounded="L" text="Info" />
+<Button size="S" variant="outlined" rounded="Default" text="Warning" />
+<Button size="S" variant="filled" rounded="R" text="Success" />
+```
+
+Never point a rounded cap inward toward an adjacent sibling button (`> - -`,
+`- > -`, or `> > >`). See [`docs/DESIGN_LANGUAGE.md`](DESIGN_LANGUAGE.md) for
+the full specification.
+
+---
+
+## 6. Upgrade Checklist
+
+- [ ] Add `IBM Plex Mono` to your HTML font `<link>` (and preset fonts if used)
+- [ ] Replace `<FramePanel>` / `<FrameConnector>` imports with `<ScoopedPanel>` / `<ScoopActionGroup>`
+- [ ] Move `<Dialog>` action buttons into `footerActions` where appropriate
+- [ ] Pass `mode="classic"` on `<Horizon>` if you specifically want flat v0.3 stripes
+- [ ] Audit horizontal button rows so rounded caps sit only on outer ends (`< - - >` or `- - >`)
+- [ ] Verify Light and Dark modes (or pass `stylePreset="classic"` for a phased rollout)

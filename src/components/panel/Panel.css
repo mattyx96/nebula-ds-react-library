@@ -26,10 +26,13 @@
 
 .nb-panel--round-xs {
   border-bottom-left-radius: var(--nb-paper-border-radius-md);
+  padding-bottom: var(--nb-6);
 }
 
 .nb-panel--round-lg {
   border-bottom-left-radius: var(--nb-paper-border-radius-big);
+  padding-bottom: var(--nb-7);
+  padding-inline-start: var(--nb-7);
 }
 
 .nb-panel--outline-700 {

@@ -196,7 +196,10 @@ export const Select = (props: SelectProps) => {
         ))}
       </select>
       <Portal>
-        <div {...api.getPositionerProps()} className="nb-select__positioner">
+        <div
+          {...api.getPositionerProps()}
+          className={clsxMerge('nb-select__positioner', selectVariants({size, align}))}
+        >
           <ul
             {...api.getContentProps()}
             className={clsxMerge(selectContentVariants({round, outline}), contentClassName)}

@@ -158,18 +158,18 @@
   color: var(--nb-button-background-primary);
 }
 
-/* ---- Sizes (items scale with the trigger size) ---- */
+/* ---- Sizes (items scale with the trigger size; keep >= 12px for readability) ---- */
 .nb-select--size-s .nb-select__item {
   padding: var(--nb-2) var(--nb-3);
-  font-size: var(--nb-font-size-1);
+  font-size: var(--nb-font-size-2);
 }
 
 .nb-select--size-m .nb-select__item {
   padding: var(--nb-3) var(--nb-4);
-  font-size: var(--nb-font-size-2);
+  font-size: var(--nb-font-size-3);
 }
 
 .nb-select--size-l .nb-select__item {
   padding: var(--nb-4) var(--nb-5);
-  font-size: var(--nb-font-size-3);
+  font-size: var(--nb-font-size-4);
 }

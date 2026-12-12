@@ -14,6 +14,7 @@
   color: var(--nb-button-text-color-default);
 
   box-shadow: 0 0 0 var(--nb-border-1) var(--nb-button-background-primary);
+  transition: box-shadow 140ms ease, background-color 140ms ease, color 140ms ease, transform 100ms ease;
 }
 
 .nb-button:hover:not(:disabled) {
@@ -40,6 +41,7 @@
   background-color: var(--nb-button-background-primary);
   color: var(--nb-button-text-color-primary);
   box-shadow: 0 0 0 var(--nb-border-1) var(--nb-button-background-primary);
+  transition: box-shadow 140ms ease, background-color 140ms ease, color 140ms ease, transform 100ms ease;
 }
 
 .nb-button--standard {
@@ -52,12 +54,14 @@
 
 .nb-button--outlined {
   box-shadow: 0 0 0 var(--nb-border-1) var(--nb-button-background-primary);
+  transition: box-shadow 140ms ease, background-color 140ms ease, color 140ms ease, transform 100ms ease;
 }
 
-/* Sizes — define per-size radius + compensation custom props */
+/* Sizes — define per-size font size, min-height, radius + compensation custom props */
 .nb-button--size-s {
   padding: var(--nb-button-spacing-xs-v-default) var(--nb-button-spacing-xs-h-default);
-  height: var(--nb-button-sm);
+  min-height: var(--nb-button-sm);
+  font-size: var(--nb-font-size-2);
   --nb-btn-radius: var(--nb-button-border-radius-xs-default);
   --nb-btn-radius-big: var(--nb-button-border-radius-xs-big);
   --nb-btn-compensation: var(--nb-button-spacing-xs-compensation);
@@ -65,7 +69,8 @@
 
 .nb-button--size-m {
   padding: var(--nb-button-spacing-md-v-default) var(--nb-button-spacing-md-h-default);
-  height: var(--nb-button-md);
+  min-height: var(--nb-button-md);
+  font-size: var(--nb-font-size-3);
   --nb-btn-radius: var(--nb-button-border-radius-md-lg-default);
   --nb-btn-radius-big: var(--nb-button-border-radius-md-big);
   --nb-btn-compensation: var(--nb-button-spacing-md-compensation);
@@ -73,7 +78,8 @@
 
 .nb-button--size-l {
   padding: var(--nb-button-spacing-lg-v-default) var(--nb-button-spacing-lg-h-default);
-  height: var(--nb-button-lg);
+  min-height: var(--nb-button-lg);
+  font-size: var(--nb-font-size-4);
   --nb-btn-radius: var(--nb-button-border-radius-md-lg-default);
   --nb-btn-radius-big: var(--nb-button-border-radius-lg-big);
   --nb-btn-compensation: var(--nb-button-spacing-lg-compensation);
@@ -99,7 +105,7 @@
 
 .nb-button--rounded-rbottom {
   border-radius: var(--nb-btn-radius) var(--nb-btn-radius) var(--nb-btn-radius-big) var(--nb-btn-radius);
-  padding-left: var(--nb-btn-compensation);
+  padding-right: var(--nb-btn-compensation);
 }
 
 .nb-button--rounded-ltop {
@@ -109,5 +115,5 @@
 
 .nb-button--rounded-lbottom {
   border-radius: var(--nb-btn-radius) var(--nb-btn-radius) var(--nb-btn-radius) var(--nb-btn-radius-big);
-  padding-right: var(--nb-btn-compensation);
+  padding-left: var(--nb-btn-compensation);
 }

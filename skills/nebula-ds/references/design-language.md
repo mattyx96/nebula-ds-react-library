@@ -28,8 +28,13 @@ LBottom  ┌────┐
          ╰────┘
 ```
 
-- Footer rows: primary takes `rounded="R"` (or `"LBottom"`);
-  an `inverse` frame flips it to the `L*` family.
+- **Horizontal button stacking**: adjacent buttons in a row form either a full
+  pill (`< - - - >`: `L`, `Default`…, `R`) or a half-pill (`- - - >` or
+  mirrored `< - - -`). Inner buttons stay `Default` — never point a rounded cap
+  inward into a sibling (`> - -`, `- > -`, or `> > >` are non-compliant).
+- Footer rows: place secondary actions flat (`Default`) on the left and the
+  primary `filled` action on the far right with `rounded="R"` (`- - >`, or
+  `< - >`); an `inverse` frame flips it to the `L*` family (`< - -`).
 - `RTop`/`RBottom`/`LTop`/`LBottom` add compensation padding that shifts the
   label away from the fat corner — don't fight it with extra padding.
 
