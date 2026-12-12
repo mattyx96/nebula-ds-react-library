@@ -667,6 +667,11 @@
   margin: 0 auto;
 }
 
+.nb-recipe-form--wide {
+  width: min(100%, 560px);
+  min-width: min(440px, 100%);
+}
+
 .nb-recipe-fields {
   display: flex;
   flex-direction: column;
