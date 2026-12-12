@@ -1,92 +1,122 @@
-/* Nebula Flash — temporary color feedback layer.
- * Applies the error/success tone by overriding the Nebula semantic color
- * tokens under the `.nb-flash--*` class, keeping the same token roles
- * (light surfaces, dark text, accent borders) so the UI stays recognizable.
- * Signal colors reference the palette tokens directly: red-500/red-700 for
- * danger, shamrock for success; surface tints are derived with color-mix.
+/* Nebula Flash — whole-UI temporary color feedback layer.
+ * Overrides the full Nebula 2.0 semantic token surface (flat panels, sculpted
+ * SVG hulls, buttons, tactile controls, borders, and contrast inks) using
+ * palette primitives + oklab color-mix so the entire UI shifts as one cohesive
+ * architectural surface without breaking contrast in Light or Dark themes.
  */
 
-/* ---- Theme-invariant primitives ---- */
+/* ---- Error tone (Light theme) ---- */
 .nb-flash--error {
+  --nb-primary-500: var(--nb-red-500);
+  --nb-primary-300: color-mix(in oklab, var(--nb-red-500) 45%, var(--nb-white));
+  --nb-secondary-500: var(--nb-red-700);
+  --nb-secondary-300: var(--nb-red-500);
+
+  --nb-background-primary: color-mix(in oklab, var(--nb-red-500) 9%, var(--nb-white));
+  --nb-paper-background-primary: color-mix(in oklab, var(--nb-red-500) 6%, var(--nb-white));
+  --nb-background-secondary-default: color-mix(in oklab, var(--nb-red-500) 15%, var(--nb-white));
+  --nb-background-accent-200: color-mix(in oklab, var(--nb-red-500) 28%, var(--nb-white));
+  --nb-background-accent-500: var(--nb-red-500);
+
+  --nb-background-contrast-primary-50: color-mix(in oklab, var(--nb-red-500) 10%, var(--nb-white));
+  --nb-background-contrast-primary-200: color-mix(in oklab, var(--nb-red-700) 82%, var(--nb-black));
+  --nb-background-contrast-primary-500: var(--nb-red-700);
+
   --nb-button-background-primary: var(--nb-red-500);
   --nb-button-background-secondary: var(--nb-red-700);
+  --nb-button-background-pressed: color-mix(in oklab, var(--nb-red-500) 24%, var(--nb-white));
+  --nb-button-text-color-default: var(--nb-red-700);
+  --nb-button-text-color-primary: var(--nb-white);
+  --nb-button-text-color-secondary: var(--nb-white);
+
+  --nb-input-color-focused: var(--nb-red-500);
+  --nb-input-background-color-focused: color-mix(in oklab, var(--nb-red-500) 14%, var(--nb-white));
+  --nb-clickable-outline-500: var(--nb-red-700);
 }
 
+/* ---- Success tone (Light theme) ---- */
 .nb-flash--success {
+  --nb-primary-500: var(--nb-shamrock-green-500);
+  --nb-primary-300: color-mix(in oklab, var(--nb-shamrock-green-500) 45%, var(--nb-white));
+  --nb-secondary-500: var(--nb-sharmrock-green-400);
+  --nb-secondary-300: var(--nb-shamrock-green-500);
+
+  --nb-background-primary: color-mix(in oklab, var(--nb-shamrock-green-500) 9%, var(--nb-white));
+  --nb-paper-background-primary: color-mix(in oklab, var(--nb-shamrock-green-500) 6%, var(--nb-white));
+  --nb-background-secondary-default: color-mix(in oklab, var(--nb-shamrock-green-500) 15%, var(--nb-white));
+  --nb-background-accent-200: color-mix(in oklab, var(--nb-shamrock-green-500) 28%, var(--nb-white));
+  --nb-background-accent-500: var(--nb-shamrock-green-500);
+
+  --nb-background-contrast-primary-50: color-mix(in oklab, var(--nb-shamrock-green-500) 10%, var(--nb-white));
+  --nb-background-contrast-primary-200: color-mix(in oklab, var(--nb-shamrock-green-500) 48%, var(--nb-black));
+  --nb-background-contrast-primary-500: color-mix(in oklab, var(--nb-shamrock-green-500) 62%, var(--nb-black));
+
   --nb-button-background-primary: var(--nb-shamrock-green-500);
   --nb-button-background-secondary: var(--nb-sharmrock-green-400);
+  --nb-button-background-pressed: color-mix(in oklab, var(--nb-shamrock-green-500) 24%, var(--nb-white));
+  --nb-button-text-color-default: color-mix(in oklab, var(--nb-shamrock-green-500) 62%, var(--nb-black));
+  --nb-button-text-color-primary: var(--nb-white);
+  --nb-button-text-color-secondary: var(--nb-white);
+
+  --nb-input-color-focused: var(--nb-shamrock-green-500);
+  --nb-input-background-color-focused: color-mix(in oklab, var(--nb-shamrock-green-500) 14%, var(--nb-white));
+  --nb-clickable-outline-500: color-mix(in oklab, var(--nb-shamrock-green-500) 62%, var(--nb-black));
 }
 
-/* ---- Light theme ---- */
-.nb-flash--error {
-  --nb-background-primary: color-mix(in srgb, var(--nb-red-500) 10%, #ffffff);
-  --nb-background-secondary-default: color-mix(in srgb, var(--nb-red-500) 18%, #ffffff);
-  --nb-background-accent-200: color-mix(in srgb, var(--nb-red-500) 28%, #ffffff);
-  --nb-background-accent-500: var(--nb-red-500);
-  --nb-background-contrast-primary-50: color-mix(in srgb, var(--nb-red-500) 8%, #ffffff);
-  --nb-background-contrast-primary-200: var(--nb-red-700);
-  --nb-background-contrast-primary-500: var(--nb-red-700);
-  --nb-button-background-pressed: color-mix(in srgb, var(--nb-red-500) 28%, #ffffff);
-  --nb-button-text-color-default: var(--nb-red-700);
-  --nb-button-text-color-primary: #ffffff;
-  --nb-button-text-color-secondary: #ffffff;
-  --nb-frame-background-primary: color-mix(in srgb, var(--nb-red-500) 18%, #ffffff);
-  --nb-clickable-outline-500: var(--nb-red-700);
-  --nb-primary-300: color-mix(in srgb, var(--nb-red-500) 40%, #ffffff);
-  --nb-secondary-300: var(--nb-red-500);
-}
-
-.nb-flash--success {
-  --nb-background-primary: color-mix(in srgb, var(--nb-shamrock-green-500) 10%, #ffffff);
-  --nb-background-secondary-default: color-mix(in srgb, var(--nb-shamrock-green-500) 18%, #ffffff);
-  --nb-background-accent-200: color-mix(in srgb, var(--nb-shamrock-green-500) 28%, #ffffff);
-  --nb-background-accent-500: var(--nb-shamrock-green-500);
-  --nb-background-contrast-primary-50: color-mix(in srgb, var(--nb-shamrock-green-500) 8%, #ffffff);
-  --nb-background-contrast-primary-200: color-mix(in srgb, var(--nb-shamrock-green-500) 40%, #000000);
-  --nb-background-contrast-primary-500: color-mix(in srgb, var(--nb-shamrock-green-500) 60%, #000000);
-  --nb-button-background-pressed: color-mix(in srgb, var(--nb-shamrock-green-500) 28%, #ffffff);
-  --nb-button-text-color-default: color-mix(in srgb, var(--nb-shamrock-green-500) 60%, #000000);
-  --nb-button-text-color-primary: #ffffff;
-  --nb-button-text-color-secondary: #ffffff;
-  --nb-frame-background-primary: color-mix(in srgb, var(--nb-shamrock-green-500) 18%, #ffffff);
-  --nb-clickable-outline-500: color-mix(in srgb, var(--nb-shamrock-green-500) 60%, #000000);
-  --nb-primary-300: color-mix(in srgb, var(--nb-shamrock-green-500) 40%, #ffffff);
-  --nb-secondary-300: var(--nb-shamrock-green-500);
-}
-
-/* ---- Dark theme ---- */
+/* ---- Error tone (Dark theme) ---- */
 [data-nb-theme='dark'] .nb-flash--error {
-  --nb-background-primary: color-mix(in srgb, var(--nb-red-700) 25%, #1f1f1f);
-  --nb-background-secondary-default: color-mix(in srgb, var(--nb-red-700) 34%, #1f1f1f);
-  --nb-background-accent-200: color-mix(in srgb, var(--nb-red-500) 30%, #2a2a2a);
-  --nb-background-accent-500: var(--nb-red-500);
-  --nb-background-contrast-primary-50: color-mix(in srgb, var(--nb-red-700) 25%, #1f1f1f);
-  --nb-background-contrast-primary-200: color-mix(in srgb, var(--nb-red-500) 45%, #ffffff);
-  --nb-background-contrast-primary-500: color-mix(in srgb, var(--nb-red-500) 60%, #ffffff);
-  --nb-button-background-pressed: color-mix(in srgb, var(--nb-red-700) 40%, #1f1f1f);
-  --nb-button-text-color-default: color-mix(in srgb, var(--nb-red-500) 60%, #ffffff);
-  --nb-button-text-color-primary: #ffffff;
-  --nb-button-text-color-secondary: #ffffff;
-  --nb-frame-background-primary: color-mix(in srgb, var(--nb-red-700) 34%, #1f1f1f);
-  --nb-clickable-outline-500: color-mix(in srgb, var(--nb-red-500) 60%, #ffffff);
+  --nb-primary-500: var(--nb-red-500);
   --nb-primary-300: var(--nb-red-500);
+  --nb-secondary-500: var(--nb-red-700);
   --nb-secondary-300: var(--nb-red-700);
+
+  --nb-background-primary: color-mix(in oklab, var(--nb-red-700) 24%, var(--nb-gray-900));
+  --nb-paper-background-primary: color-mix(in oklab, var(--nb-red-700) 30%, var(--nb-gray-900));
+  --nb-background-secondary-default: color-mix(in oklab, var(--nb-red-700) 36%, var(--nb-gray-900));
+  --nb-background-accent-200: color-mix(in oklab, var(--nb-red-500) 34%, var(--nb-gray-800));
+  --nb-background-accent-500: var(--nb-red-500);
+
+  --nb-background-contrast-primary-50: color-mix(in oklab, var(--nb-red-700) 24%, var(--nb-gray-900));
+  --nb-background-contrast-primary-200: color-mix(in oklab, var(--nb-red-500) 52%, var(--nb-white));
+  --nb-background-contrast-primary-500: color-mix(in oklab, var(--nb-red-500) 32%, var(--nb-white));
+
+  --nb-button-background-primary: var(--nb-red-500);
+  --nb-button-background-secondary: var(--nb-red-700);
+  --nb-button-background-pressed: color-mix(in oklab, var(--nb-red-700) 42%, var(--nb-gray-900));
+  --nb-button-text-color-default: color-mix(in oklab, var(--nb-red-500) 32%, var(--nb-white));
+  --nb-button-text-color-primary: var(--nb-white);
+  --nb-button-text-color-secondary: var(--nb-white);
+
+  --nb-input-color-focused: var(--nb-red-500);
+  --nb-input-background-color-focused: color-mix(in oklab, var(--nb-red-700) 32%, var(--nb-gray-900));
+  --nb-clickable-outline-500: color-mix(in oklab, var(--nb-red-500) 40%, var(--nb-white));
 }
 
+/* ---- Success tone (Dark theme) ---- */
 [data-nb-theme='dark'] .nb-flash--success {
-  --nb-background-primary: color-mix(in srgb, var(--nb-shamrock-green-500) 25%, #1f1f1f);
-  --nb-background-secondary-default: color-mix(in srgb, var(--nb-shamrock-green-500) 34%, #1f1f1f);
-  --nb-background-accent-200: color-mix(in srgb, var(--nb-shamrock-green-500) 30%, #2a2a2a);
-  --nb-background-accent-500: var(--nb-shamrock-green-500);
-  --nb-background-contrast-primary-50: color-mix(in srgb, var(--nb-shamrock-green-500) 25%, #1f1f1f);
-  --nb-background-contrast-primary-200: color-mix(in srgb, var(--nb-shamrock-green-500) 45%, #ffffff);
-  --nb-background-contrast-primary-500: color-mix(in srgb, var(--nb-shamrock-green-500) 60%, #ffffff);
-  --nb-button-background-pressed: color-mix(in srgb, var(--nb-shamrock-green-500) 40%, #1f1f1f);
-  --nb-button-text-color-default: color-mix(in srgb, var(--nb-shamrock-green-500) 60%, #ffffff);
-  --nb-button-text-color-primary: #ffffff;
-  --nb-button-text-color-secondary: #ffffff;
-  --nb-frame-background-primary: color-mix(in srgb, var(--nb-shamrock-green-500) 34%, #1f1f1f);
-  --nb-clickable-outline-500: color-mix(in srgb, var(--nb-shamrock-green-500) 60%, #ffffff);
+  --nb-primary-500: var(--nb-shamrock-green-500);
   --nb-primary-300: var(--nb-shamrock-green-500);
+  --nb-secondary-500: var(--nb-sharmrock-green-400);
   --nb-secondary-300: var(--nb-shamrock-green-500);
+
+  --nb-background-primary: color-mix(in oklab, var(--nb-shamrock-green-500) 20%, var(--nb-gray-900));
+  --nb-paper-background-primary: color-mix(in oklab, var(--nb-shamrock-green-500) 26%, var(--nb-gray-900));
+  --nb-background-secondary-default: color-mix(in oklab, var(--nb-shamrock-green-500) 32%, var(--nb-gray-900));
+  --nb-background-accent-200: color-mix(in oklab, var(--nb-shamrock-green-500) 34%, var(--nb-gray-800));
+  --nb-background-accent-500: var(--nb-shamrock-green-500);
+
+  --nb-background-contrast-primary-50: color-mix(in oklab, var(--nb-shamrock-green-500) 20%, var(--nb-gray-900));
+  --nb-background-contrast-primary-200: color-mix(in oklab, var(--nb-shamrock-green-500) 52%, var(--nb-white));
+  --nb-background-contrast-primary-500: color-mix(in oklab, var(--nb-shamrock-green-500) 30%, var(--nb-white));
+
+  --nb-button-background-primary: var(--nb-shamrock-green-500);
+  --nb-button-background-secondary: var(--nb-sharmrock-green-400);
+  --nb-button-background-pressed: color-mix(in oklab, var(--nb-shamrock-green-500) 40%, var(--nb-gray-900));
+  --nb-button-text-color-default: color-mix(in oklab, var(--nb-shamrock-green-500) 30%, var(--nb-white));
+  --nb-button-text-color-primary: var(--nb-white);
+  --nb-button-text-color-secondary: var(--nb-white);
+
+  --nb-input-color-focused: var(--nb-shamrock-green-500);
+  --nb-input-background-color-focused: color-mix(in oklab, var(--nb-shamrock-green-500) 28%, var(--nb-gray-900));
+  --nb-clickable-outline-500: color-mix(in oklab, var(--nb-shamrock-green-500) 40%, var(--nb-white));
 }
