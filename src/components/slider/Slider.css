@@ -116,5 +116,10 @@
 .nb-slider__stops {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: var(--nb-1);
+}
+
+.nb-slider__stops .nb-button {
+  padding-inline: var(--nb-2);
 }

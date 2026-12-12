@@ -80,7 +80,7 @@ const SettingsForm = () => {
         outline="200"
         renderTitle={<Text component="h6" variant="header6">Preferences</Text>}
         renderActions={
-          <div className="nb-recipe-row">
+          <div className="nb-recipe-actions">
             <Button variant="standard" size="S" text="Reset" onClick={reset} disabled={!isDirty} />
             <Button type="submit" size="S" rounded="R" text={saved ? 'Saved' : 'Save changes'} disabled={!isDirty} />
           </div>

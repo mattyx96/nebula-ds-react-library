@@ -12,15 +12,18 @@
 }
 
 .nb-segmented__label {
-  color: var(--nb-background-contrast-primary-200);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--nb-font-families-orbitron);
+  font-weight: var(--nb-font-weights-orbitron-3);
+  font-size: var(--nb-font-size-2);
+  line-height: var(--nb-line-heights-2);
+  color: var(--nb-background-contrast-primary-500);
 }
 
 .nb-segmented__rail {
   position: relative;
   display: inline-flex;
   align-items: center;
+  min-height: var(--nb-button-md);
   padding: var(--nb-1);
   background-color: var(--nb-background-secondary-default);
   border: var(--nb-border-1) solid var(--nb-background-accent-200);

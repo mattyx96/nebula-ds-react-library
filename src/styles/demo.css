@@ -662,8 +662,9 @@
 
 /* ---- Recipes (Storybook section) ---- */
 .nb-recipe-form {
-  width: 100%;
-  max-width: 420px;
+  width: min(100%, 440px);
+  min-width: min(380px, 100%);
+  margin: 0 auto;
 }
 
 .nb-recipe-fields {
@@ -672,11 +673,16 @@
   gap: var(--nb-5);
 }
 
+.nb-recipe-divider {
+  border-top: var(--nb-border-0-5) solid var(--nb-background-accent-200);
+  padding-top: var(--nb-4);
+}
+
 .nb-recipe-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--nb-4);
+  gap: var(--nb-3);
 }
 
 .nb-recipe-col {
@@ -684,7 +690,8 @@
   flex-direction: column;
   gap: var(--nb-5);
   width: 100%;
-  max-width: 640px;
+  max-width: 740px;
+  margin: 0 auto;
 }
 
 .nb-recipe-list {
@@ -698,8 +705,9 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--nb-4);
-  padding: var(--nb-3) var(--nb-5);
-  border: var(--nb-border-1) solid var(--nb-background-accent-200);
+  padding: var(--nb-4) var(--nb-5);
+  background-color: var(--nb-background-primary);
+  border: var(--nb-border-0-5) solid var(--nb-background-accent-200);
   border-radius: var(--nb-border-radius-default);
 }
 
@@ -709,30 +717,65 @@
   gap: var(--nb-1);
 }
 
-.nb-recipe-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--nb-4);
+.nb-recipe-list__sub {
+  color: var(--nb-background-contrast-primary-200);
 }
 
-.nb-recipe-toolbar__grow {
-  flex-grow: 1;
-  min-width: 220px;
+.nb-recipe-list__empty {
+  padding: var(--nb-7) var(--nb-5);
+  text-align: center;
+  color: var(--nb-background-contrast-primary-200);
+  background-color: var(--nb-background-primary);
+  border: var(--nb-border-0-5) dashed var(--nb-background-accent-200);
+  border-radius: var(--nb-border-radius-default);
 }
 
-/* Groups the single-line "Active only" checkbox with the Reset button so
-   they sit on the same baseline, centered instead of hugging the top. */
-.nb-recipe-toolbar__controls {
-  display: flex;
+.nb-recipe-status {
+  display: inline-flex;
   align-items: center;
-  gap: var(--nb-5);
+  padding: var(--nb-1) var(--nb-3);
+  border-radius: var(--nb-border-radius-500);
+  font-family: var(--nb-font-families-orbitron);
+  font-size: var(--nb-font-size-1);
+  font-weight: var(--nb-font-weights-orbitron-2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background-color: var(--nb-background-secondary-default);
+  border: var(--nb-border-0-5) solid var(--nb-background-accent-200);
+  color: var(--nb-background-contrast-primary-200);
+}
+
+.nb-recipe-status--active {
+  background-color: color-mix(in oklab, var(--nb-primary-500) 14%, transparent);
+  border-color: color-mix(in oklab, var(--nb-primary-500) 45%, transparent);
+  color: var(--nb-primary-500);
+}
+
+.nb-recipe-filter-row {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) auto;
+  gap: var(--nb-4);
+  align-items: end;
+}
+
+@media (max-width: 560px) {
+  .nb-recipe-filter-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nb-recipe-select-full {
+  width: 100%;
 }
 
 .nb-recipe-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: var(--nb-4);
+  align-items: center;
+  gap: var(--nb-3);
+  padding-top: var(--nb-2);
 }
 
 .nb-recipe-error {

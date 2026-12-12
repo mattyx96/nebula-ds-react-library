@@ -91,7 +91,11 @@ const SignUpForm = () => {
         surface="elevated"
         outline="200"
         renderTitle={<Text component="h6" variant="header6">Create your account</Text>}
-        renderActions={<Button type="submit" rounded="R">Sign up</Button>}
+        renderActions={
+          <div className="nb-recipe-actions">
+            <Button type="submit" rounded="R">Sign up</Button>
+          </div>
+        }
       >
         <div className="nb-recipe-fields">
           <Input
@@ -132,17 +136,20 @@ const SignUpForm = () => {
           />
           <RadioGroup
             label="Division"
+            orientation="horizontal"
             items={divisions}
             value={values.division}
             onValueChange={(division) => setValues({...values, division})}
             invalid={Boolean(divisionError)}
           />
-          <Checkbox
-            label="I accept the terms of service"
-            checked={values.terms}
-            onCheckedChange={(checked) => setValues({...values, terms: checked === true})}
-            invalid={Boolean(termsError)}
-          />
+          <div className="nb-recipe-divider">
+            <Checkbox
+              label="I accept the terms of service"
+              checked={values.terms}
+              onCheckedChange={(checked) => setValues({...values, terms: checked === true})}
+              invalid={Boolean(termsError)}
+            />
+          </div>
         </div>
       </Panel>
     </form>

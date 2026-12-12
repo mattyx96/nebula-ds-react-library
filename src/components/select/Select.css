@@ -30,6 +30,7 @@
 
 .nb-select__value {
   flex: 1;
+  text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

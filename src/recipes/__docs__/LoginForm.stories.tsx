@@ -55,9 +55,11 @@ const LoginForm = () => {
         outline="200"
         renderTitle={<Text component="h6" variant="header6">Sign in to your console</Text>}
         renderActions={
-          <Button type="submit" rounded="R" disabled={isSubmitting}>
-            {isSubmitting ? 'Signing in…' : 'Sign in'}
-          </Button>
+          <div className="nb-recipe-actions">
+            <Button type="submit" rounded="R" disabled={isSubmitting}>
+              {isSubmitting ? 'Signing in…' : 'Sign in'}
+            </Button>
+          </div>
         }
       >
         <div className="nb-recipe-fields">

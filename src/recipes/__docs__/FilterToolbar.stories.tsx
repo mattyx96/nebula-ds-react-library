@@ -1,9 +1,11 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {useState} from 'react';
-import {ChevronDownIcon} from '@heroicons/react/24/solid';
+import {ArrowPathIcon, ChevronDownIcon} from '@heroicons/react/24/solid';
 import {Button} from '../../components/button/Button';
-import {Checkbox} from '../../components/checkbox/Checkbox';
 import {Input} from '../../components/input/Input';
+import {Panel} from '../../components/panel/Panel';
+import {ScoopedPanel} from '../../components/scoopedPanel/ScoopedPanel';
+import {SegmentedControl} from '../../components/segmentedControl/SegmentedControl';
 import {Select} from '../../components/select/Select';
 import {Text} from '../../components/typography/Typography';
 
@@ -13,6 +15,8 @@ type Ship = {
   class: string;
   active: boolean;
 };
+
+type StatusFilter = 'all' | 'active' | 'inactive';
 
 const ships: Ship[] = [
   {name: 'USS Enterprise', registry: 'NCC-1701', class: 'Constitution', active: true},
@@ -31,79 +35,129 @@ const classes = [
   {value: 'California', label: 'California'},
 ];
 
-const chevron = <ChevronDownIcon width={16} height={16} />;
+const statusOptions = [
+  {value: 'all', label: 'All'},
+  {value: 'active', label: 'Active'},
+  {value: 'inactive', label: 'Standby'},
+];
+
+const chevron = <ChevronDownIcon width={16} height={16} aria-hidden="true" />;
 
 const FilterToolbar = () => {
   const [search, setSearch] = useState('');
   const [shipClass, setShipClass] = useState<string[]>([]);
-  const [activeOnly, setActiveOnly] = useState(false);
+  const [status, setStatus] = useState<StatusFilter>('all');
+
+  const hasFilters = search.trim().length > 0 || shipClass.length > 0 || status !== 'all';
 
   const filtered = ships.filter((ship) => {
+    const query = search.trim().toLowerCase();
     const matchesSearch =
-      ship.name.toLowerCase().includes(search.trim().toLowerCase()) ||
-      ship.registry.toLowerCase().includes(search.trim().toLowerCase());
+      query.length === 0 ||
+      ship.name.toLowerCase().includes(query) ||
+      ship.registry.toLowerCase().includes(query);
     const matchesClass = shipClass.length === 0 || shipClass.includes(ship.class);
-    const matchesActive = !activeOnly || ship.active;
-    return matchesSearch && matchesClass && matchesActive;
+    const matchesStatus =
+      status === 'all' || (status === 'active' ? ship.active : !ship.active);
+    return matchesSearch && matchesClass && matchesStatus;
   });
 
   const reset = () => {
     setSearch('');
     setShipClass([]);
-    setActiveOnly(false);
+    setStatus('all');
   };
 
   return (
     <div className="nb-recipe-col">
-      <div className="nb-recipe-toolbar">
-        <Input
-          label="Search"
-          placeholder="Name or registry…"
-          className="nb-recipe-toolbar__grow"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          clearable
-          onClear={() => setSearch('')}
-        />
-        <Select
-          label="Class"
-          variant="standard"
-          placeholder="All classes"
-          indicator={chevron}
-          items={classes}
-          value={shipClass}
-          onValueChange={setShipClass}
-        />
-        <div className="nb-recipe-toolbar__controls">
-          <Checkbox
-            label="Active only"
-            checked={activeOnly}
-            onCheckedChange={(checked) => setActiveOnly(checked === true)}
+      <ScoopedPanel
+        tabTitle={<Text component="span" variant="header5">Fleet Registry</Text>}
+        badge={`${filtered.length} OF ${ships.length} SHIPS`}
+        headerActions={
+          <Button
+            variant="standard"
+            size="S"
+            rounded="R"
+            leftIcon={<ArrowPathIcon aria-hidden="true" />}
+            text="Reset"
+            onClick={reset}
+            disabled={!hasFilters}
           />
-          <Button variant="standard" size="S" text="Reset" onClick={reset} />
-        </div>
-      </div>
+        }
+      >
+        <div className="nb-recipe-fields">
+          <Panel surface="default" outline="200">
+            <div className="nb-recipe-fields">
+              <Input
+                label="Search"
+                placeholder="Vessel name or registry…"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                clearable
+                onClear={() => setSearch('')}
+                action={
+                  <Button
+                    size="M"
+                    variant="standard"
+                    rounded="R"
+                    text="Clear"
+                    onClick={() => setSearch('')}
+                    disabled={search.length === 0}
+                  />
+                }
+              />
 
-      <Text component="span" variant="body3">
-        {filtered.length} of {ships.length} ships
-      </Text>
-
-      <div className="nb-recipe-list">
-        {filtered.map((ship) => (
-          <div key={ship.registry} className="nb-recipe-list__item">
-            <div>
-              <Text component="span" variant="body1">{ship.name}</Text>
-              <Text component="span" variant="body3">
-                {ship.registry} · {ship.class}
-              </Text>
+              <div className="nb-recipe-filter-row">
+                <Select
+                  label="Ship class"
+                  variant="standard"
+                  placeholder="All classes"
+                  indicator={chevron}
+                  items={classes}
+                  value={shipClass}
+                  onValueChange={setShipClass}
+                  className="nb-recipe-select-full"
+                />
+                <SegmentedControl
+                  label="Status"
+                  options={statusOptions}
+                  value={status}
+                  onValueChange={(next) => setStatus(next as StatusFilter)}
+                />
+              </div>
             </div>
-            <Text component="span" variant="body3">{ship.active ? 'Active' : 'Inactive'}</Text>
+          </Panel>
+
+          <div className="nb-recipe-list">
+            {filtered.map((ship) => (
+              <div key={ship.registry} className="nb-recipe-list__item">
+                <div>
+                  <Text component="span" variant="body1">{ship.name}</Text>
+                  <Text component="span" variant="body3" className="nb-recipe-list__sub">
+                    {ship.registry} · {ship.class}
+                  </Text>
+                </div>
+                <span
+                  className={
+                    ship.active
+                      ? 'nb-recipe-status nb-recipe-status--active'
+                      : 'nb-recipe-status'
+                  }
+                >
+                  {ship.active ? 'Active' : 'Standby'}
+                </span>
+              </div>
+            ))}
+            {filtered.length === 0 && (
+              <div className="nb-recipe-list__empty">
+                <Text component="span" variant="body3">
+                  No ships match the current filters.
+                </Text>
+              </div>
+            )}
           </div>
-        ))}
-        {filtered.length === 0 && (
-          <Text component="span" variant="body3">No ships match the current filters.</Text>
-        )}
-      </div>
+        </div>
+      </ScoopedPanel>
     </div>
   );
 };
@@ -116,7 +170,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A search + filter toolbar for a list. Combines a `clearable` `Input`, `Select` (`variant="standard"`), and `Checkbox` into one derived filter query, with a `Button` to reset. No extra state library needed — the filtered list is computed straight from the three filters.',
+          'A sculpted search + filter console for a list. Houses a nested filter `Panel` (`surface="default"`) inside a `ScoopedPanel`, combining an LCARS stacked `clearable` `Input`, a `Select` (`variant="standard"`), and a `SegmentedControl` status filter — with a live result count badge and a top-right `Reset` button docked into `headerActions`.',
       },
     },
   },
