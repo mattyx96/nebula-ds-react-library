@@ -34,7 +34,7 @@ import {Switch} from '../../components/switch/Switch.tsx';
 import {Text} from '../../components/typography/Typography.tsx';
 import {useFlash} from '../../components/flash/flashContext.ts';
 import {useToast} from '../../components/toast/toastContext.ts';
-import {OrbitalToastShowcase, ScoopedDialogShowcase} from './ScoopedOverlays.tsx';
+import {LcarsToastShowcase, ScoopedDialogShowcase} from './ScoopedOverlays.tsx';
 
 const LEFT_DECKS = [
   {
@@ -520,19 +520,18 @@ export const ComponentLabPage = () => {
               02 · UPGRADED DIALOG &amp; TOAST
             </Text>
             <Text component="h2" variant="header2">
-              Scooped Dialog &amp; Orbital Toast
+              Scooped Dialog &amp; LCARS Elbow Toast
             </Text>
             <Text component="p" variant="body2" className="nb-demo-page-header__sub">
               Shipped <code>Dialog</code> (frosted center-luminous backdrop + sculpted hull) and{' '}
-              <code>Toast</code> (orbital countdown capsule + real Nebula{' '}
-              <code>IconButton rounded=&quot;R&quot;</code>).
+              <code>Toast</code> (slim 8px concentric LCARS elbow framing a flat ceramic card).
             </Text>
           </div>
         </div>
 
         <div className="nb-lab__grid-2">
           <ScoopedDialogShowcase/>
-          <OrbitalToastShowcase/>
+          <LcarsToastShowcase/>
         </div>
       </section>
 

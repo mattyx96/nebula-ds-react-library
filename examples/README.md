@@ -8,7 +8,7 @@ from `'nebula-ds-react-library'` (these files import the repo barrel
 - [App shell](app-shell/) — **the unified `Panel` recipe**: a complete page in
   the sculpted Nebula 2.0 hull (header actions, flank stack, footer with
   half-pill `- - >` stacking, flat nested `Panel` cards, tactile `Switch` &
-  `SegmentedControl`, theme toggle, and flash + orbital toast feedback). Run
+  `SegmentedControl`, theme toggle, and flash + LCARS Elbow toast feedback). Run
   `pnpm dev` → page "App Shell", or Storybook → Components → Panel →
   *AppShellComposition*.
 

@@ -9,8 +9,8 @@ import {useToast} from '../../components/toast/toastContext.ts';
 
 /**
  * Showcases the shipped Nebula 2.0 `Dialog` (sculpted `Panel` hull over
- * a frosted center-luminous backdrop) and `Toast` (two-segment LCARS orbital
- * capsule + Nebula `IconButton rounded="R"`).
+ * a frosted center-luminous backdrop) and `Toast` (Minimal LCARS Elbow
+ * framing a flat ceramic card).
  */
 export const ScoopedDialogShowcase = () => {
   const [open, setOpen] = useState(false);
@@ -108,7 +108,7 @@ export const ScoopedDialogShowcase = () => {
   );
 };
 
-export const OrbitalToastShowcase = () => {
+export const LcarsToastShowcase = () => {
   const toast = useToast();
 
   return (
@@ -130,11 +130,16 @@ export const OrbitalToastShowcase = () => {
           size="S"
           variant="outlined"
           rounded="Default"
-          text="+ Warning"
+          text="+ Error"
           onClick={() =>
-            toast.warning({
-              title: 'Reserve threshold',
-              description: 'Auxiliary cells at 18% capacity.',
+            toast.create({
+              type: 'error',
+              title: 'Containment fault',
+              description: 'Warp manifold check failed on Deck 04.',
+              action: {
+                label: 'Retry',
+                onClick: () => toast.success({title: 'Manifold stabilized'}),
+              },
             })
           }
         />
@@ -153,14 +158,14 @@ export const OrbitalToastShowcase = () => {
       </div>
 
       <Panel
-        title="Live Orbital Toast"
+        title="Live LCARS Elbow Toast"
         badge="PORTAL"
       >
         <Text component="p" variant="body2">
           Click any trigger above to fire a real portalled Nebula <code>Toast</code>. Every toast
-          now ships as a two-segment LCARS stack: a <code>rounded=&quot;L&quot;</code> orbital
-          countdown capsule paired across an <code>8px</code> air gap with a real Nebula{' '}
-          <code>&lt;IconButton rounded=&quot;R&quot; /&gt;</code> dismiss cap.
+          ships as a slim, constant-width <code>8px</code> concentric LCARS elbow framing a flat
+          ceramic card, with an optional inline Nebula <code>Button</code> action and quiet dismiss
+          trigger.
         </Text>
       </Panel>
     </div>

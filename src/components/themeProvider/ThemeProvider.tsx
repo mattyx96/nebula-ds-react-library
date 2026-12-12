@@ -86,8 +86,9 @@ export const ThemeProvider = (props: ThemeProviderProps) => {
       stylePreset: currentStyle,
       setStylePreset,
       stylePresets,
+      target,
     }),
-    [current, setTheme, currentStyle, setStylePreset]
+    [current, setTheme, currentStyle, setStylePreset, target]
   );
 
   if (target === 'document') {

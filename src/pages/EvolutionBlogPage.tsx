@@ -319,7 +319,7 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
             04 · NEW COMPONENTS &amp; UPGRADED OVERLAYS
           </Text>
           <Text component="h2" variant="header2">
-            Tactile Hardware Controls, Frosted Modals &amp; Orbital Toasts
+            Tactile Hardware Controls, Frosted Modals &amp; LCARS Elbow Toasts
           </Text>
         </div>
 
@@ -329,9 +329,9 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
             <code>Switch</code> (detent rocker), <code>SegmentedControl</code> (gliding rail), and{' '}
             <code>Slider</code> (vernier fader with snap-detent stops). Existing overlays also got a
             ground-up visual upgrade: <code>Dialog</code> now floats a sculpted <code>Panel</code>{' '}
-            hull over a lighter, center-luminous frosted glass veil; <code>Toast</code> pairs a{' '}
-            <code>rounded=&quot;L&quot;</code> orbital countdown capsule with a genuine Nebula{' '}
-            <code>IconButton rounded=&quot;R&quot;</code>; <code>Input</code> supports LCARS stacked{' '}
+            hull over a lighter, center-luminous frosted glass veil; <code>Toast</code> frames a
+            flat ceramic card inside a slim, constant-width 8px concentric LCARS elbow with an
+            optional inline Nebula <code>Button</code> action; <code>Input</code> supports LCARS stacked{' '}
             <code>action</code> end-caps; and <code>Horizon</code> defaults to planetary orbital
             curvature with <code>solar</code>, <code>telemetry</code>, and <code>classic</code>{' '}
             modes.
@@ -399,11 +399,11 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
                 size="S"
                 variant="standard"
                 rounded="L"
-                text="Fire Orbital Toast"
+                text="Fire LCARS Toast"
                 onClick={() =>
                   toast.info({
-                    title: 'Orbital capsule live',
-                    description: 'Built with real Nebula IconButton rounded="R".',
+                    title: 'LCARS elbow live',
+                    description: 'Constant-width 8px concentric sweep over flat ceramic.',
                   })
                 }
               />
@@ -476,7 +476,7 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
             <tr>
               <td>Overlays</td>
               <td>Flat dark scrim Dialog, rectangular Toast</td>
-              <td>Frosted luminous <code>Dialog</code> hull, orbital capsule + <code>IconButton</code> <code>Toast</code></td>
+              <td>Frosted luminous <code>Dialog</code> hull, Minimal LCARS Elbow <code>Toast</code></td>
             </tr>
             <tr>
               <td>Inputs &amp; Controls</td>

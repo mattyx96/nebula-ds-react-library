@@ -13,6 +13,8 @@ export const stylePresets = [
 
 export type StylePreset = (typeof stylePresets)[number];
 
+export type ThemeTarget = 'subtree' | 'document';
+
 export type ThemeContextValue = {
   theme: Theme;
   setTheme: (theme: Theme) => void;
@@ -20,6 +22,7 @@ export type ThemeContextValue = {
   stylePreset: StylePreset;
   setStylePreset: (preset: StylePreset) => void;
   stylePresets: readonly StylePreset[];
+  target: ThemeTarget;
 };
 
 const defaultContext: ThemeContextValue = {
@@ -29,6 +32,7 @@ const defaultContext: ThemeContextValue = {
   stylePreset: 'apollo-ceramic',
   setStylePreset: () => {},
   stylePresets,
+  target: 'subtree',
 };
 
 export const ThemeContext = createContext<ThemeContextValue | null>(null);

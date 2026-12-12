@@ -2,7 +2,7 @@
 
 Nebula 2.0 is a **major visual and architectural upgrade**. Updating
 `nebula-ds-react-library` brings the **Apollo Ceramic** visual system, unified
-sculpted + flat `Panel` containers, frosted modals, two-segment orbital LCARS
+sculpted + flat `Panel` containers, frosted modals, Minimal LCARS Elbow
 toasts, tactile hardware controls (`Switch`, `SegmentedControl`, `Slider`),
 repaired fluid typography, and corrected `IconButton` optical centering
 straight into every consuming product.
@@ -180,9 +180,10 @@ import {
   bottom-right cutout.
 
 ### `Toast`
-- Upgraded to a **two-segment LCARS stack**: a `rounded="L"` orbital countdown
-  capsule paired across an `8px` air gap with a real Nebula
-  `<IconButton size="M" variant="standard" rounded="R" />` dismiss cap.
+- Upgraded to a **Minimal LCARS Elbow**: a constant-width `8px` concentric tone
+  sweep (`r=20` outer / `r=12` inner) framing a flat elevated ceramic card, with
+  optional inline Nebula `<Button size="S" variant="standard" rounded="R" />`
+  action and a quiet dismiss trigger (`loading` pulses the elbow gently).
 - `ToastProvider`, `Toaster`, `useToast()`, and `createToastStore()` keep the
   exact same API — no code changes required.
 - Portalled viewports now forward both `data-nb-theme` and `data-nb-style`.

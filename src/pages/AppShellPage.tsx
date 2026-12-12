@@ -164,7 +164,7 @@ export const AppShellPage = () => {
             onCheckedChange={setShields}
           />
           <Text component="p" variant="body3" className="nb-app__brand-sub">
-            Clear the ship name and click Save changes to verify paired Flash + orbital Toast
+            Clear the ship name and click Save changes to verify paired Flash + LCARS Elbow Toast
             validation feedback.
           </Text>
         </Panel>

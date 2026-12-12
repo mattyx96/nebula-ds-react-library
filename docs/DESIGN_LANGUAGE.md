@@ -121,7 +121,7 @@ Invalid     > > >        repeated caps fight each other
   `rounded="Default"` (`-`). Only the outer free end(s) carry `L` / `R`.
 - **Action rows & footers**: place secondary actions flat (`Default`) on the
   left and the primary `filled` action on the far right with `rounded="R"`
-  (`- - >`), or cap both outer ends (`< - >`). In an `inverse` layout, mirror
+  (`- - >`), or cap both outer ends (`< - >`). In a left-aligned row, mirror
   the half-pill to `< - -`.
 - **Responsive overflow (`⋯`)**: when a horizontal row collapses extra actions
   into an overflow menu trigger, keep the rounded cap on the outermost visible
@@ -166,7 +166,9 @@ Orbitron: `display1` (72), `display2` (60), `header1-6` (48→18), `button`
 - **`Toast`** — `useToast()` with `.create/.success/.error/.warning/.info/
   .loading({...})`, `action: {label, onClick}`, `closable`; `<ToastProvider>`
   (or a module-level `createToastStore()` + one `<Toaster store={…} />` for
-  non-React callers).
+  non-React callers). Renders as a **Minimal LCARS Elbow**: a constant-width
+  `8px` concentric tone sweep framing a flat elevated ceramic card with an
+  inline Nebula `Button` action and quiet dismiss trigger.
 - Provider order: `ThemeProvider > FlashProvider > ToastProvider > content`.
 
 ### Theming

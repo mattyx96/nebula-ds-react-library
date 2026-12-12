@@ -1,5 +1,6 @@
 import {act, fireEvent, render, screen} from '@testing-library/react';
 import {afterEach, describe, expect, it, vi} from 'vitest';
+import {ThemeProvider} from '../../themeProvider/ThemeProvider.tsx';
 import {FlashProvider} from '../FlashProvider.tsx';
 import {useFlash} from '../flashContext.ts';
 
@@ -65,5 +66,41 @@ describe('FlashProvider', () => {
       vi.advanceTimersByTime(100);
     });
     expect(wrapper).not.toHaveClass('nb-flash--error');
+  });
+
+  it('mirrors data-nb-flash onto <html> automatically when nested inside ThemeProvider target="document"', () => {
+    vi.useFakeTimers();
+    render(
+      <ThemeProvider target="document">
+        <FlashProvider>
+          <TriggerHarness tone="success" repeats={1} duration={100} />
+        </FlashProvider>
+      </ThemeProvider>
+    );
+
+    expect(document.documentElement.getAttribute('data-nb-flash')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', {name: 'Trigger'}));
+    expect(document.documentElement.getAttribute('data-nb-flash')).toBe('success');
+
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
+    expect(document.documentElement.getAttribute('data-nb-flash')).toBeNull();
+  });
+
+  it('stays scoped to the wrapper when target="subtree" even inside a document ThemeProvider', () => {
+    vi.useFakeTimers();
+    const {container} = render(
+      <ThemeProvider target="document">
+        <FlashProvider target="subtree">
+          <TriggerHarness tone="error" repeats={1} duration={100} />
+        </FlashProvider>
+      </ThemeProvider>
+    );
+
+    fireEvent.click(screen.getByRole('button', {name: 'Trigger'}));
+    expect(document.documentElement.getAttribute('data-nb-flash')).toBeNull();
+    expect(container.querySelector('.nb-flash')).toHaveClass('nb-flash--error');
   });
 });

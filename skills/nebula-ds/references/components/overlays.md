@@ -116,8 +116,10 @@ toast.info({title: 'No new hails', description: 'The channel is quiet.'});
 toast.warning({title: 'Low shields', description: 'Reserve power at 18%.'});
 ```
 
-- Renders as a two-segment LCARS orbital countdown capsule paired with a real
-  Nebula `<IconButton size="M" rounded="R" />` close/action cap.
+- Renders as a **Minimal LCARS Elbow**: a constant-width `8px` concentric tone
+  sweep framing a flat elevated ceramic card (`loading` pulses the elbow
+  gently), with an optional inline Nebula `<Button size="S" rounded="R" />`
+  action and a quiet dismiss button.
 - `toast.loading(...)` returns an id you can `toast.update(id, ...)` or
   `toast.dismiss(id)`.
 - Pass an optional `action: { label, onClick }` on a toast for undo/retry.
@@ -134,5 +136,10 @@ flash('error', {repeats: 2, duration: 180}); // configurable
 
 - `useFlash()` throws outside `<FlashProvider>` — mount it inside
   `ThemeProvider`, outside `ToastProvider`.
+- In whole-page apps (`<ThemeProvider target="document">`), `<FlashProvider>`
+  automatically mirrors `data-nb-flash` onto `<html>` (`target="auto"` default)
+  so the page background, viewport perimeter, texts, buttons, panels, and
+  tactile controls all pulse in lockstep; pass `target="subtree"` to scope a
+  flash strictly to a container.
 - **Always pair with `toast`**: `flash` is the ambient cue; `toast` carries
   the readable message.

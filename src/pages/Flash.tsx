@@ -43,7 +43,7 @@ export const FlashPage = () => {
           Flash Feedback
         </Text>
         <Text component="p" variant="body2" className="nb-demo-page-header__sub">
-          Whole-UI color blink paired with orbital Toast notifications. Every Nebula 2.0 surface
+          Whole-UI color blink paired with LCARS Elbow Toast notifications. Every Nebula 2.0 surface
           token — sculpted Panel hulls, flat cards, tactile controls, borders, and inks — shifts
           together while preserving contrast.
         </Text>
@@ -129,7 +129,7 @@ export const FlashPage = () => {
           </div>
           <div className="nb-recipe-divider">
             <Switch
-              label="Pair with orbital Toast"
+              label="Pair with LCARS Toast"
               description="Flash provides the ambient blink; Toast carries the readable message."
               checked={pairToast}
               onCheckedChange={setPairToast}

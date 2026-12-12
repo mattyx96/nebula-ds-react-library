@@ -59,7 +59,7 @@ the system intact while you compose them.
   > content`. Whole-page apps must pass `target="document"` on `ThemeProvider`.
   `useFlash` throws outside its provider on purpose.
 - **Feedback travels in pairs**: `flash('error'|'success')` for the blink,
-  `toast.error/success({ title, description })` for the orbital pill message.
+  `toast.error/success({ title, description })` for the LCARS Elbow message.
 - **Icons** come from `@heroicons/react` (peer dep) through `leftIcon`/
   `rightIcon`, `icon`, or the `Icon` wrapper; an `IconButton` always needs
   `aria-label`.

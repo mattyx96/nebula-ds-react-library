@@ -100,7 +100,7 @@ const InteractiveConsoleDemo = () => {
           </div>
           <div className="nb-recipe-divider">
             <Switch
-              label="Pair with orbital Toast"
+              label="Pair with LCARS Toast"
               description="Recommended: Flash is the ambient feel, Toast carries the message."
               checked={pairToast}
               onCheckedChange={setPairToast}
@@ -293,7 +293,7 @@ export const ToneComparison: Story = {
   },
   render: () => (
     <div className="nb-recipe-grid">
-      <div className="nb-flash nb-flash--error">
+      <div className="nb-flash nb-flash--error" style={{padding: 'var(--nb-4)'}}>
         <Panel
           title="Error Tone"
           badge="ALERT"
@@ -313,7 +313,7 @@ export const ToneComparison: Story = {
         </Panel>
       </div>
 
-      <div className="nb-flash nb-flash--success">
+      <div className="nb-flash nb-flash--success" style={{padding: 'var(--nb-4)'}}>
         <Panel
           title="Success Tone"
           badge="NOMINAL"

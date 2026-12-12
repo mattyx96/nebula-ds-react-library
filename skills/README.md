@@ -39,7 +39,7 @@ grounded the skill against Apollo Ceramic as default (`IBM Plex Mono` +
 `PanelActionGroup` (flat hierarchy cards + auto-engaged sculpted SVG hull,
 replacing removed `FramePanel` and `FrameConnector`), streamlined `rounded`
 (`Default | R | L`) + horizontal pill/half-pill button stacking, `<Button menu={...} />`,
-sculpted `Dialog` (`footerActions`), orbital `Toast`, LCARS stacked `Input`,
+sculpted `Dialog` (`footerActions`), LCARS Elbow `Toast`, LCARS stacked `Input`,
 `Switch`, `SegmentedControl`, `Slider`, and upgraded `Horizon` modes.
 
 Update rule: when a public prop or behaviour changes, update the owning

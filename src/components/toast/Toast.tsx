@@ -4,14 +4,7 @@ import {
   useMachine,
 } from '@zag-js/react';
 import * as toast from '@zag-js/toast';
-import {
-  ArrowPathIcon,
-  CheckCircleIcon,
-  ExclamationTriangleIcon,
-  InformationCircleIcon,
-  XCircleIcon,
-  XMarkIcon,
-} from '@heroicons/react/24/solid';
+import {XMarkIcon} from '@heroicons/react/24/solid';
 import {
   useId,
   useState,
@@ -19,7 +12,7 @@ import {
 } from 'react';
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import {restoreNativeFocus} from '../../common/utils/restoreNativeFocus';
-import {IconButton} from '../button/IconButton.tsx';
+import {Button} from '../button/Button.tsx';
 import {useTheme} from '../themeProvider/themeContext.ts';
 import type {
   ToastPlacement,
@@ -143,16 +136,8 @@ export const Toaster = (props: ToasterProps) => {
 };
 
 /* ------------------------------------------------------------------ */
-/* Single toast item — LCARS two-segment orbital capsule + IconButton   */
+/* Single toast item — Minimal LCARS Elbow                             */
 /* ------------------------------------------------------------------ */
-
-const toastTypeIcons: Record<ToastType, ReactNode> = {
-  info: <InformationCircleIcon width={18} height={18} />,
-  success: <CheckCircleIcon width={18} height={18} />,
-  error: <XCircleIcon width={18} height={18} />,
-  warning: <ExclamationTriangleIcon width={18} height={18} />,
-  loading: <ArrowPathIcon width={18} height={18} />,
-};
 
 type ToastItemProps = {
   toast: toast.Props;
@@ -172,72 +157,68 @@ const ToastItem = (props: ToastItemProps) => {
   const api = toast.connect(service, normalizeProps);
 
   const type = (api.type ?? 'info') as ToastType;
-  const durationMs =
-    typeof item.duration === 'number' && Number.isFinite(item.duration) && item.duration > 0
-      ? item.duration
-      : 6000;
+  const hasControls = Boolean(item.action) || api.closable;
 
   return (
     <div
       {...api.getRootProps()}
       className={clsxMerge(toastVariants({type}), className)}
     >
-      <div
-        className={clsxMerge(
-          'nb-toast__capsule',
-          !api.closable && 'nb-toast__capsule--solo'
-        )}
-      >
-        <div className="nb-toast__orbit" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 36 36">
-            <circle className="nb-toast__ring-bg" cx="18" cy="18" r="15" strokeWidth="2" />
-            <circle
-              className="nb-toast__ring-fg"
-              cx="18"
-              cy="18"
-              r="15"
-              strokeWidth="2.5"
-              strokeDasharray="94.25"
-              style={
-                type === 'loading'
-                  ? undefined
-                  : {animationDuration: `${durationMs}ms`}
-              }
-            />
-          </svg>
-          <span className="nb-toast__icon">{toastTypeIcons[type]}</span>
-        </div>
+      <div className="nb-toast__top" aria-hidden="true">
+        <svg
+          className="nb-toast__corner"
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          aria-hidden="true"
+        >
+          <path d="M0 20 A20 20 0 0 1 20 0 L20 8 A12 12 0 0 0 8 20 Z" />
+        </svg>
+        <div className="nb-toast__bar" />
+      </div>
+
+      <div className="nb-toast__lower">
+        <div className="nb-toast__spine" aria-hidden="true" />
 
         <div className="nb-toast__body">
-          {Boolean(api.title) && (
-            <h3 {...api.getTitleProps()} className="nb-toast__title">
-              {api.title}
-            </h3>
-          )}
-          {Boolean(api.description) && (
-            <p {...api.getDescriptionProps()} className="nb-toast__description">
-              {api.description}
-            </p>
-          )}
-          {Boolean(item.action) && (
-            <button {...api.getActionTriggerProps()} className="nb-toast__action">
-              {item.action?.label}
-            </button>
+          <div className="nb-toast__copy">
+            {Boolean(api.title) && (
+              <h3 {...api.getTitleProps()} className="nb-toast__title">
+                {api.title}
+              </h3>
+            )}
+            {Boolean(api.description) && (
+              <p {...api.getDescriptionProps()} className="nb-toast__description">
+                {api.description}
+              </p>
+            )}
+          </div>
+
+          {hasControls && (
+            <div className="nb-toast__controls">
+              {Boolean(item.action) && (
+                <Button
+                  {...api.getActionTriggerProps()}
+                  size="S"
+                  variant="standard"
+                  rounded="R"
+                  text={item.action?.label}
+                />
+              )}
+              {api.closable && (
+                <button
+                  {...api.getCloseTriggerProps()}
+                  type="button"
+                  className="nb-toast__close"
+                  aria-label="Dismiss"
+                >
+                  <XMarkIcon width={14} height={14} aria-hidden="true" />
+                </button>
+              )}
+            </div>
           )}
         </div>
       </div>
-
-      {api.closable && (
-        <IconButton
-          {...api.getCloseTriggerProps()}
-          size="M"
-          variant="standard"
-          rounded="R"
-          icon={<XMarkIcon />}
-          className="nb-toast__close"
-          aria-label="Dismiss"
-        />
-      )}
     </div>
   );
 };

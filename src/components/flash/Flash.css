@@ -1,122 +1,198 @@
-/* Nebula Flash — whole-UI temporary color feedback layer.
- * Overrides the full Nebula 2.0 semantic token surface (flat panels, sculpted
- * SVG hulls, buttons, tactile controls, borders, and contrast inks) using
- * palette primitives + oklab color-mix so the entire UI shifts as one cohesive
- * architectural surface without breaking contrast in Light or Dark themes.
+/* Nebula Flash — immersive whole-UI color feedback layer.
+ * Overrides the complete Nebula 2.0 semantic token surface (page & card
+ * backgrounds, sculpted SVG hulls, borders, buttons, inputs, tactile controls,
+ * and every text/icon ink role) using palette primitives + oklab color-mix.
+ *
+ * Selectors target both `:root[data-nb-flash=...]` (document-wide apps where
+ * `ThemeProvider target="document"` owns `<html>`) and `.nb-flash.nb-flash--*`
+ * (scoped subtrees / Storybook specimens), with specificity above `presets.css`.
  */
 
 /* ---- Error tone (Light theme) ---- */
-.nb-flash--error {
+:root[data-nb-flash='error'],
+:root[data-nb-theme][data-nb-style][data-nb-flash='error'],
+.nb-flash.nb-flash--error {
   --nb-primary-500: var(--nb-red-500);
-  --nb-primary-300: color-mix(in oklab, var(--nb-red-500) 45%, var(--nb-white));
+  --nb-primary-300: color-mix(in oklab, var(--nb-red-500) 56%, var(--nb-white));
   --nb-secondary-500: var(--nb-red-700);
   --nb-secondary-300: var(--nb-red-500);
+  --nb-orange-500: var(--nb-red-500);
 
-  --nb-background-primary: color-mix(in oklab, var(--nb-red-500) 9%, var(--nb-white));
-  --nb-paper-background-primary: color-mix(in oklab, var(--nb-red-500) 6%, var(--nb-white));
-  --nb-background-secondary-default: color-mix(in oklab, var(--nb-red-500) 15%, var(--nb-white));
-  --nb-background-accent-200: color-mix(in oklab, var(--nb-red-500) 28%, var(--nb-white));
+  --nb-background-primary: color-mix(in oklab, var(--nb-red-500) 24%, var(--nb-white));
+  --nb-paper-background-primary: color-mix(in oklab, var(--nb-red-500) 14%, var(--nb-white));
+  --nb-paper-background-pressed: color-mix(in oklab, var(--nb-red-500) 34%, var(--nb-white));
+  --nb-background-secondary-default: color-mix(in oklab, var(--nb-red-500) 32%, var(--nb-white));
+  --nb-frame-background-primary: color-mix(in oklab, var(--nb-red-500) 34%, var(--nb-white));
+  --nb-background-accent-200: color-mix(in oklab, var(--nb-red-500) 50%, var(--nb-white));
   --nb-background-accent-500: var(--nb-red-500);
 
-  --nb-background-contrast-primary-50: color-mix(in oklab, var(--nb-red-500) 10%, var(--nb-white));
-  --nb-background-contrast-primary-200: color-mix(in oklab, var(--nb-red-700) 82%, var(--nb-black));
-  --nb-background-contrast-primary-500: var(--nb-red-700);
+  --nb-background-contrast-primary-50: color-mix(in oklab, var(--nb-red-500) 20%, var(--nb-white));
+  --nb-background-contrast-primary-200: var(--nb-red-700);
+  --nb-background-contrast-primary-500: color-mix(in oklab, var(--nb-red-700) 88%, var(--nb-black));
+  --nb-background-contrast-secondary: color-mix(in oklab, var(--nb-red-700) 76%, var(--nb-black));
 
   --nb-button-background-primary: var(--nb-red-500);
   --nb-button-background-secondary: var(--nb-red-700);
-  --nb-button-background-pressed: color-mix(in oklab, var(--nb-red-500) 24%, var(--nb-white));
-  --nb-button-text-color-default: var(--nb-red-700);
+  --nb-button-background-pressed: color-mix(in oklab, var(--nb-red-500) 38%, var(--nb-white));
+  --nb-button-text-color-default: color-mix(in oklab, var(--nb-red-700) 88%, var(--nb-black));
   --nb-button-text-color-primary: var(--nb-white);
   --nb-button-text-color-secondary: var(--nb-white);
 
   --nb-input-color-focused: var(--nb-red-500);
-  --nb-input-background-color-focused: color-mix(in oklab, var(--nb-red-500) 14%, var(--nb-white));
+  --nb-input-background-color-focused: color-mix(in oklab, var(--nb-red-500) 22%, var(--nb-white));
+  --nb-input-label-text-color-secondary: var(--nb-red-700);
+  --nb-input-label-text-color-placeholder: color-mix(in oklab, var(--nb-red-700) 64%, var(--nb-white));
   --nb-clickable-outline-500: var(--nb-red-700);
 }
 
 /* ---- Success tone (Light theme) ---- */
-.nb-flash--success {
+:root[data-nb-flash='success'],
+:root[data-nb-theme][data-nb-style][data-nb-flash='success'],
+.nb-flash.nb-flash--success {
   --nb-primary-500: var(--nb-shamrock-green-500);
-  --nb-primary-300: color-mix(in oklab, var(--nb-shamrock-green-500) 45%, var(--nb-white));
+  --nb-primary-300: color-mix(in oklab, var(--nb-shamrock-green-500) 56%, var(--nb-white));
   --nb-secondary-500: var(--nb-sharmrock-green-400);
   --nb-secondary-300: var(--nb-shamrock-green-500);
+  --nb-orange-500: var(--nb-shamrock-green-500);
 
-  --nb-background-primary: color-mix(in oklab, var(--nb-shamrock-green-500) 9%, var(--nb-white));
-  --nb-paper-background-primary: color-mix(in oklab, var(--nb-shamrock-green-500) 6%, var(--nb-white));
-  --nb-background-secondary-default: color-mix(in oklab, var(--nb-shamrock-green-500) 15%, var(--nb-white));
-  --nb-background-accent-200: color-mix(in oklab, var(--nb-shamrock-green-500) 28%, var(--nb-white));
+  --nb-background-primary: color-mix(in oklab, var(--nb-shamrock-green-500) 22%, var(--nb-white));
+  --nb-paper-background-primary: color-mix(in oklab, var(--nb-shamrock-green-500) 12%, var(--nb-white));
+  --nb-paper-background-pressed: color-mix(in oklab, var(--nb-shamrock-green-500) 32%, var(--nb-white));
+  --nb-background-secondary-default: color-mix(in oklab, var(--nb-shamrock-green-500) 30%, var(--nb-white));
+  --nb-frame-background-primary: color-mix(in oklab, var(--nb-shamrock-green-500) 32%, var(--nb-white));
+  --nb-background-accent-200: color-mix(in oklab, var(--nb-shamrock-green-500) 48%, var(--nb-white));
   --nb-background-accent-500: var(--nb-shamrock-green-500);
 
-  --nb-background-contrast-primary-50: color-mix(in oklab, var(--nb-shamrock-green-500) 10%, var(--nb-white));
-  --nb-background-contrast-primary-200: color-mix(in oklab, var(--nb-shamrock-green-500) 48%, var(--nb-black));
-  --nb-background-contrast-primary-500: color-mix(in oklab, var(--nb-shamrock-green-500) 62%, var(--nb-black));
+  --nb-background-contrast-primary-50: color-mix(in oklab, var(--nb-shamrock-green-500) 20%, var(--nb-white));
+  --nb-background-contrast-primary-200: color-mix(in oklab, var(--nb-shamrock-green-500) 78%, var(--nb-black));
+  --nb-background-contrast-primary-500: color-mix(in oklab, var(--nb-shamrock-green-500) 64%, var(--nb-black));
+  --nb-background-contrast-secondary: color-mix(in oklab, var(--nb-shamrock-green-500) 52%, var(--nb-black));
 
   --nb-button-background-primary: var(--nb-shamrock-green-500);
   --nb-button-background-secondary: var(--nb-sharmrock-green-400);
-  --nb-button-background-pressed: color-mix(in oklab, var(--nb-shamrock-green-500) 24%, var(--nb-white));
-  --nb-button-text-color-default: color-mix(in oklab, var(--nb-shamrock-green-500) 62%, var(--nb-black));
+  --nb-button-background-pressed: color-mix(in oklab, var(--nb-shamrock-green-500) 36%, var(--nb-white));
+  --nb-button-text-color-default: color-mix(in oklab, var(--nb-shamrock-green-500) 64%, var(--nb-black));
   --nb-button-text-color-primary: var(--nb-white);
   --nb-button-text-color-secondary: var(--nb-white);
 
   --nb-input-color-focused: var(--nb-shamrock-green-500);
-  --nb-input-background-color-focused: color-mix(in oklab, var(--nb-shamrock-green-500) 14%, var(--nb-white));
-  --nb-clickable-outline-500: color-mix(in oklab, var(--nb-shamrock-green-500) 62%, var(--nb-black));
+  --nb-input-background-color-focused: color-mix(in oklab, var(--nb-shamrock-green-500) 22%, var(--nb-white));
+  --nb-input-label-text-color-secondary: color-mix(in oklab, var(--nb-shamrock-green-500) 78%, var(--nb-black));
+  --nb-input-label-text-color-placeholder: color-mix(in oklab, var(--nb-shamrock-green-500) 58%, var(--nb-white));
+  --nb-clickable-outline-500: color-mix(in oklab, var(--nb-shamrock-green-500) 64%, var(--nb-black));
 }
 
 /* ---- Error tone (Dark theme) ---- */
-[data-nb-theme='dark'] .nb-flash--error {
+:root[data-nb-theme='dark'][data-nb-flash='error'],
+:root[data-nb-theme='dark'][data-nb-style][data-nb-flash='error'],
+[data-nb-theme='dark'] .nb-flash.nb-flash--error {
   --nb-primary-500: var(--nb-red-500);
   --nb-primary-300: var(--nb-red-500);
   --nb-secondary-500: var(--nb-red-700);
   --nb-secondary-300: var(--nb-red-700);
+  --nb-orange-500: var(--nb-red-500);
 
-  --nb-background-primary: color-mix(in oklab, var(--nb-red-700) 24%, var(--nb-gray-900));
-  --nb-paper-background-primary: color-mix(in oklab, var(--nb-red-700) 30%, var(--nb-gray-900));
-  --nb-background-secondary-default: color-mix(in oklab, var(--nb-red-700) 36%, var(--nb-gray-900));
-  --nb-background-accent-200: color-mix(in oklab, var(--nb-red-500) 34%, var(--nb-gray-800));
+  --nb-background-primary: color-mix(in oklab, var(--nb-red-700) 44%, var(--nb-gray-900));
+  --nb-paper-background-primary: color-mix(in oklab, var(--nb-red-700) 54%, var(--nb-gray-900));
+  --nb-paper-background-pressed: color-mix(in oklab, var(--nb-red-500) 50%, var(--nb-gray-900));
+  --nb-background-secondary-default: color-mix(in oklab, var(--nb-red-500) 44%, var(--nb-gray-900));
+  --nb-frame-background-primary: color-mix(in oklab, var(--nb-red-500) 48%, var(--nb-gray-900));
+  --nb-background-accent-200: color-mix(in oklab, var(--nb-red-500) 58%, var(--nb-gray-800));
   --nb-background-accent-500: var(--nb-red-500);
 
-  --nb-background-contrast-primary-50: color-mix(in oklab, var(--nb-red-700) 24%, var(--nb-gray-900));
-  --nb-background-contrast-primary-200: color-mix(in oklab, var(--nb-red-500) 52%, var(--nb-white));
-  --nb-background-contrast-primary-500: color-mix(in oklab, var(--nb-red-500) 32%, var(--nb-white));
+  --nb-background-contrast-primary-50: color-mix(in oklab, var(--nb-red-700) 36%, var(--nb-gray-900));
+  --nb-background-contrast-primary-200: color-mix(in oklab, var(--nb-red-500) 58%, var(--nb-white));
+  --nb-background-contrast-primary-500: color-mix(in oklab, var(--nb-red-500) 34%, var(--nb-white));
+  --nb-background-contrast-secondary: color-mix(in oklab, var(--nb-red-500) 20%, var(--nb-white));
 
   --nb-button-background-primary: var(--nb-red-500);
   --nb-button-background-secondary: var(--nb-red-700);
-  --nb-button-background-pressed: color-mix(in oklab, var(--nb-red-700) 42%, var(--nb-gray-900));
-  --nb-button-text-color-default: color-mix(in oklab, var(--nb-red-500) 32%, var(--nb-white));
+  --nb-button-background-pressed: color-mix(in oklab, var(--nb-red-700) 56%, var(--nb-gray-900));
+  --nb-button-text-color-default: color-mix(in oklab, var(--nb-red-500) 34%, var(--nb-white));
   --nb-button-text-color-primary: var(--nb-white);
   --nb-button-text-color-secondary: var(--nb-white);
 
   --nb-input-color-focused: var(--nb-red-500);
-  --nb-input-background-color-focused: color-mix(in oklab, var(--nb-red-700) 32%, var(--nb-gray-900));
-  --nb-clickable-outline-500: color-mix(in oklab, var(--nb-red-500) 40%, var(--nb-white));
+  --nb-input-background-color-focused: color-mix(in oklab, var(--nb-red-700) 46%, var(--nb-gray-900));
+  --nb-input-label-text-color-secondary: color-mix(in oklab, var(--nb-red-500) 58%, var(--nb-white));
+  --nb-input-label-text-color-placeholder: color-mix(in oklab, var(--nb-red-500) 70%, var(--nb-gray-900));
+  --nb-clickable-outline-500: color-mix(in oklab, var(--nb-red-500) 44%, var(--nb-white));
 }
 
 /* ---- Success tone (Dark theme) ---- */
-[data-nb-theme='dark'] .nb-flash--success {
+:root[data-nb-theme='dark'][data-nb-flash='success'],
+:root[data-nb-theme='dark'][data-nb-style][data-nb-flash='success'],
+[data-nb-theme='dark'] .nb-flash.nb-flash--success {
   --nb-primary-500: var(--nb-shamrock-green-500);
   --nb-primary-300: var(--nb-shamrock-green-500);
   --nb-secondary-500: var(--nb-sharmrock-green-400);
   --nb-secondary-300: var(--nb-shamrock-green-500);
+  --nb-orange-500: var(--nb-shamrock-green-500);
 
-  --nb-background-primary: color-mix(in oklab, var(--nb-shamrock-green-500) 20%, var(--nb-gray-900));
-  --nb-paper-background-primary: color-mix(in oklab, var(--nb-shamrock-green-500) 26%, var(--nb-gray-900));
-  --nb-background-secondary-default: color-mix(in oklab, var(--nb-shamrock-green-500) 32%, var(--nb-gray-900));
-  --nb-background-accent-200: color-mix(in oklab, var(--nb-shamrock-green-500) 34%, var(--nb-gray-800));
+  --nb-background-primary: color-mix(in oklab, var(--nb-shamrock-green-500) 34%, var(--nb-gray-900));
+  --nb-paper-background-primary: color-mix(in oklab, var(--nb-shamrock-green-500) 44%, var(--nb-gray-900));
+  --nb-paper-background-pressed: color-mix(in oklab, var(--nb-shamrock-green-500) 54%, var(--nb-gray-900));
+  --nb-background-secondary-default: color-mix(in oklab, var(--nb-shamrock-green-500) 48%, var(--nb-gray-900));
+  --nb-frame-background-primary: color-mix(in oklab, var(--nb-shamrock-green-500) 52%, var(--nb-gray-900));
+  --nb-background-accent-200: color-mix(in oklab, var(--nb-shamrock-green-500) 56%, var(--nb-gray-800));
   --nb-background-accent-500: var(--nb-shamrock-green-500);
 
-  --nb-background-contrast-primary-50: color-mix(in oklab, var(--nb-shamrock-green-500) 20%, var(--nb-gray-900));
-  --nb-background-contrast-primary-200: color-mix(in oklab, var(--nb-shamrock-green-500) 52%, var(--nb-white));
-  --nb-background-contrast-primary-500: color-mix(in oklab, var(--nb-shamrock-green-500) 30%, var(--nb-white));
+  --nb-background-contrast-primary-50: color-mix(in oklab, var(--nb-shamrock-green-500) 32%, var(--nb-gray-900));
+  --nb-background-contrast-primary-200: color-mix(in oklab, var(--nb-shamrock-green-500) 58%, var(--nb-white));
+  --nb-background-contrast-primary-500: color-mix(in oklab, var(--nb-shamrock-green-500) 32%, var(--nb-white));
+  --nb-background-contrast-secondary: color-mix(in oklab, var(--nb-shamrock-green-500) 18%, var(--nb-white));
 
   --nb-button-background-primary: var(--nb-shamrock-green-500);
   --nb-button-background-secondary: var(--nb-sharmrock-green-400);
-  --nb-button-background-pressed: color-mix(in oklab, var(--nb-shamrock-green-500) 40%, var(--nb-gray-900));
-  --nb-button-text-color-default: color-mix(in oklab, var(--nb-shamrock-green-500) 30%, var(--nb-white));
+  --nb-button-background-pressed: color-mix(in oklab, var(--nb-shamrock-green-500) 52%, var(--nb-gray-900));
+  --nb-button-text-color-default: color-mix(in oklab, var(--nb-shamrock-green-500) 32%, var(--nb-white));
   --nb-button-text-color-primary: var(--nb-white);
   --nb-button-text-color-secondary: var(--nb-white);
 
   --nb-input-color-focused: var(--nb-shamrock-green-500);
-  --nb-input-background-color-focused: color-mix(in oklab, var(--nb-shamrock-green-500) 28%, var(--nb-gray-900));
-  --nb-clickable-outline-500: color-mix(in oklab, var(--nb-shamrock-green-500) 40%, var(--nb-white));
+  --nb-input-background-color-focused: color-mix(in oklab, var(--nb-shamrock-green-500) 42%, var(--nb-gray-900));
+  --nb-input-label-text-color-secondary: color-mix(in oklab, var(--nb-shamrock-green-500) 58%, var(--nb-white));
+  --nb-input-label-text-color-placeholder: color-mix(in oklab, var(--nb-shamrock-green-500) 70%, var(--nb-gray-900));
+  --nb-clickable-outline-500: color-mix(in oklab, var(--nb-shamrock-green-500) 44%, var(--nb-white));
+}
+
+/* ---- Direct surface + inherited text paint on active scoped wrapper ---- */
+.nb-flash.nb-flash--error,
+.nb-flash.nb-flash--success {
+  background-color: var(--nb-background-primary);
+  color: var(--nb-background-contrast-primary-500);
+  box-shadow: inset 0 0 0 var(--nb-border-1) var(--nb-primary-500);
+  border-radius: var(--nb-border-radius-default);
+}
+
+/* Whole-document apps already paint the full viewport via `body` + perimeter frame */
+:root[data-nb-flash] .nb-flash.nb-flash--error,
+:root[data-nb-flash] .nb-flash.nb-flash--success {
+  box-shadow: none;
+  border-radius: 0;
+}
+
+/* ---- Immersive viewport perimeter pulse (whole-document mode) ---- */
+:root[data-nb-flash]::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 var(--nb-border-3) var(--nb-primary-500),
+    inset 0 0 var(--nb-8) color-mix(in oklab, var(--nb-primary-500) 26%, transparent);
+}
+
+/* ---- Lockstep frame-1 snap: prevent 140ms button/control transitions lagging behind a 100ms blink ---- */
+:root[data-nb-flash] *,
+:root[data-nb-flash] *::before,
+:root[data-nb-flash] *::after,
+.nb-flash--error *,
+.nb-flash--error *::before,
+.nb-flash--error *::after,
+.nb-flash--success *,
+.nb-flash--success *::before,
+.nb-flash--success *::after {
+  transition-duration: 0ms !important;
 }
