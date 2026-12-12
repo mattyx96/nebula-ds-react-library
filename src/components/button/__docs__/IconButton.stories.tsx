@@ -5,7 +5,7 @@ import {
   buttonVariantVariants,
 } from '../../../variants/button';
 import { IconButton } from '../IconButton.tsx';
-import { PlusIcon } from '@heroicons/react/24/solid';
+import { EllipsisHorizontalIcon, PencilIcon, PlusIcon, TrashIcon } from '@heroicons/react/24/solid';
 
 const meta = {
   title: 'Components/IconButton',
@@ -15,9 +15,9 @@ const meta = {
     docs: {
       description: {
         component: [
-          'Icon-only button with the same `variant`/`size`/`rounded` vocabulary as `Button`. `icon` is required — pass a heroicons element.',
-          'Always set `aria-label`: an icon carries no accessible name by itself. In toolbars, prefer `standard`; use `filled` for the one primary icon action, matching Button rules.',
-          'Pair the heavy corner (`rounded`) with the frame edge the button sits against — `R*` on a right edge, `L*` when mirrored by an `inverse` layout.',
+          'Icon-only button with the same `variant`/`size`/`rounded` (`Default | R | L`) vocabulary as `Button`. `icon` is required — pass a heroicons element.',
+          'Always set `aria-label`: an icon carries no accessible name by itself. Pass `menu={{ items, onSelect }}` to turn any IconButton into a responsive dropdown / mobile-sheet trigger.',
+          'Pair the heavy side (`R` or `L`) with the outer edge of a stack or `ScoopedPanel` flank.',
         ].join('\n\n'),
       },
     },
@@ -170,4 +170,42 @@ export const Small: Story = {
       ))}
     </div>
   ),
+};
+
+export const WithMenu: Story = {
+  render: () => {
+    const items = [
+      {value: 'edit', text: 'Edit', leftIcon: <PencilIcon width={16} height={16}/>},
+      {value: 'duplicate', text: 'Duplicate', leftIcon: <PlusIcon width={16} height={16}/>},
+      {value: 'delete', text: 'Delete', leftIcon: <TrashIcon width={16} height={16}/>},
+    ];
+    return (
+      <div className="nb-demo-row">
+        <IconButton
+          size="S"
+          variant="standard"
+          rounded="L"
+          icon={<EllipsisHorizontalIcon/>}
+          aria-label="More left actions"
+          menu={{items}}
+        />
+        <IconButton
+          size="S"
+          variant="outlined"
+          rounded="Default"
+          icon={<EllipsisHorizontalIcon/>}
+          aria-label="More center actions"
+          menu={{items}}
+        />
+        <IconButton
+          size="S"
+          variant="filled"
+          rounded="R"
+          icon={<EllipsisHorizontalIcon/>}
+          aria-label="More right actions"
+          menu={{items, align: 'end'}}
+        />
+      </div>
+    );
+  },
 };

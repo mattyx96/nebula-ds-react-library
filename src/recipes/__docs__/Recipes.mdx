@@ -1,5 +1,4 @@
-import {Meta} from "@storybook/addon-docs/blocks";
-
+import {Meta} from '@storybook/addon-docs/blocks';
 
 <Meta title="Recipes"/>
 
@@ -7,19 +6,19 @@ import {Meta} from "@storybook/addon-docs/blocks";
 
 Recipes are **copy-paste compositions** that combine two or more Nebula components into a common, reusable flow — a login form, a destructive-action confirmation, a filter toolbar. Unlike the components under `Components`, a recipe is not a new API: it shows you *how to compose* the existing library to solve a real product problem.
 
-Every recipe is a self-contained example with working state, validation and feedback, so you can lift it straight into your app.
+Every recipe is a self-contained example with working state, validation, and feedback, so you can lift it straight into your app.
 
 ## Available recipes
 
-- [Login Form](?path=/docs/recipes-login-form--docs) — `Paper` + `Input` + `Checkbox` + `Button` with inline validation and `Toast` feedback.
-- [Sign Up Form](?path=/docs/recipes-sign-up-form--docs) — a longer registration form mixing `Select`, `RadioGroup`, `Checkbox` and validation.
-- [Confirm Delete Dialog](?path=/docs/recipes-confirm-delete-dialog--docs) — a reusable destructive-action dialog (`Dialog` + `Button` + `Flash` + `Toast`).
-- [Settings Form](?path=/docs/recipes-settings-form--docs) — a profile editor with `Select`, `RadioGroup` and `Checkbox` grouped in a `Paper`.
+- [Login Form](?path=/docs/recipes-login-form--docs) — `Panel` + `Input` + `Checkbox` + `Button` with inline validation and `Toast` feedback.
+- [Sign Up Form](?path=/docs/recipes-sign-up-form--docs) — a longer registration form mixing `Select`, `RadioGroup`, `Checkbox`, and validation.
+- [Confirm Delete Dialog](?path=/docs/recipes-confirm-delete-dialog--docs) — a reusable destructive-action modal (`Dialog` with sculpted `footerActions` + `Flash` + `Toast`).
+- [Settings Form](?path=/docs/recipes-settings-form--docs) — a profile editor with `Select`, `RadioGroup`, and `Checkbox` grouped in a `Panel`.
 - [Filter Toolbar](?path=/docs/recipes-filter-toolbar--docs) — a search + filter toolbar applied to a list.
+- [App Shell Composition](?path=/story/components-scoopedpanel--app-shell-composition) — full-page `ScoopedPanel` with `ScoopActionGroup`, `Panel` hierarchy cards, `SegmentedControl`, and `Switch`.
 
 ## Conventions
 
 - **Validation is inline**: `Input` renders its own `errors`; for `Select`/`RadioGroup`/`Checkbox` use the `invalid` flag and render a small error line.
 - **Feedback uses `Toast` + `Flash` together**: wrap the recipe in `<ToastProvider>` and `<FlashProvider>`. On submit, call `flash('error'|'success')` for the whole-UI blink **and** `toast.error(...)`/`toast.success(...)` for the message.
-- **Controlled inputs**: every recipe keeps the component state in `useState` and passes `value`/`onChange` down, so the pattern works in any framework (React Hook Form, Zod, Formik, etc.).
-- **Controlled inputs**: every recipe keeps the component state in `useState` and passes `value`/`onChange` down, so the pattern works in any framework (React Hook Form, Zod, Formik, etc.).
+- **Controlled inputs**: every recipe keeps component state in `useState` and passes `value`/`onChange` down, so the pattern works with React Hook Form, Zod, Formik, or plain state.

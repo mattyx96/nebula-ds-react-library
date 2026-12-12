@@ -1,0 +1,52 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting started/Migration (v0.3 → 2.0)"/>
+
+# Migration Guide (v0.3 → v2.0)
+
+Nebula 2.0 is a major visual and architectural upgrade. Updating `nebula-ds-react-library` brings **Apollo Ceramic** as the default visual system, unified `ScoopedPanel` hulls, frosted modals, orbital LCARS toasts, tactile hardware controls (`Switch`, `SegmentedControl`, `Slider`), and repaired fluid typography directly to consuming apps.
+
+## 1. Visual Default & Style Presets (`ThemeProvider`)
+
+- **Apollo Ceramic** is now the default preset (`Orbitron` + `IBM Plex Mono`, warm alabaster `#F4F2EC` light / deep anodized slate `#1B1D20` dark, ergonomic `36 / 46 / 56px` controls).
+- Built-in presets selectable via `<ThemeProvider stylePreset="...">` or `useTheme().setStylePreset(...)`:
+  - `'apollo-ceramic'` *(default)*
+  - `'bauhaus-74'` (`Space Grotesk` + `Space Mono`)
+  - `'gemini-orbital'` (`Exo 2` + `Space Mono`)
+  - `'classic'` *(v0.3 bone & charcoal tokens, preserved for phased migrations)*
+
+```tsx
+// Opt into the v0.3 bone palette during a phased migration:
+<ThemeProvider theme="light" stylePreset="classic" target="document">
+  {children}
+</ThemeProvider>
+```
+
+## 2. Breaking Removal: `FramePanel` & `FrameConnector` → `ScoopedPanel`
+
+| v0.3 `FramePanel` prop | v2.0 `ScoopedPanel` prop | Notes |
+| --- | --- | --- |
+| `title` / `renderTitle` | `tabTitle` (+ `badge`, `titlePlacement`) | Defaults to `'outside'`; pass `'inside'` for raised roof |
+| `renderHeader` | `headerActions` | Docked top-right on the same row as `tabTitle` |
+| `renderSide` | `leftSideActions` / `rightSideActions` | Independent flanks; can be used simultaneously |
+| `inverse` | *(removed)* | Place actions directly on `rightSideActions` / `footerAlign="left"` |
+| `renderFooter` | `footerActions` (+ `footerAlign`) | Bottom-right by default |
+
+Pair bays with `<ScoopActionGroup items={...} />` for automatic responsive three-dots overflow menus and compliant horizontal pill / half-pill button stacking.
+
+## 3. Breaking Simplifications: `Panel`, `Menu`, and `rounded`
+
+- **`Panel`** (and `Menu` dropdowns): Removed oversized bottom-left `round` variants (`lg`, `xs`, `no`). `Panel` now uses uniform corners and adds `surface?: 'default' | 'subtle' | 'elevated'` (with default `outline="200"`) for clean nested background hierarchy.
+- **`rounded` vocabulary**: Removed `RTop`, `RBottom`, `LTop`, and `LBottom` across all controls — streamlined to `'Default' | 'R' | 'L'`.
+- **`Button` & `IconButton` `menu` prop**: Pass `menu={{ items, onSelect, ... }}` directly to turn any Button or IconButton into a responsive dropdown / mobile-sheet trigger.
+
+## 4. Upgraded Components
+
+- **`Dialog`**: Sculpted `ScoopedPanel` hull over a center-luminous frosted backdrop (`blur(22px)`). Pass modal action rows to `footerActions` and optionally set `badge` and `titlePlacement`.
+- **`Toast`**: Two-segment LCARS orbital countdown capsule + genuine Nebula `<IconButton size="M" rounded="R" />`. Existing `ToastProvider` / `useToast` APIs are unchanged.
+- **`Input`**: Adds optional `action` (renders a `rounded="L"` well paired with `<Button rounded="R" />`) and `clearable` + `onClear`.
+- **`Horizon`**: Defaults to `mode="orbital"`; pass `mode="classic"` for v0.3 straight stripes (also supports `'solar'` and `'telemetry'`).
+
+## 5. Horizontal Button Stacking Rule
+
+Adjacent buttons in a horizontal row must form either a **full pill** (`< - - - >`: `L`, `Default`…, `R`) or a **half-pill** (`- - - >` / `< - - -`). Inner buttons stay `Default`; never point a heavy rounded cap inward into a sibling (`> - -`, `- > -`, or `> > >`).

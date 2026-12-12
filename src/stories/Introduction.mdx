@@ -1,27 +1,23 @@
-import {Meta} from "@storybook/addon-docs/blocks";
-
+import {Meta} from '@storybook/addon-docs/blocks';
 
 <Meta title="Introduction"/>
 
-# Nebula Design System
-A futuristic design system inspired by 1970s space age style, Bauhaus principles, and Star Trek's LCARS interface
+# Nebula Design System 2.0
 
-# Welcome to Nebula
+A retro-futuristic React 19 component library uniting **1970s space-age optimism**, **Bauhaus geometric clarity**, and **Star Trek LCARS structural grammar** — now rebuilt around the **Apollo Ceramic** visual system.
 
-Nebula is a cutting-edge design system that blends retro-futuristic aesthetics with modern functionality. Drawing inspiration from the bold vision of 1970s space age design, the clean geometry of Bauhaus, and the innovative LCARS (Library Computer Access/Retrieval System) interface from Star Trek, Nebula offers a unique and cohesive visual language for your digital products.
+## What's New in 2.0
 
-## Key Features
+- **Apollo Ceramic Default + Style Presets**: Ships warm alabaster & anodized slate out of the box (`Orbitron` + `IBM Plex Mono`), plus built-in `bauhaus-74`, `gemini-orbital`, and `classic` presets on `ThemeProvider`. Use the **Style** and **Theme** toggles in the Storybook toolbar to preview every story across all presets and Light/Dark modes.
+- **Unified Sculpted Hulls (`ScoopedPanel`)**: Replaces legacy `FramePanel` and `FrameConnector` with a single ResizeObserver-driven SVG hull, independent left/right flanks, uniform compass corners, and automatic mobile overflow menus (`ScoopActionGroup`).
+- **Tactile Hardware Controls**: New `Switch` (detent rocker), `SegmentedControl` (gliding rail), `Slider` (vernier fader with detent stops), and LCARS stacked `Input` with `Button rounded="R"` action end-caps.
+- **Atmospheric Overlays & Orbital Feedback**: `Dialog` floats a `ScoopedPanel` over a center-luminous frosted backdrop; `Toast` pairs an orbital countdown capsule with a real Nebula `IconButton`.
+- **Streamlined Corner & Stacking Grammar**: Horizontal button rows form clean full pills (`< - - - >`) or half-pills (`- - - >`) using `Default`, `R`, and `L`; every `Button` and `IconButton` also supports a direct `menu` prop.
 
-- **Retrofuturistic Color Palette**: Vibrant hues reminiscent of 70s sci-fi, balanced with Bauhaus-inspired primaries
-- **Modular Components**: Flexible, reusable UI elements that embody the efficiency of LCARS
-- **Typography**: Clean, sans-serif fonts that echo both Bauhaus simplicity and futuristic clarity
-- **Responsive Layouts**: Fluid grid systems that adapt seamlessly across devices
-- **Accessibility**: (Coming soon) <strike>WCAG 2.1 compliant components ensure inclusive design</strike>
+## Where to Start
 
-## For Designers
-
-If you're a designer looking to use Nebula in your projects, we've got you covered! Visit our [desgin getting started](/docs/getting-started-designer--docs) section
-
-## For Developers
-
-To start using Nebula in your project visit the [developer getting started](/docs/getting-started-developer--docs) section
+- **Developers**: [Developer Getting Started](?path=/docs/getting-started-developer--docs)
+- **Upgrading from v0.3**: [Migration Guide (v0.3 → 2.0)](?path=/docs/getting-started-migration-v0-3-2-0--docs)
+- **Designers**: [Designer Getting Started](?path=/docs/getting-started-designer--docs)
+- **Design Chronicle**: [2.0 Evolution Story](?path=/story/foundations-2-0-evolution-story--retrospective)
+- **Recipes**: [Copy-Paste Compositions](?path=/docs/recipes--docs)
