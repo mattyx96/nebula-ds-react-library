@@ -21,11 +21,11 @@ import {IconButton} from '../../components/button/IconButton.tsx';
 import {Horizon, type HorizonMode} from '../../components/horizon/Horizon.tsx';
 import {Input} from '../../components/input/Input.tsx';
 import {
-  ScoopActionGroup,
-  ScoopedPanel,
-  type ScoopActionItem,
-  type ScoopTitlePlacement,
-} from '../../components/scoopedPanel/ScoopedPanel.tsx';
+  Panel,
+  PanelActionGroup,
+  type PanelActionItem,
+  type PanelTitlePlacement,
+} from '../../components/panel/Panel.tsx';
 import {SegmentedControl} from '../../components/segmentedControl/SegmentedControl.tsx';
 import {Slider} from '../../components/slider/Slider.tsx';
 import {Switch} from '../../components/switch/Switch.tsx';
@@ -67,7 +67,7 @@ export const ComponentLabPage = () => {
 
   const [narrowPreview, setNarrowPreview] = useState(false);
   const [showTitle, setShowTitle] = useState(true);
-  const [titlePlacement, setTitlePlacement] = useState<ScoopTitlePlacement>('outside');
+  const [titlePlacement, setTitlePlacement] = useState<PanelTitlePlacement>('outside');
   const [leftSideCount, setLeftSideCount] = useState<0 | 2 | 4>(4);
   const [rightSideCount, setRightSideCount] = useState<0 | 2 | 3>(3);
   const [showHeaderBay, setShowHeaderBay] = useState(true);
@@ -107,7 +107,7 @@ export const ComponentLabPage = () => {
 
   const activeDeck = LEFT_DECKS.find((d) => d.id === activeDeckId) ?? LEFT_DECKS[0];
 
-  const headerItems: ScoopActionItem[] = [
+  const headerItems: PanelActionItem[] = [
     {
       id: 'alerts',
       label: 'Alerts',
@@ -133,7 +133,7 @@ export const ComponentLabPage = () => {
     },
   ];
 
-  const leftSideItems: ScoopActionItem[] = LEFT_DECKS.slice(0, leftSideCount).map((deck) => ({
+  const leftSideItems: PanelActionItem[] = LEFT_DECKS.slice(0, leftSideCount).map((deck) => ({
     id: deck.id,
     label: deck.label,
     icon: deck.icon,
@@ -143,7 +143,7 @@ export const ComponentLabPage = () => {
     onClick: () => setActiveDeckId(deck.id),
   }));
 
-  const allRightSideItems: ScoopActionItem[] = [
+  const allRightSideItems: PanelActionItem[] = [
     {
       id: 'bookmark',
       label: 'Bookmark deck',
@@ -177,7 +177,7 @@ export const ComponentLabPage = () => {
   ];
   const rightSideItems = allRightSideItems.slice(0, rightSideCount);
 
-  const footerItems: ScoopActionItem[] = [
+  const footerItems: PanelActionItem[] = [
     {
       id: 'discard',
       label: 'Discard draft',
@@ -224,8 +224,8 @@ export const ComponentLabPage = () => {
         </Text>
         <Text component="p" variant="body1" className="nb-demo-page-header__sub">
           Every component below is now exported directly from <code>nebula-ds-react-library</code>{' '}
-          with <strong>Apollo Ceramic</strong> as the default style preset — including{' '}
-          <code>ScoopedPanel</code>, <code>Dialog</code>, <code>Toast</code>, <code>Switch</code>,{' '}
+          with <strong>Apollo Ceramic</strong> as the default style preset — including unified{' '}
+          <code>Panel</code>, <code>Dialog</code>, <code>Toast</code>, <code>Switch</code>,{' '}
           <code>SegmentedControl</code>, <code>Slider</code>, stacked <code>Input</code>, and{' '}
           <code>Horizon</code>.
         </Text>
@@ -239,7 +239,7 @@ export const ComponentLabPage = () => {
               01 · UNIFIED PAGE SHELL &amp; CARD PRIMITIVE
             </Text>
             <Text component="h2" variant="header2">
-              ScoopedPanel — Left &amp; Right Flank Actions + Mobile Overflow
+              Unified Panel — Left &amp; Right Flank Actions + Mobile Overflow
             </Text>
             <Text component="p" variant="body2" className="nb-demo-page-header__sub">
               Replaces <code>FramePanel</code> and <code>FrameConnector</code> with one continuous
@@ -367,20 +367,15 @@ export const ComponentLabPage = () => {
         </div>
 
         <div className={`nb-lab-scoop-stage ${narrowPreview ? 'nb-lab-scoop-stage--narrow' : ''}`}>
-          <ScoopedPanel
-            tabTitle={
-              showTitle ? (
-                <Text component="span" variant="header5">
-                  Nebula Command
-                </Text>
-              ) : undefined
-            }
+          <Panel
+            scooped
+            title={showTitle ? 'Nebula Command' : undefined}
             titlePlacement={titlePlacement}
             cornerRadius={customRadius ?? undefined}
             badge={showTitle ? activeDeck.label.toUpperCase() : undefined}
             headerActions={
               showHeaderBay ? (
-                <ScoopActionGroup
+                <PanelActionGroup
                   items={headerItems}
                   orientation="horizontal"
                   compactMax={1}
@@ -391,7 +386,7 @@ export const ComponentLabPage = () => {
             }
             leftSideActions={
               leftSideCount > 0 ? (
-                <ScoopActionGroup
+                <PanelActionGroup
                   items={leftSideItems}
                   orientation="vertical"
                   compactMax={2}
@@ -402,7 +397,7 @@ export const ComponentLabPage = () => {
             }
             rightSideActions={
               rightSideCount > 0 ? (
-                <ScoopActionGroup
+                <PanelActionGroup
                   items={rightSideItems}
                   orientation="vertical"
                   compactMax={2}
@@ -413,7 +408,7 @@ export const ComponentLabPage = () => {
             }
             footerActions={
               showFooterBay ? (
-                <ScoopActionGroup
+                <PanelActionGroup
                   items={footerItems}
                   orientation="horizontal"
                   compactMax={1}
@@ -436,16 +431,16 @@ export const ComponentLabPage = () => {
                 half-pill stacking.
               </Text>
             </div>
-          </ScoopedPanel>
+          </Panel>
         </div>
 
         <div className="nb-lab__grid-2">
-          <ScoopedPanel
-            tabTitle={<Text component="span" variant="header5">Quick Eject Bay</Text>}
+          <Panel
+            title="Quick Eject Bay"
             cornerRadius={customRadius ?? undefined}
             badge="HEADER DOCK"
             headerActions={
-              <div className="nb-scooped-panel__bay-row">
+              <div className="nb-panel__bay-row">
                 <IconButton
                   size="S"
                   variant="outlined"
@@ -469,15 +464,15 @@ export const ComponentLabPage = () => {
               Default outside scooped title on the same row as the top-right IconButtons, with clean
               uniform corners all around.
             </Text>
-          </ScoopedPanel>
+          </Panel>
 
-          <ScoopedPanel
-            tabTitle={<Text component="span" variant="header5">Right-Flank Tool Card</Text>}
+          <Panel
+            title="Right-Flank Tool Card"
             cornerRadius={customRadius ?? undefined}
             badge="RIGHT SIDE"
             accentBorder
             rightSideActions={
-              <div className="nb-scooped-panel__side-stack">
+              <div className="nb-panel__side-stack">
                 <IconButton
                   size="S"
                   variant="filled"
@@ -508,7 +503,7 @@ export const ComponentLabPage = () => {
               <code>inverse</code> prop — title stays naturally at top-left while thumb actions sit
               on the right edge.
             </Text>
-          </ScoopedPanel>
+          </Panel>
         </div>
       </section>
 
@@ -555,8 +550,9 @@ export const ComponentLabPage = () => {
         </div>
 
         <div className="nb-lab__grid-2">
-          <ScoopedPanel
-            tabTitle={<Text component="span" variant="header5">Switch &amp; SegmentedControl</Text>}
+          <Panel
+            scooped
+            title="Switch & SegmentedControl"
           >
             <Switch
               label="Deflector Array"
@@ -581,10 +577,11 @@ export const ComponentLabPage = () => {
                 {value: 'orbit', label: 'Orbit'},
               ]}
             />
-          </ScoopedPanel>
+          </Panel>
 
-          <ScoopedPanel
-            tabTitle={<Text component="span" variant="header5">Slider &amp; Stacked Input</Text>}
+          <Panel
+            scooped
+            title="Slider & Stacked Input"
           >
             <Slider
               label="Thruster Output"
@@ -645,7 +642,7 @@ export const ComponentLabPage = () => {
                 }
               />
             </form>
-          </ScoopedPanel>
+          </Panel>
         </div>
       </section>
 

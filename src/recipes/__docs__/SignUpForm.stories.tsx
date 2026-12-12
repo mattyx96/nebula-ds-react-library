@@ -10,9 +10,7 @@ import {useToast} from '../../components/toast/toastContext';
 import {Input} from '../../components/input/Input';
 import {Panel} from '../../components/panel/Panel';
 import {RadioGroup} from '../../components/radioGroup/RadioGroup';
-import {ScoopedPanel} from '../../components/scoopedPanel/ScoopedPanel';
 import {Select} from '../../components/select/Select';
-import {Text} from '../../components/typography/Typography';
 
 const divisions = [
   {value: 'command', label: 'Command'},
@@ -98,11 +96,11 @@ const SignUpForm = () => {
 
   return (
     <form className="nb-recipe-form nb-recipe-form--wide" onSubmit={handleSubmit} noValidate>
-      <ScoopedPanel
-        tabTitle={<Text component="span" variant="header5">Create Account</Text>}
+      <Panel
+        title="Create Account"
         badge="ENROLLMENT"
         footerActions={
-          <div className="nb-scooped-panel__bay-row">
+          <div className="nb-panel__bay-row">
             <Button
               variant="standard"
               size="S"
@@ -178,7 +176,7 @@ const SignUpForm = () => {
             </div>
           </div>
         </Panel>
-      </ScoopedPanel>
+      </Panel>
     </form>
   );
 };
@@ -192,7 +190,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A full registration flow housed in a `ScoopedPanel` with sculpted half-pill `footerActions` (`Clear` + `Sign up`). Nests `Input`, `Select` (`variant="standard"`), horizontal `RadioGroup`, and `Checkbox` inside a `Panel` (`surface="default"`), wired to one `values` state object with inline validation, `Flash`, and `Toast` feedback.',
+          'A full registration flow housed in a sculpted `Panel` with half-pill `footerActions` (`Clear` + `Sign up`). Nests `Input`, `Select` (`variant="standard"`), horizontal `RadioGroup`, and `Checkbox` inside a flat `Panel` (`surface="default"`), wired to one `values` state object with inline validation, `Flash`, and `Toast` feedback.',
       },
     },
   },

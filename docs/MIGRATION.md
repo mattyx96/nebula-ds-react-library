@@ -2,7 +2,7 @@
 
 Nebula 2.0 is a **major visual and architectural upgrade**. Updating
 `nebula-ds-react-library` brings the **Apollo Ceramic** visual system, unified
-sculpted `ScoopedPanel` hulls, frosted modals, two-segment orbital LCARS
+sculpted + flat `Panel` containers, frosted modals, two-segment orbital LCARS
 toasts, tactile hardware controls (`Switch`, `SegmentedControl`, `Slider`),
 repaired fluid typography, and corrected `IconButton` optical centering
 straight into every consuming product.
@@ -51,17 +51,24 @@ several defaults, follow this guide when upgrading from `0.3.x`.
 
 ---
 
-## 2. Breaking Removal: `FramePanel` & `FrameConnector` → `ScoopedPanel`
+## 2. Breaking Removal: `FramePanel` & `FrameConnector` → Unified `Panel`
 
 `FramePanel`, `FrameConnector`, and `FrameConnectorNode` have been **removed**
-in favor of the unified **`ScoopedPanel`** and **`ScoopActionGroup`**.
+in favor of the unified **`Panel`** and **`PanelActionGroup`**.
+
+`Panel` runs in two modes automatically:
+- **Flat hierarchy card (pure CSS fast-path)**: default when no bay/hull props
+  are passed (`surface="default | subtle | elevated"`, `outline="50 | 200 | 500 | 700"`).
+- **Sculpted SVG hull (auto-engaged)**: activates automatically when you pass
+  `headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`,
+  `badge`, `titlePlacement`, `accentBorder`, `cornerRadius`, or `scooped`.
 
 ### Prop mapping
 
-| v0.3 `FramePanel` prop | v2.0 `ScoopedPanel` prop | Notes |
+| v0.3 `FramePanel` prop | v2.0 `Panel` prop | Notes |
 | --- | --- | --- |
-| `title` / `renderTitle` | `tabTitle` (+ optional `badge`, `titlePlacement`) | `titlePlacement` defaults to `'outside'`; pass `'inside'` to keep the title under the raised roof |
-| `renderHeader` | `headerActions` | Docked top-right on the same row as `tabTitle` |
+| `title` / `renderTitle` | `title` (+ optional `badge`, `titlePlacement`) | `titlePlacement` defaults to `'outside'`; pass `'inside'` to keep the title under the raised roof |
+| `renderHeader` | `headerActions` | Docked top-right on the same row as `title` |
 | `renderSide` | `leftSideActions` and/or `rightSideActions` | Independent left & right flank coves — can be used simultaneously |
 | `inverse` | *(removed)* | Put actions directly in `rightSideActions` / `footerAlign="left"` instead |
 | `renderFooter` | `footerActions` (+ `footerAlign`) | Bottom-right by default |
@@ -92,27 +99,26 @@ import {Button, FramePanel, IconButton} from 'nebula-ds-react-library';
 
 ```tsx
 import {
-  ScoopActionGroup,
-  ScoopedPanel,
-  Text,
+  Panel,
+  PanelActionGroup,
 } from 'nebula-ds-react-library';
 
-<ScoopedPanel
-  tabTitle={<Text component="span" variant="header5">Ship status</Text>}
+<Panel
+  title="Ship status"
   badge="LIVE"
   headerActions={
-    <ScoopActionGroup
+    <PanelActionGroup
       items={[{id: 'export', label: 'Export', variant: 'outlined', onClick: onExport}]}
     />
   }
   leftSideActions={
-    <ScoopActionGroup
+    <PanelActionGroup
       orientation="vertical"
       items={[{id: 'settings', label: 'Settings', icon: <CogIcon />, iconOnly: true, rounded: 'L'}]}
     />
   }
   footerActions={
-    <ScoopActionGroup
+    <PanelActionGroup
       items={[
         {id: 'reset', label: 'Reset', onClick: onReset},
         {id: 'save', label: 'Save', variant: 'filled', onClick: onSave},
@@ -121,10 +127,11 @@ import {
   }
 >
   {content}
-</ScoopedPanel>;
+</Panel>;
 ```
 
-> **Note:** Lightweight cards can continue using `<Panel>` unchanged. Standalone
+> **Note:** Lightweight inner cards simply use `<Panel surface="default" outline="200">`
+> (pure CSS fast-path — no SVG hull unless bay/hull props are passed). Standalone
 > `<FrameConnector divider />` bars can be replaced with standard hairline
 > dividers (`border-top: var(--nb-border-0-5) solid var(--nb-background-accent-200)`).
 
@@ -133,10 +140,9 @@ import {
 ## 3. Breaking Simplifications: `Panel` Surface Hierarchy & `rounded` Corners
 
 ### `Panel` (removed `round="lg" | "xs" | "no"`)
-- Removed the oversized bottom-left `round` variants (`lg`, `xs`, `no`). `Panel`
-  now uses uniform `var(--nb-border-radius-default)` corners and acts as a
-  clean background hierarchy container (matching nested modules inside
-  `ScoopedPanel`).
+- Removed the oversized bottom-left `round` variants (`lg`, `xs`, `no`). Flat `Panel`
+  cards now use uniform `var(--nb-border-radius-default)` corners and act as
+  clean background hierarchy modules inside sculpted `Panel` shells.
 - Added `surface?: 'default' | 'subtle' | 'elevated'` (default `'default'`) and
   defaulted `outline` to `'200'`.
 - **Migration**: Remove `round="..."` from `<Panel>` / `<Paper>` (and `<Menu>`)
@@ -159,7 +165,7 @@ import {
 ## 4. Upgraded Components
 
 ### `Dialog`
-- Now renders inside a `ScoopedPanel` hull over a **center-luminous frosted
+- Now renders inside a sculpted `Panel` hull over a **center-luminous frosted
   backdrop** (`blur(22px)`) that matches both Light and Dark themes.
 - Close trigger is now a real Nebula `<IconButton size="S" variant="standard" rounded="R" />`.
 - **New optional props**: `titlePlacement` (`'outside' | 'inside'`), `badge`,
@@ -245,7 +251,7 @@ the full specification.
 ## 7. Upgrade Checklist
 
 - [ ] Add `IBM Plex Mono` to your HTML font `<link>` (and preset fonts if used)
-- [ ] Replace `<FramePanel>` / `<FrameConnector>` imports with `<ScoopedPanel>` / `<ScoopActionGroup>`
+- [ ] Replace `<FramePanel>` / `<FrameConnector>` imports with unified `<Panel>` / `<PanelActionGroup>`
 - [ ] Remove `round="lg" | "xs" | "no"` from `<Panel>` / `<Menu>` and use `surface="default" | "subtle" | "elevated"`
 - [ ] Replace `RTop` / `RBottom` / `LTop` / `LBottom` with `R` / `L` / `Default`
 - [ ] Move `<Dialog>` action buttons into `footerActions` where appropriate

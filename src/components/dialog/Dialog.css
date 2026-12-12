@@ -1,4 +1,4 @@
-/* Nebula Dialog — powered by @zag-js/dialog, framed in a ScoopedPanel over a
+/* Nebula Dialog — powered by @zag-js/dialog, framed in a sculpted Panel over a
  * theme-matched frosted center-luminous backdrop.
  */
 
@@ -62,7 +62,7 @@
   filter: drop-shadow(0 24px 52px rgb(0 0 0 / 0.55));
 }
 
-.nb-dialog__content .nb-scooped-panel__bay .nb-button--standard {
+.nb-dialog__content .nb-panel__bay .nb-button--standard {
   background-color: var(--nb-paper-background-primary);
 }
 

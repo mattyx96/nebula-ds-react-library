@@ -16,13 +16,12 @@ import {Button} from '../../components/button/Button';
 import {FlashProvider} from '../../components/flash/FlashProvider';
 import {useFlash} from '../../components/flash/flashContext';
 import {Input} from '../../components/input/Input';
-import {Panel} from '../../components/panel/Panel';
 import {
-  ScoopActionGroup,
-  ScoopedPanel,
-  type ScoopFooterAlign,
-  type ScoopTitlePlacement,
-} from '../../components/scoopedPanel/ScoopedPanel';
+  Panel,
+  PanelActionGroup,
+  type PanelFooterAlign,
+  type PanelTitlePlacement,
+} from '../../components/panel/Panel';
 import {SegmentedControl} from '../../components/segmentedControl/SegmentedControl';
 import {Slider} from '../../components/slider/Slider';
 import {Switch} from '../../components/switch/Switch';
@@ -35,9 +34,9 @@ type DeckId = 'telemetry' | 'propulsion' | 'navigation' | 'config';
 
 type ScoopedWorkspaceProps = {
   /** Controls whether the title sits outside the hull in a carved cove (`'outside'`) or inside the hull roof (`'inside'`). */
-  titlePlacement?: ScoopTitlePlacement;
+  titlePlacement?: PanelTitlePlacement;
   /** Which bottom corner hosts the sculpted footer action bay. */
-  footerAlign?: ScoopFooterAlign;
+  footerAlign?: PanelFooterAlign;
   /** Emphasizes the continuous SVG hull border in `--nb-primary-500`. */
   accentBorder?: boolean;
 };
@@ -113,14 +112,14 @@ const ScoopedWorkspace = ({
 
   return (
     <div className="nb-recipe-workspace">
-      <ScoopedPanel
+      <Panel
         titlePlacement={titlePlacement}
         footerAlign={footerAlign}
         accentBorder={accentBorder}
-        tabTitle={<Text component="span" variant="header5">{deck.title}</Text>}
+        title={deck.title}
         badge={deck.badge}
         headerActions={
-          <ScoopActionGroup
+          <PanelActionGroup
             items={[
               {
                 id: 'alerts',
@@ -155,7 +154,7 @@ const ScoopedWorkspace = ({
           />
         }
         leftSideActions={
-          <ScoopActionGroup
+          <PanelActionGroup
             orientation="vertical"
             items={[
               {
@@ -198,7 +197,7 @@ const ScoopedWorkspace = ({
           />
         }
         rightSideActions={
-          <ScoopActionGroup
+          <PanelActionGroup
             orientation="vertical"
             items={[
               {
@@ -232,7 +231,7 @@ const ScoopedWorkspace = ({
           />
         }
         footerActions={
-          <ScoopActionGroup
+          <PanelActionGroup
             stackShape={footerAlign === 'left' ? 'half-left' : 'half-right'}
             items={[
               {
@@ -336,7 +335,7 @@ const ScoopedWorkspace = ({
             </Panel>
           </div>
         </div>
-      </ScoopedPanel>
+      </Panel>
     </div>
   );
 };
@@ -365,9 +364,9 @@ const meta = {
     docs: {
       description: {
         component: [
-          'The canonical Nebula 2.0 page composition built around `ScoopedPanel` and `ScoopActionGroup`.',
-          'Demonstrates how to wire an outer sculpted SVG hull with an outside or inside roof title, top-right header actions, independent left navigation and right utility flanks, uniform-radius nested `Panel` hierarchy cards (`surface="default"` + `outline="200"`), tactile controls (`SegmentedControl`, `Slider`, `Switch`, LCARS stacked `Input`), and compliant half-pill footer actions (`- - >` / `< - -`) paired with `Flash` and `Toast` feedback.',
-          'Resize the canvas below 560 px to see `ScoopActionGroup` automatically collapse secondary actions into a three-dots overflow `Menu` / mobile `Sheet`.',
+          'The canonical Nebula 2.0 page composition built around the unified `Panel` and `PanelActionGroup`.',
+          'Demonstrates how to wire an outer sculpted SVG `Panel` hull (outside or inside roof title, top-right header actions, independent left navigation and right utility flanks, half-pill footer actions) with flat nested `Panel` hierarchy cards (`surface="default"` + `outline="200"`), tactile controls (`SegmentedControl`, `Slider`, `Switch`, LCARS stacked `Input`), and `Flash` + `Toast` feedback.',
+          'Resize the canvas below 560 px to see `PanelActionGroup` automatically collapse secondary actions into a three-dots overflow `Menu` / mobile `Sheet`.',
         ].join('\n\n'),
       },
     },
@@ -407,7 +406,7 @@ export const AppShell: Story = {
     docs: {
       description: {
         story:
-          'Full-page app shell composition (`examples/app-shell/AppShellExample.tsx`) combining `ThemeProvider`, `FlashProvider`, `ToastProvider`, `ScoopedPanel`, `Panel` surface hierarchy, `Select` (`variant="standard"`), `SegmentedControl`, and `Switch`.',
+          'Full-page app shell composition (`examples/app-shell/AppShellExample.tsx`) combining `ThemeProvider`, `FlashProvider`, `ToastProvider`, unified sculpted + flat `Panel` hierarchy, `Select` (`variant="standard"`), `SegmentedControl`, and `Switch`.',
       },
     },
   },

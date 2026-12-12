@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Interactive retrospective remembering Classic Nebula (v0.3) alongside live Nebula 2.0 Apollo Ceramic specimens, ScoopedPanel geometry, button stacking rules, tactile controls, frosted Dialogs, and orbital Toasts.',
+          'Interactive retrospective remembering Classic Nebula (v0.3) alongside live Nebula 2.0 Apollo Ceramic specimens, unified sculpted Panel geometry, button stacking rules, tactile controls, frosted Dialogs, and orbital Toasts.',
       },
     },
   },

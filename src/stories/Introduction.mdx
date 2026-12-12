@@ -9,9 +9,9 @@ A retro-futuristic React 19 component library uniting **1970s space-age optimism
 ## What's New in 2.0
 
 - **Apollo Ceramic Default + Style Presets**: Ships warm alabaster & anodized slate out of the box (`Orbitron` + `IBM Plex Mono`), plus built-in `bauhaus-74`, `gemini-orbital`, and `classic` presets on `ThemeProvider`. Use the **Style** and **Theme** toggles in the Storybook toolbar to preview every story across all presets and Light/Dark modes.
-- **Unified Sculpted Hulls (`ScoopedPanel`)**: Replaces legacy `FramePanel` and `FrameConnector` with a single ResizeObserver-driven SVG hull, independent left/right flanks, uniform compass corners, and automatic mobile overflow menus (`ScoopActionGroup`).
+- **Unified Container (`Panel` + `PanelActionGroup`)**: Replaces legacy `FramePanel` and `FrameConnector`. Plain cards render as zero-overhead uniform-radius CSS surfaces (`surface="default | subtle | elevated"`), while adding any carved bay prop (`headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`, `badge`) automatically engages a continuous ResizeObserver-driven SVG hull with uniform compass corners and automatic mobile overflow menus.
 - **Tactile Hardware Controls**: New `Switch` (detent rocker), `SegmentedControl` (gliding rail), `Slider` (vernier fader with detent stops), and LCARS stacked `Input` with `Button rounded="R"` action end-caps.
-- **Atmospheric Overlays & Orbital Feedback**: `Dialog` floats a `ScoopedPanel` over a center-luminous frosted backdrop; `Toast` pairs an orbital countdown capsule with a real Nebula `IconButton`.
+- **Atmospheric Overlays & Orbital Feedback**: `Dialog` floats a sculpted `Panel` over a center-luminous frosted backdrop; `Toast` pairs an orbital countdown capsule with a real Nebula `IconButton`.
 - **Streamlined Corner & Stacking Grammar**: Horizontal button rows form clean full pills (`< - - - >`) or half-pills (`- - - >`) using `Default`, `R`, and `L`; every `Button` and `IconButton` also supports a direct `menu` prop.
 
 ## Where to Start

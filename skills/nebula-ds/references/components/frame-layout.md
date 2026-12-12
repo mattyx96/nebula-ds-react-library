@@ -1,19 +1,27 @@
 # Frame & layout
 
 > **2.0 note**: `FramePanel` and `FrameConnector` were removed in Nebula 2.0
-> and replaced by the unified sculpted SVG hull `ScoopedPanel` + `ScoopActionGroup`.
-> `Panel`'s oversized bottom-left `round="lg" | "xs"` prop was also removed in
-> favour of uniform corners and explicit `surface` hierarchy.
+> and replaced by the unified **`Panel`** + **`PanelActionGroup`**. `Panel`'s
+> oversized bottom-left `round="lg" | "xs"` prop was also removed in favour of
+> uniform corners and explicit `surface` hierarchy.
 
-## ScoopedPanel + ScoopActionGroup (the page / workspace hull)
+## Panel + PanelActionGroup (unified flat card + sculpted SVG hull)
+
+`Panel` automatically adapts between two modes:
+- **Flat hierarchy mode (pure CSS fast-path, zero `ResizeObserver`/SVG)**:
+  when no carved bay or hull props are passed — ideal for nested module cards
+  inside a sculpted console (`surface="default"`, `outline="200"`).
+- **Sculpted SVG hull mode (auto-engaged)**: activates whenever you pass any of
+  `headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`,
+  `badge`, `titlePlacement`, `accentBorder`, `cornerRadius`, or `scooped`.
 
 ```jsx
-<ScoopedPanel
-  tabTitle={<Text component="span" variant="header5">Nebula Command</Text>}
+<Panel
+  title="Nebula Command"
   badge="TELEMETRY"
   titlePlacement="outside"
   headerActions={
-    <ScoopActionGroup
+    <PanelActionGroup
       items={[
         {id: 'alerts', label: 'Alerts', icon: <BellIcon aria-hidden="true"/>, iconOnly: true},
         {id: 'share', label: 'Share', icon: <ShareIcon aria-hidden="true"/>},
@@ -22,7 +30,7 @@
     />
   }
   leftSideActions={
-    <ScoopActionGroup
+    <PanelActionGroup
       orientation="vertical"
       items={[
         {id: 'telemetry', label: 'Telemetry', icon: <SignalIcon aria-hidden="true"/>, iconOnly: true, variant: 'filled', rounded: 'L'},
@@ -31,7 +39,7 @@
     />
   }
   rightSideActions={
-    <ScoopActionGroup
+    <PanelActionGroup
       orientation="vertical"
       items={[
         {id: 'bookmark', label: 'Bookmark', icon: <BookmarkIcon aria-hidden="true"/>, iconOnly: true, rounded: 'R'},
@@ -39,7 +47,7 @@
     />
   }
   footerActions={
-    <ScoopActionGroup
+    <PanelActionGroup
       items={[
         {id: 'reset', label: 'Reset', onClick: reset},
         {id: 'commit', label: 'Commit', icon: <ArrowRightIcon aria-hidden="true"/>, variant: 'filled', onClick: save},
@@ -47,18 +55,28 @@
     />
   }
 >
-  {body}
-</ScoopedPanel>
+  <Panel surface="default" outline="200" title="Propulsion & Trim">
+    {moduleContent}
+  </Panel>
+</Panel>
 ```
 
-### ScoopedPanel props
+> **Nesting rule**: scoop only the outer shell/console; keep nested `Panel`
+> cards flat (`surface="default"`, `outline="200"`). Do not nest sculpted hulls
+> inside sculpted hulls.
+
+### Panel props
 
 | Prop | Default | Purpose |
 | --- | --- | --- |
-| `tabTitle` | — | Top-left title node (shares the top row with `headerActions` whenever width allows). |
-| `titlePlacement` | `'outside'` | `'outside'` carves a symmetric concave bay for the title; `'inside'` keeps the hull roof at full top height across the title and cuts only around `headerActions`. |
-| `badge` | — | Compact status pill next to `tabTitle`. |
-| `headerActions` | — | Top-right action bay. |
+| `title` | — | Panel title (`string` auto-renders as `Text header6` in flat mode or `Text header5` in sculpted mode; custom `ReactNode` also accepted). Deprecated alias `renderTitle` still works. |
+| `surface` | `'default'` (flat) / `'elevated'` (sculpted) | Background hierarchy layer: `'default'`, `'subtle'`, or `'elevated'`. |
+| `outline` | `'200'` (flat) / `'500'` (sculpted) | Border weight: `'50' \| '200' \| '500' \| '700'`. |
+| `renderActions` | — | Optional inline footer action row inside a flat panel. For sculpted panels, use `footerActions`. |
+| `scooped` | auto | Force sculpted SVG hull even when no bay props are passed. |
+| `titlePlacement` | `'outside'` | `'outside'` carves a symmetric concave bay for `title`; `'inside'` keeps the hull roof at full top height across `title` and cuts only around `headerActions`. |
+| `badge` | — | Compact status pill next to `title` (auto-enables sculpted hull). |
+| `headerActions` | — | Top-right action bay (auto-enables sculpted hull). |
 | `leftSideActions` | — | Left vertical flank (navigation decks, `rounded="L"`). |
 | `rightSideActions` | — | Right vertical flank (quick utilities, `rounded="R"`). |
 | `footerActions` | — | Bottom action bay (aligned by `footerAlign`). |
@@ -67,34 +85,14 @@
 | `cornerRadius` | preset `--nb-scoop-base-r` | Explicit uniform compass radius (in px) shared across every outer corner, convex shoulder, and concave fillet. |
 | `dockGap` | `12` | Air gap in px between the hull walls and docked action bays. |
 
-### ScoopActionGroup props
+### PanelActionGroup props
 
-- `items: ScoopActionItem[]` — `{ id, label, icon?, variant?, rounded?, iconOnly?, onClick? }`.
+- `items: PanelActionItem[]` — `{ id, label, icon?, variant?, rounded?, iconOnly?, onClick? }`.
 - `orientation`: `'horizontal'` (header/footer bays) or `'vertical'` (left/right flanks).
 - `stackShape`: `'half-right'` (`- - >`, default), `'half-left'` (`< - -`), or `'pill'` (`< - - >`).
   Automatically enforces Nebula's horizontal button stacking grammar in both expanded and compact modes.
 - `compactMax`: max visible actions when container width `< 560px` (defaults to `1` horizontal, `2` vertical); extras collapse automatically into a three-dots overflow `IconButton` with `menu` (which opens a `Sheet` on mobile).
 - `overflowLabel` / `overflowTitle`: accessible label and mobile sheet title for the overflow menu.
-
-## Panel (hierarchy card; deprecated alias `Paper`)
-
-```jsx
-<Panel
-  surface="default"
-  outline="200"
-  renderTitle={<Text component="h6" variant="header6">Propulsion & Trim</Text>}
-  renderActions={<Button type="submit" rounded="R">Save</Button>}
->
-  {content}
-</Panel>
-```
-
-- Uniform clean border radius (`round` was removed in 2.0).
-- `surface`: `'default'` (primary page background — ideal inside a `ScoopedPanel`),
-  `'subtle'` (soft recessed tint), or `'elevated'` (lifted card on a bare page).
-- `outline`: `'50' | '200'` (default) `| '500' | '700'` — hairline or accent border weight.
-- `renderTitle`: header above the card body (use `<Text component="h6" variant="header6">`).
-- `renderActions`: footer row inside the panel.
 
 ## Horizon
 

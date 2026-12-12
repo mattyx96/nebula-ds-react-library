@@ -4,8 +4,7 @@ import {
   FlashProvider,
   Input,
   Panel,
-  ScoopActionGroup,
-  ScoopedPanel,
+  PanelActionGroup,
   SegmentedControl,
   Select,
   Switch,
@@ -54,11 +53,11 @@ const AppShell = () => {
   };
 
   return (
-    <ScoopedPanel
-      tabTitle={<Text component="span" variant="header5">Ship Status</Text>}
+    <Panel
+      title="Ship Status"
       badge={status[0]?.toUpperCase() ?? 'ACTIVE'}
       headerActions={
-        <ScoopActionGroup
+        <PanelActionGroup
           items={[
             {
               id: 'theme',
@@ -77,7 +76,7 @@ const AppShell = () => {
         />
       }
       leftSideActions={
-        <ScoopActionGroup
+        <PanelActionGroup
           orientation="vertical"
           items={[
             {id: 'search', label: 'Search', icon: <MagnifyingGlassIcon/>, iconOnly: true, variant: 'filled', rounded: 'L'},
@@ -87,7 +86,7 @@ const AppShell = () => {
         />
       }
       footerActions={
-        <div className="nb-scooped-panel__bay-row">
+        <div className="nb-panel__bay-row">
           <Button variant="standard" size="S" text="Back"/>
           <Button
             variant="filled"
@@ -161,14 +160,14 @@ const AppShell = () => {
           </Text>
         </Panel>
       </div>
-    </ScoopedPanel>
+    </Panel>
   );
 };
 
 /**
- * Complete page recipe inside Nebula 2.0's `ScoopedPanel`.
+ * Complete page recipe inside Nebula 2.0's unified sculpted `Panel`.
  * Demonstrates provider order (ThemeProvider > FlashProvider > ToastProvider),
- * sculpted header/flank/footer bays with `ScoopActionGroup`, contrasting
+ * sculpted header/flank/footer bays with `PanelActionGroup`, flat nested
  * hierarchy `Panel` cards, tactile hardware controls (`SegmentedControl`,
  * `Switch`), and the Flash + Toast feedback pair on submit.
  */

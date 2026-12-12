@@ -35,9 +35,9 @@ docs/JSDoc pass, `examples/app-shell`, and the story prose. Revision
 real-world feedback (`ThemeProvider target="document"`, `./style` types,
 portal-theming policy). The Nebula 2.0 restyling (`feat/nebula-2.0-restyling`)
 grounded the skill against Apollo Ceramic as default (`IBM Plex Mono` +
-`Orbitron`), the 4 built-in style presets (`stylePreset`), `ScoopedPanel` +
-`ScoopActionGroup` (replacing removed `FramePanel` and `FrameConnector`),
-uniform-radius `Panel` (`surface` + `outline`), streamlined `rounded`
+`Orbitron`), the 4 built-in style presets (`stylePreset`), unified `Panel` +
+`PanelActionGroup` (flat hierarchy cards + auto-engaged sculpted SVG hull,
+replacing removed `FramePanel` and `FrameConnector`), streamlined `rounded`
 (`Default | R | L`) + horizontal pill/half-pill button stacking, `<Button menu={...} />`,
 sculpted `Dialog` (`footerActions`), orbital `Toast`, LCARS stacked `Input`,
 `Switch`, `SegmentedControl`, `Slider`, and upgraded `Horizon` modes.

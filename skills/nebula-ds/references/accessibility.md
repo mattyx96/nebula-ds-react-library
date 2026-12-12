@@ -16,16 +16,16 @@ intact while composing.
 - `Dialog` names itself from `title`; for destructive confirms pass
   `role="alertdialog"` and describe the consequence in `description`.
 - Decorative `Horizon` bands: pass `aria-hidden="true"`.
-- Heroicons in `Button`'s `leftIcon`/`rightIcon` or `ScoopActionGroup` items
-  are decorative — pass `aria-hidden="true"` when text is shown; `ScoopActionGroup`
+- Heroicons in `Button`'s `leftIcon`/`rightIcon` or `PanelActionGroup` items
+  are decorative — pass `aria-hidden="true"` when text is shown; `PanelActionGroup`
   automatically forwards `item.label` to `aria-label` when `iconOnly: true`.
 
 ## Focus
 
 Focus rings use the theme contrast token (`--nb-clickable-outline-500`),
 visible in both themes and all four style presets — never remove or restyle
-them. Focus order follows DOM order, so in a `ScoopedPanel` tab order runs:
-header (`tabTitle` / `headerActions`) → left flank → body → right flank →
+them. Focus order follows DOM order, so in a sculpted `Panel` tab order runs:
+header (`title` / `headerActions`) → left flank → body → right flank →
 footer (`footerActions`).
 
 ## Keyboard

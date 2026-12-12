@@ -10,8 +10,7 @@ import {IconButton} from '../components/button/IconButton.tsx';
 import {Dialog} from '../components/dialog/Dialog.tsx';
 import {Horizon} from '../components/horizon/Horizon.tsx';
 import {Input} from '../components/input/Input.tsx';
-import {Panel} from '../components/panel/Panel.tsx';
-import {ScoopActionGroup, ScoopedPanel} from '../components/scoopedPanel/ScoopedPanel.tsx';
+import {Panel, PanelActionGroup} from '../components/panel/Panel.tsx';
 import {SegmentedControl} from '../components/segmentedControl/SegmentedControl.tsx';
 import {Slider} from '../components/slider/Slider.tsx';
 import {Switch} from '../components/switch/Switch.tsx';
@@ -177,7 +176,7 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
       </section>
 
       {/* ====================================================================
-       * CHAPTER 2: FROM FRAMEPANEL TO SCOOPEDPANEL
+       * CHAPTER 2: FROM FRAMEPANEL TO UNIFIED SCULPTED PANEL
        * ==================================================================== */}
       <section className="nb-blog__chapter">
         <div className="nb-blog__chapter-head">
@@ -185,7 +184,7 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
             02 · STRUCTURAL EVOLUTION
           </Text>
           <Text component="h2" variant="header2">
-            Retiring FramePanel &amp; FrameConnector for ScoopedPanel
+            Retiring FramePanel &amp; FrameConnector for Unified Panel
           </Text>
         </div>
 
@@ -197,23 +196,25 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
             jagged gaps when header actions grew.
           </Text>
           <Text component="p" variant="body2">
-            In 2.0, <strong><code>ScoopedPanel</code></strong> replaces both{' '}
-            <code>FramePanel</code> and <code>FrameConnector</code> with one continuous,
-            <code>ResizeObserver</code>-measured SVG hull. Every outer corner, shoulder, and concave
-            fillet shares the exact same compass radius (driven by each preset&apos;s{' '}
-            <code>--nb-scoop-base-r</code> token or an explicit <code>cornerRadius</code> prop).
-            Titles dock outside the hull by default (or stay inside the raised roof with{' '}
-            <code>titlePlacement=&quot;inside&quot;</code>), actions dock independently on the left
-            flank, right flank, or both at once, and <code>ScoopActionGroup</code> automatically
-            collapses crowded bays into a three-dots overflow menu on mobile widths.
+            In 2.0, the unified <strong><code>Panel</code></strong> replaces both{' '}
+            <code>FramePanel</code> and <code>FrameConnector</code>: plain cards render as a
+            zero-overhead flat CSS surface (<code>surface=&quot;default | subtle | elevated&quot;</code>),
+            while adding any carved bay prop automatically engages one continuous,
+            <code>ResizeObserver</code>-measured SVG hull where every outer corner, shoulder, and
+            concave fillet shares the exact same compass radius (driven by{' '}
+            <code>--nb-scoop-base-r</code> or <code>cornerRadius</code>). Titles dock outside the
+            hull by default (or inside the raised roof with{' '}
+            <code>titlePlacement=&quot;inside&quot;</code>), actions dock independently on left and
+            right flanks, and <code>PanelActionGroup</code> collapses crowded bays into a three-dots
+            overflow menu on mobile widths.
           </Text>
         </div>
 
-        <ScoopedPanel
-          tabTitle={<Text component="span" variant="header5">Live ScoopedPanel Specimen</Text>}
+        <Panel
+          title="Live Sculpted Panel Specimen"
           badge="REPLACES FRAMEPANEL"
           headerActions={
-            <ScoopActionGroup
+            <PanelActionGroup
               items={[
                 {
                   id: 'bell',
@@ -236,7 +237,7 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
             />
           }
           footerActions={
-            <ScoopActionGroup
+            <PanelActionGroup
               items={[
                 {id: 'inspect', label: 'Open Lab', onClick: () => onNavigate('lab')},
                 {
@@ -254,7 +255,7 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
             One closed SVG path adapts in real time to whatever title, header, flank, and footer
             controls you place around it — no fixed elbow components, no broken wrap thresholds.
           </Text>
-        </ScoopedPanel>
+        </Panel>
       </section>
 
       {/* ====================================================================
@@ -276,7 +277,7 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
             <code>&gt; - -</code>) or repeated caps across every sibling (<code>&gt; &gt; &gt;</code>
             ). Nebula 2.0 codifies horizontal stacking directly into{' '}
             <code>docs/DESIGN_LANGUAGE.md</code> and enforces it automatically inside{' '}
-            <code>ScoopActionGroup</code>: adjacent buttons in a row must form either a{' '}
+            <code>PanelActionGroup</code>: adjacent buttons in a row must form either a{' '}
             <strong>full pill</strong> (<code>&lt; - - - &gt;</code>) or a{' '}
             <strong>half-pill</strong> (<code>- - - &gt;</code> / <code>&lt; - - -</code>).
           </Text>
@@ -327,7 +328,7 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
             Nebula 2.0 expands the library with Dieter Rams / Braun-inspired physical detents:{' '}
             <code>Switch</code> (detent rocker), <code>SegmentedControl</code> (gliding rail), and{' '}
             <code>Slider</code> (vernier fader with snap-detent stops). Existing overlays also got a
-            ground-up visual upgrade: <code>Dialog</code> now floats a <code>ScoopedPanel</code>{' '}
+            ground-up visual upgrade: <code>Dialog</code> now floats a sculpted <code>Panel</code>{' '}
             hull over a lighter, center-luminous frosted glass veil; <code>Toast</code> pairs a{' '}
             <code>rounded=&quot;L&quot;</code> orbital countdown capsule with a genuine Nebula{' '}
             <code>IconButton rounded=&quot;R&quot;</code>; <code>Input</code> supports LCARS stacked{' '}
@@ -338,7 +339,7 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
         </div>
 
         <div className="nb-blog__compare">
-          <ScoopedPanel tabTitle={<Text component="span" variant="header5">Tactile Controls</Text>}>
+          <Panel scooped title="Tactile Controls">
             <Switch
               label="Ceramic Shielding"
               description="Braun SK 4 ridged detent rocker"
@@ -361,9 +362,9 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
               stops={[0, 25, 50, 75, 100]}
               onValueChange={setDemoPower}
             />
-          </ScoopedPanel>
+          </Panel>
 
-          <ScoopedPanel tabTitle={<Text component="span" variant="header5">Overlays &amp; Stacked Input</Text>}>
+          <Panel scooped title="Overlays & Stacked Input">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -427,7 +428,7 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
                 }
               />
             </div>
-          </ScoopedPanel>
+          </Panel>
         </div>
 
         <div className="nb-lab-horizon__viewport">
@@ -465,7 +466,7 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
             <tr>
               <td>Page shell &amp; frames</td>
               <td><code>FramePanel</code> + <code>FrameConnector</code></td>
-              <td>Unified <code>ScoopedPanel</code> + <code>ScoopActionGroup</code> (breaking removal)</td>
+              <td>Unified <code>Panel</code> + <code>PanelActionGroup</code> (flat &amp; sculpted)</td>
             </tr>
             <tr>
               <td>Typography</td>

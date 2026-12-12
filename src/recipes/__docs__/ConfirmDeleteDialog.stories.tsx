@@ -5,7 +5,7 @@ import {Button} from '../../components/button/Button';
 import {Dialog} from '../../components/dialog/Dialog';
 import {FlashProvider} from '../../components/flash/FlashProvider';
 import {useFlash} from '../../components/flash/flashContext';
-import {ScoopedPanel} from '../../components/scoopedPanel/ScoopedPanel';
+import {Panel} from '../../components/panel/Panel';
 import {ToastProvider} from '../../components/toast/Toast';
 import {useToast} from '../../components/toast/toastContext';
 import {Text} from '../../components/typography/Typography';
@@ -53,7 +53,7 @@ const ConfirmDeleteDialog = (props: ConfirmDeleteDialogProps) => {
       open={open}
       onOpenChange={setOpen}
       footerActions={
-        <div className="nb-scooped-panel__bay-row">
+        <div className="nb-panel__bay-row">
           <Button variant="standard" size="S" text="Cancel" onClick={() => setOpen(false)} />
           <Button
             variant="filled"
@@ -87,8 +87,8 @@ const CrewManifest = () => {
 
   return (
     <div className="nb-recipe-col">
-      <ScoopedPanel
-        tabTitle={<Text component="span" variant="header5">Crew Manifest</Text>}
+      <Panel
+        title="Crew Manifest"
         badge={`${crew.length} ON DUTY`}
         headerActions={
           <Button
@@ -126,7 +126,7 @@ const CrewManifest = () => {
             </div>
           )}
         </div>
-      </ScoopedPanel>
+      </Panel>
     </div>
   );
 };

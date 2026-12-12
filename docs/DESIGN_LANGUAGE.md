@@ -17,7 +17,7 @@ and the structural language of Star Trek's LCARS interface.
   built-in `bauhaus-74`, `gemini-orbital`, and `classic` presets selectable on
   `<ThemeProvider stylePreset={...}>`.
 - **Structure over decoration**: pages and action-docked surfaces are unified
-  sculpted SVG hulls (`ScoopedPanel`), lightweight cards are `Panel`, and
+  sculpted SVG hulls (`Panel` with bays) and flat nested `Panel` hierarchy cards, and
   `Horizon` provides orbital, solar, telemetry, or classic decorative bands.
 - **One heavy corner per element**: a single fully-rounded corner is the
   signature LCARS gesture (see Corners).
@@ -52,7 +52,7 @@ them is a review failure, not a style preference.
    `className` may add layout (flex, grid, margin) but must not override
    component internals.
 8. **Don't hand-roll LCARS shapes.** A page shell or action-docked container
-   is `ScoopedPanel`, a lightweight card is `Panel`, a decorative band is
+   is a sculpted `Panel`, a nested card is a flat `Panel`, a decorative band is
    `Horizon`. Compose them; never draw the geometry yourself.
 9. **Icons** come from `@heroicons/react` (peer dependency) and are passed
    through `leftIcon` / `rightIcon` (Button), `icon` (IconButton/Menu items)
@@ -129,17 +129,24 @@ Invalid     > > >        repeated caps fight each other
 
 ### Panels and hulls
 
-- **`ScoopedPanel`** (page shell & action-docked surface — replaces legacy
-  `FramePanel` & `FrameConnector`): continuous ResizeObserver-driven SVG hull
-  with uniform compass corners (`--nb-scoop-base-r` / `cornerRadius`), outside
-  title by default (`titlePlacement="outside" | "inside"`), top-right
-  `headerActions`, independent `leftSideActions` & `rightSideActions`, and
-  `footerActions`. Pair with `ScoopActionGroup` for automatic responsive
-  three-dots overflow menus and compliant horizontal button stacking.
-- **`Panel`** (hierarchy surface): uniform-radius container (no oversized
-  bottom-left rounding) with `surface` (`default | subtle | elevated`) for
-  clear nested background hierarchy inside pages and `ScoopedPanel` hulls, plus
-  `outline` (`50 | 200 | 500 | 700`, default `'200'`).
+- **Unified `Panel`** (replaces legacy `FramePanel`, `FrameConnector`, and separate
+  hull wrappers):
+  - **Flat hierarchy mode (default, zero-overhead CSS)**: uniform-radius card
+    with `surface` (`default | subtle | elevated`) and `outline`
+    (`50 | 200 | 500 | 700`, default `'200'`) for clear nested background
+    hierarchy inside sculpted consoles and pages.
+  - **Sculpted SVG hull mode (auto-engaged)**: activates automatically when any
+    carved bay or hull prop is passed (`headerActions`, `leftSideActions`,
+    `rightSideActions`, `footerActions`, `badge`, `titlePlacement`,
+    `accentBorder`, `cornerRadius`) or `scooped`. Draws a continuous
+    ResizeObserver-driven SVG hull with uniform compass corners
+    (`--nb-scoop-base-r` / `cornerRadius`), outside title by default
+    (`titlePlacement="outside" | "inside"`), and independent left/right flanks.
+    Pair with `PanelActionGroup` for automatic responsive three-dots overflow
+    menus and compliant horizontal button stacking.
+  - **Nesting rule**: scoop the outer shell/console only — keep nested `Panel`
+    cards flat (`surface="default"`, `outline="200"`). Do not nest sculpted
+    hulls inside sculpted hulls.
 - **Tactile controls**: `Switch` (detent rocker), `SegmentedControl` (gliding
   rail), `Slider` (vernier fader with detent stops), and `Input` with optional
   LCARS stacked `action` end-cap.
@@ -197,7 +204,7 @@ hand-edit them.
 ```
 
 **Don't** — drawing a sculpted hull by hand with divs and SVGs.
-**Do** — `<ScoopedPanel tabTitle="Ship status" headerActions={…} footerActions={…}>`.
+**Do** — `<Panel title="Ship status" headerActions={…} footerActions={…}>`.
 
 **Don't** — `<h3 style={{fontFamily: 'Orbitron', fontSize: 30}}>` headings.
 **Do** — `<Text component="h3" variant="header3">`.

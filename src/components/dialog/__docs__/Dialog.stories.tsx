@@ -14,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component: [
-          'Sculpted modal dialog built on `@zag-js/dialog` and `ScoopedPanel`, floating over a center-luminous frosted backdrop (`blur(22px)`).',
+          'Sculpted modal dialog built on `@zag-js/dialog` and a sculpted `Panel` hull, floating over a center-luminous frosted backdrop (`blur(22px)`).',
           'Pass action buttons to `footerActions` so they dock cleanly into the bottom-right cutout with half-pill (`- >`) LCARS stacking. `titlePlacement` defaults to `"outside"` and can be toggled to `"inside"`.',
           'For destructive confirmations pass `role="alertdialog"`, keep the confirm button `filled` (`rounded="R"`), and pair with `Flash` + `Toast`.',
         ].join('\n\n'),
@@ -73,7 +73,7 @@ export const Default: Story = {
         open={open}
         onOpenChange={setOpen}
         footerActions={
-          <div className="nb-scooped-panel__bay-row">
+          <div className="nb-panel__bay-row">
             <Button
               variant="standard"
               size="S"
@@ -112,7 +112,7 @@ export const InsideTitle: Story = {
         open={open}
         onOpenChange={setOpen}
         footerActions={
-          <div className="nb-scooped-panel__bay-row">
+          <div className="nb-panel__bay-row">
             <Button variant="standard" size="S" text="Cancel" onClick={() => setOpen(false)}/>
             <Button variant="filled" size="S" rounded="R" text="Confirm" onClick={() => setOpen(false)}/>
           </div>

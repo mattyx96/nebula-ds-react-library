@@ -61,20 +61,18 @@ root.render(
 
 ```tsx
 import {
-  Button,
   Panel,
-  ScoopActionGroup,
-  ScoopedPanel,
+  PanelActionGroup,
   Text,
 } from 'nebula-ds-react-library';
 
 export function ConsoleView() {
   return (
-    <ScoopedPanel
-      tabTitle={<Text component="span" variant="header5">Ship Status</Text>}
+    <Panel
+      title="Ship Status"
       badge="ONLINE"
       footerActions={
-        <ScoopActionGroup
+        <PanelActionGroup
           items={[
             {id: 'reset', label: 'Reset'},
             {id: 'save', label: 'Save', variant: 'filled', onClick: () => {}},
@@ -87,7 +85,7 @@ export function ConsoleView() {
           All orbital systems nominal.
         </Text>
       </Panel>
-    </ScoopedPanel>
+    </Panel>
   );
 }
 ```
@@ -95,4 +93,4 @@ export function ConsoleView() {
 ---
 
 - Upgrading from `0.3.x`? See the [Migration Guide (v0.3 → 2.0)](?path=/docs/getting-started-migration-v0-3-2-0--docs).
-- Explore components starting with [ScoopedPanel](?path=/docs/components-scoopedpanel--docs) and [Button](?path=/docs/components-button--docs).
+- Explore components starting with [Panel](?path=/docs/components-panel--docs) and [Button](?path=/docs/components-button--docs).

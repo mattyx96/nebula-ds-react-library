@@ -38,11 +38,10 @@ const COMPONENTS = [
   ['Slider', 'forms', 'src/components/slider/Slider.tsx', 'Vernier detent fader with ridged thumb, graduated ticks, live readout, and optional snap stops.', 'components-slider--docs'],
   ['Menu', 'overlays', 'src/components/menu/Menu.tsx', 'Dropdown that becomes a bottom sheet on mobile (mode="auto"); items with icons/separators/disabled.', 'components-menu--docs'],
   ['Sheet', 'overlays', 'src/components/sheet/Sheet.tsx', 'Standalone bottom drawer with the Menu items API.', 'components-sheet--docs'],
-  ['Dialog', 'overlays', 'src/components/dialog/Dialog.tsx', 'Modal dialog in a ScoopedPanel hull over a frosted center-luminous backdrop; supports titlePlacement and footerActions.', 'components-dialog--docs'],
+  ['Dialog', 'overlays', 'src/components/dialog/Dialog.tsx', 'Modal dialog in a sculpted Panel hull over a frosted center-luminous backdrop; supports titlePlacement and footerActions.', 'components-dialog--docs'],
   ['ToastProvider / Toaster / useToast / createToastStore', 'feedback', 'src/components/toast/Toast.tsx', 'Two-segment LCARS orbital capsule + Nebula IconButton toasts via useToast().', 'components-toast--docs'],
   ['FlashProvider / useFlash', 'feedback', 'src/components/flash/FlashProvider.tsx', "Whole-UI blink: flash('error'|'success', {repeats, duration}).", 'components-flash--docs'],
-  ['ScoopedPanel / ScoopActionGroup', 'layout', 'src/components/scoopedPanel/ScoopedPanel.tsx', 'Unified SVG sculpted hull (replaces FramePanel & FrameConnector); outside/inside title, independent left & right flanks, uniform cornerRadius, responsive three-dots overflow.', 'components-scoopedpanel--docs'],
-  ['Panel (alias Paper)', 'layout', 'src/components/panel/Panel.tsx', 'Uniform-radius hierarchy surface: surface default/subtle/elevated, outline 50/200/500/700.', 'components-panel--docs'],
+  ['Panel / PanelActionGroup (alias Paper)', 'layout', 'src/components/panel/Panel.tsx', 'Unified container (replaces FramePanel & FrameConnector): pure-CSS flat hierarchy surface (surface default/subtle/elevated, outline 50/200/500/700) that auto-engages a sculpted SVG hull with outside/inside title, independent left & right flanks, uniform cornerRadius, and responsive three-dots overflow whenever bay/hull props are passed.', 'components-panel--docs'],
   ['Horizon', 'layout', 'src/components/horizon/Horizon.tsx', 'Kinetic & orbital receding line band (modes: orbital [default], solar, telemetry, classic); aria-hidden it.', 'components-horizon--docs'],
   ['ThemeProvider / useTheme / themes / stylePresets', 'theme', 'src/components/themeProvider/ThemeProvider.tsx', 'Scopes data-nb-theme and data-nb-style (apollo-ceramic default, bauhaus-74, gemini-orbital, classic) to subtree or document.', 'components-themeprovider--docs'],
   ['useBreakpoint', 'hooks', 'src/hook/useBreakpoint.ts', 'Responsive breakpoint state {current, isDesktop, isMobile, isTablet}.', null],
@@ -52,10 +51,10 @@ const COMPONENTS = [
 const DOCS = [
   ['Consumer contract (README)', 'README.md', 'Install (fonts + style import + providers), component map, quick usage, theming, release workflow.'],
   ['Design language', 'docs/DESIGN_LANGUAGE.md', 'CANONICAL visual authority: variant roles, LCARS corner & horizontal stacking grammar, hard rules (no literal colors/sizes), do/don\u0027t examples.'],
-  ['Migration guide (v0.3 -> v2.0)', 'docs/MIGRATION.md', 'Breaking-change upgrade guide: Apollo Ceramic default, stylePresets, FramePanel/FrameConnector -> ScoopedPanel, upgraded Dialog/Toast/Input/Horizon, new controls.'],
+  ['Migration guide (v0.3 -> v2.0)', 'docs/MIGRATION.md', 'Breaking-change upgrade guide: Apollo Ceramic default, stylePresets, FramePanel/FrameConnector -> unified Panel + PanelActionGroup, upgraded Dialog/Toast/Input/Horizon, new controls.'],
   ['Palette', 'docs/PALETTE.md', 'Color roles, semantic tokens light/dark side by side, contrast constraints.'],
   ['Maintainer rules (AGENTS.md)', 'AGENTS.md', 'Rules for agents editing the repo: frozen variant names, zag pin, generated files, docs ownership.'],
-  ['App shell example', 'examples/app-shell/README.md', 'Complete page recipe inside ScoopedPanel with ScoopActionGroup, tactile controls, and Flash+Toast feedback.'],
+  ['App shell example', 'examples/app-shell/README.md', 'Complete page recipe inside unified sculpted Panel with PanelActionGroup, flat nested Panel cards, tactile controls, and Flash+Toast feedback.'],
   ['Examples index', 'examples/README.md', 'Copyable compositions.'],
   ['Consumer skill', 'skills/nebula-ds/SKILL.md', 'Installable agent skill: workflow, consumer rules, load-by-task routing to references/.'],
   ['Skill: design language', 'skills/nebula-ds/references/design-language.md', 'Consumer view of the visual system.'],
@@ -117,7 +116,7 @@ lines.push('');
 
 lines.push('## Rules agents break most often');
 lines.push('1. One `filled` Button per view/panel (pass `variant="standard"` on `Select` inside forms); horizontal button rows form pills (`< - - >`) or half-pills (`- - >`), never inward-pointing caps (`> - -`).');
-lines.push('2. Use `ScoopedPanel` + `ScoopActionGroup` for page shells and action-docked hulls (`FramePanel` and `FrameConnector` were removed in 2.0), and uniform-radius `Panel` (`surface="default | subtle | elevated"`) for nested cards.');
+lines.push('2. Use unified `Panel` + `PanelActionGroup` for page shells and consoles (`FramePanel` and `FrameConnector` were removed in 2.0): scoop the outer shell by passing bay props, and keep nested `Panel` cards flat (`surface="default"`, `outline="200"`).');
 lines.push('3. Put `Dialog` action buttons in `footerActions` (not inside body `children`) so the sculpted hull carves a footer bay for them.');
 lines.push('4. `Menu` and `<Button menu={...} />` switch to a bottom sheet on mobile by itself (mode="auto") — do not hand-roll a useBreakpoint switch.');
 lines.push('5. `SegmentedControl` takes `options` (not `items`), `Slider` takes `unit` + `stops`, and `Select` stores `value` as `string[]` even for single-select.');

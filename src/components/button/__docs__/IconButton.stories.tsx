@@ -17,7 +17,7 @@ const meta = {
         component: [
           'Icon-only button with the same `variant`/`size`/`rounded` (`Default | R | L`) vocabulary as `Button`. `icon` is required — pass a heroicons element.',
           'Always set `aria-label`: an icon carries no accessible name by itself. Pass `menu={{ items, onSelect }}` to turn any IconButton into a responsive dropdown / mobile-sheet trigger.',
-          'Pair the heavy side (`R` or `L`) with the outer edge of a stack or `ScoopedPanel` flank.',
+          'Pair the heavy side (`R` or `L`) with the outer edge of a stack or sculpted `Panel` flank.',
         ].join('\n\n'),
       },
     },

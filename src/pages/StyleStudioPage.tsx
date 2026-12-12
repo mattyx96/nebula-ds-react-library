@@ -209,7 +209,7 @@ export const StyleStudioPage = (props: StyleStudioPageProps) => {
             </li>
             <li>
               <Text component="span" variant="body3">
-                <strong>LCARS Structural Grammar:</strong> sculpted SVG <code>ScoopedPanel</code>{' '}
+                <strong>LCARS Structural Grammar:</strong> unified sculpted SVG <code>Panel</code>{' '}
                 hulls, pill/half-pill button stacking, whole-UI Flash + orbital Toast feedback.
               </Text>
             </li>

@@ -4,7 +4,6 @@ import {ArrowPathIcon, ChevronDownIcon} from '@heroicons/react/24/solid';
 import {Button} from '../../components/button/Button';
 import {Input} from '../../components/input/Input';
 import {Panel} from '../../components/panel/Panel';
-import {ScoopedPanel} from '../../components/scoopedPanel/ScoopedPanel';
 import {SegmentedControl} from '../../components/segmentedControl/SegmentedControl';
 import {Select} from '../../components/select/Select';
 import {Text} from '../../components/typography/Typography';
@@ -70,8 +69,8 @@ const FilterToolbar = () => {
 
   return (
     <div className="nb-recipe-col">
-      <ScoopedPanel
-        tabTitle={<Text component="span" variant="header5">Fleet Registry</Text>}
+      <Panel
+        title="Fleet Registry"
         badge={`${filtered.length} OF ${ships.length} SHIPS`}
         headerActions={
           <Button
@@ -157,7 +156,7 @@ const FilterToolbar = () => {
             )}
           </div>
         </div>
-      </ScoopedPanel>
+      </Panel>
     </div>
   );
 };
@@ -170,7 +169,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A sculpted search + filter console for a list. Houses a nested filter `Panel` (`surface="default"`) inside a `ScoopedPanel`, combining an LCARS stacked `clearable` `Input`, a `Select` (`variant="standard"`), and a `SegmentedControl` status filter — with a live result count badge and a top-right `Reset` button docked into `headerActions`.',
+          'A sculpted search + filter console for a list. Houses a flat filter `Panel` (`surface="default"`) inside a sculpted `Panel` hull, combining an LCARS stacked `clearable` `Input`, a `Select` (`variant="standard"`), and a `SegmentedControl` status filter — with a live result count badge and a top-right `Reset` button docked into `headerActions`.',
       },
     },
   },

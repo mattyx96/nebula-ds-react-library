@@ -15,7 +15,7 @@ metadata:
 Nebula 2.0 is a retro-futuristic React 19 component library: **Apollo Ceramic**
 default aesthetic (`Orbitron` + `IBM Plex Mono`), four switchable style presets
 (`apollo-ceramic`, `bauhaus-74`, `gemini-orbital`, `classic`), one signature
-orange accent, pages housed in sculpted SVG `ScoopedPanel` hulls, everything
+orange accent, pages housed in unified sculpted `Panel` hulls, everything
 token-driven. Build application UI with its public components; this skill keeps
 the system intact while you compose them.
 
@@ -44,16 +44,17 @@ the system intact while you compose them.
 - **Horizontal button stacking is pill or half-pill only.** Adjacent buttons in
   a row must form a full pill (`< - - >`: `L`, `Default`…, `R`) or a half-pill
   (`- - >` / `< - -`) using `rounded="Default" | "R" | "L"`. Never place an
-  inward-pointing cap (`> - -`, `- > -`, `> > >`). `ScoopActionGroup` enforces
+  inward-pointing cap (`> - -`, `- > -`, `> > >`). `PanelActionGroup` enforces
   this automatically.
 - **Prefer existing components to lookalikes.** The app owns page layout and
   content; components own their anatomy. Customize through public props
   (`variant`, `size`, `rounded`, `surface`, `outline`, `menu`, `className`),
   never by targeting `nb-*` classes in app CSS.
-- **Structure is composed, never drawn**: page/workspace → `ScoopedPanel` +
-  `ScoopActionGroup` (`FramePanel` and `FrameConnector` were removed in 2.0),
-  nested hierarchy card → `Panel` (`surface="default | subtle | elevated"`),
-  decorative band → `Horizon`.
+- **Structure is composed, never drawn**: page/workspace/console → sculpted
+  `Panel` + `PanelActionGroup` (`FramePanel` and `FrameConnector` were
+  removed in 2.0), nested hierarchy card → flat `Panel` (`surface="default |
+  subtle | elevated"`, no bay props; never nest sculpted hulls), decorative
+  band → `Horizon`.
 - **Provider order is fixed**: `ThemeProvider > FlashProvider > ToastProvider
   > content`. Whole-page apps must pass `target="document"` on `ThemeProvider`.
   `useFlash` throws outside its provider on purpose.
@@ -79,7 +80,7 @@ Paths are relative to this skill folder.
 | Buttons, button menus, icons, typography | [Actions & display](references/components/actions.md) |
 | Inputs, selects, switches, segmented rail, slider | [Forms](references/components/forms.md) |
 | Menu/Sheet/Dialog (`footerActions`) + toast/flash | [Overlays & feedback](references/components/overlays.md) |
-| `ScoopedPanel`, `ScoopActionGroup`, `Panel`, `Horizon` | [Frame & layout](references/components/frame-layout.md) |
+| `Panel` (flat & sculpted), `PanelActionGroup`, `Horizon` | [Frame & layout](references/components/frame-layout.md) |
 
 Upstream authority when in doubt: the repo's
 [`docs/DESIGN_LANGUAGE.md`](../../docs/DESIGN_LANGUAGE.md) owns visual

@@ -7,8 +7,7 @@ import {
   MagnifyingGlassIcon,
   QuestionMarkCircleIcon,
 } from '@heroicons/react/24/solid';
-import {ScoopActionGroup, ScoopedPanel} from '../components/scoopedPanel/ScoopedPanel.tsx';
-import {Panel} from '../components/panel/Panel.tsx';
+import {Panel, PanelActionGroup} from '../components/panel/Panel.tsx';
 import {Button} from '../components/button/Button.tsx';
 import {Input} from '../components/input/Input.tsx';
 import {Select} from '../components/select/Select.tsx';
@@ -20,8 +19,8 @@ import {useFlash} from '../components/flash/flashContext.ts';
 import {useToast} from '../components/toast/toastContext.ts';
 
 /**
- * Dev-app App Shell page built on Nebula 2.0's `ScoopedPanel`, uniform-radius
- * hierarchy `Panel` surfaces, and tactile hardware controls.
+ * Dev-app App Shell page built on Nebula 2.0's unified `Panel` (sculpted hull
+ * + flat nested hierarchy surfaces) and tactile hardware controls.
  */
 export const AppShellPage = () => {
   const {theme, setTheme} = useTheme();
@@ -52,11 +51,11 @@ export const AppShellPage = () => {
   };
 
   return (
-    <ScoopedPanel
-      tabTitle={<Text component="span" variant="header5">Ship Status</Text>}
+    <Panel
+      title="Ship Status"
       badge={status[0]?.toUpperCase() ?? 'ACTIVE'}
       headerActions={
-        <ScoopActionGroup
+        <PanelActionGroup
           items={[
             {
               id: 'theme',
@@ -75,7 +74,7 @@ export const AppShellPage = () => {
         />
       }
       leftSideActions={
-        <ScoopActionGroup
+        <PanelActionGroup
           orientation="vertical"
           items={[
             {id: 'search', label: 'Search', icon: <MagnifyingGlassIcon/>, iconOnly: true, variant: 'filled', rounded: 'L'},
@@ -85,7 +84,7 @@ export const AppShellPage = () => {
         />
       }
       footerActions={
-        <div className="nb-scooped-panel__bay-row">
+        <div className="nb-panel__bay-row">
           <Button
             variant="standard"
             size="S"
@@ -170,6 +169,6 @@ export const AppShellPage = () => {
           </Text>
         </Panel>
       </div>
-    </ScoopedPanel>
+    </Panel>
   );
 };

@@ -9,8 +9,6 @@ import {ToastProvider} from '../../components/toast/Toast';
 import {useToast} from '../../components/toast/toastContext';
 import {Input} from '../../components/input/Input';
 import {Panel} from '../../components/panel/Panel';
-import {ScoopedPanel} from '../../components/scoopedPanel/ScoopedPanel';
-import {Text} from '../../components/typography/Typography';
 
 type LoginValues = {
   email: string;
@@ -61,11 +59,11 @@ const LoginForm = () => {
 
   return (
     <form className="nb-recipe-form nb-recipe-form--wide" onSubmit={handleSubmit} noValidate>
-      <ScoopedPanel
-        tabTitle={<Text component="span" variant="header5">Access Console</Text>}
+      <Panel
+        title="Access Console"
         badge={isSubmitting ? 'VERIFYING' : 'AUTH'}
         footerActions={
-          <div className="nb-scooped-panel__bay-row">
+          <div className="nb-panel__bay-row">
             <Button
               variant="standard"
               size="S"
@@ -113,7 +111,7 @@ const LoginForm = () => {
             />
           </div>
         </Panel>
-      </ScoopedPanel>
+      </Panel>
     </form>
   );
 };
@@ -127,7 +125,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A self-contained sign-in flow housed in a `ScoopedPanel` with sculpted half-pill `footerActions` (`Clear` + `Sign in`). Nests two validated `Input`s and a `Checkbox` inside a `Panel` (`surface="default"`). On submit, flashes `error`/`success` via `Flash` **and** fires a matching `Toast`.',
+          'A self-contained sign-in flow housed in a sculpted `Panel` with half-pill `footerActions` (`Clear` + `Sign in`). Nests two validated `Input`s and a `Checkbox` inside a flat `Panel` (`surface="default"`). On submit, flashes `error`/`success` via `Flash` **and** fires a matching `Toast`.',
       },
     },
   },

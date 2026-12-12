@@ -4,7 +4,7 @@ import {Meta} from '@storybook/addon-docs/blocks';
 
 # Migration Guide (v0.3 → v2.0)
 
-Nebula 2.0 is a major visual and architectural upgrade. Updating `nebula-ds-react-library` brings **Apollo Ceramic** as the default visual system, unified `ScoopedPanel` hulls, frosted modals, orbital LCARS toasts, tactile hardware controls (`Switch`, `SegmentedControl`, `Slider`), and repaired fluid typography directly to consuming apps.
+Nebula 2.0 is a major visual and architectural upgrade. Updating `nebula-ds-react-library` brings **Apollo Ceramic** as the default visual system, unified sculpted + flat `Panel` containers, frosted modals, orbital LCARS toasts, tactile hardware controls (`Switch`, `SegmentedControl`, `Slider`), and repaired fluid typography directly to consuming apps.
 
 ## 1. Visual Default & Style Presets (`ThemeProvider`)
 
@@ -22,17 +22,17 @@ Nebula 2.0 is a major visual and architectural upgrade. Updating `nebula-ds-reac
 </ThemeProvider>
 ```
 
-## 2. Breaking Removal: `FramePanel` & `FrameConnector` → `ScoopedPanel`
+## 2. Breaking Removal: `FramePanel` & `FrameConnector` → Unified `Panel`
 
-| v0.3 `FramePanel` prop | v2.0 `ScoopedPanel` prop | Notes |
+| v0.3 `FramePanel` prop | v2.0 `Panel` prop | Notes |
 | --- | --- | --- |
-| `title` / `renderTitle` | `tabTitle` (+ `badge`, `titlePlacement`) | Defaults to `'outside'`; pass `'inside'` for raised roof |
-| `renderHeader` | `headerActions` | Docked top-right on the same row as `tabTitle` |
+| `title` / `renderTitle` | `title` (+ `badge`, `titlePlacement`) | Defaults to `'outside'`; pass `'inside'` for raised roof |
+| `renderHeader` | `headerActions` | Docked top-right on the same row as `title` |
 | `renderSide` | `leftSideActions` / `rightSideActions` | Independent flanks; can be used simultaneously |
 | `inverse` | *(removed)* | Place actions directly on `rightSideActions` / `footerAlign="left"` |
 | `renderFooter` | `footerActions` (+ `footerAlign`) | Bottom-right by default |
 
-Pair bays with `<ScoopActionGroup items={...} />` for automatic responsive three-dots overflow menus and compliant horizontal pill / half-pill button stacking.
+Pair bays with `<PanelActionGroup items={...} />` for automatic responsive three-dots overflow menus and compliant horizontal pill / half-pill button stacking. Plain `<Panel surface="default" outline="200">` cards without bays render as zero-overhead flat CSS hierarchy modules.
 
 ## 3. Breaking Simplifications: `Panel`, `Menu`, and `rounded`
 
@@ -42,7 +42,7 @@ Pair bays with `<ScoopActionGroup items={...} />` for automatic responsive three
 
 ## 4. Upgraded Components
 
-- **`Dialog`**: Sculpted `ScoopedPanel` hull over a center-luminous frosted backdrop (`blur(22px)`). Pass modal action rows to `footerActions` and optionally set `badge` and `titlePlacement`.
+- **`Dialog`**: Sculpted `Panel` hull over a center-luminous frosted backdrop (`blur(22px)`). Pass modal action rows to `footerActions` and optionally set `badge` and `titlePlacement`.
 - **`Toast`**: Two-segment LCARS orbital countdown capsule + genuine Nebula `<IconButton size="M" rounded="R" />`. Existing `ToastProvider` / `useToast` APIs are unchanged.
 - **`Input`**: Adds optional `action` (renders a `rounded="L"` well paired with `<Button rounded="R" />`) and `clearable` + `onClear`.
 - **`Horizon`**: Defaults to `mode="orbital"`; pass `mode="classic"` for v0.3 straight stripes (also supports `'solar'` and `'telemetry'`).

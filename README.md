@@ -88,9 +88,9 @@ import { PlusIcon, TrashIcon } from '@heroicons/react/24/solid';
 | --- | --- |
 | **Actions** | `Button`, `IconButton` |
 | **Forms & hardware** | `Input` (with optional LCARS stacked `action`), `Select`, `Checkbox`, `RadioGroup`, `Switch`, `SegmentedControl`, `Slider` |
-| **Overlays** | `Dialog` (frosted backdrop + `ScoopedPanel` hull), `Sheet`, `Menu` (responsive menu → sheet), `ToastProvider`, `Toaster`, `useToast`, `createToastStore` |
+| **Overlays** | `Dialog` (frosted backdrop + sculpted `Panel` hull), `Sheet`, `Menu` (responsive menu → sheet), `ToastProvider`, `Toaster`, `useToast`, `createToastStore` |
 | **Feedback** | `FlashProvider`, `useFlash` (`flash('error' \| 'success')` blinks the whole UI) |
-| **Layout & hulls** | `ScoopedPanel`, `ScoopActionGroup` (unified sculpted hull — replaces `FramePanel` & `FrameConnector`), `Panel` (card, alias `Paper`), `Horizon` (`orbital` / `solar` / `telemetry` / `classic`) |
+| **Layout & hulls** | `Panel`, `PanelActionGroup` (unified flat hierarchy card + sculpted SVG hull — replaces `FramePanel` & `FrameConnector`; deprecated alias `Paper`), `Horizon` (`orbital` / `solar` / `telemetry` / `classic`) |
 | **Typography** | `Text` — display/headers (`display1-2`, `header1-6`, `button`, `caption`), monospace body (`body1-5`) |
 | **Theme & utils** | `ThemeProvider` (`theme` + `stylePreset`), `useTheme`, `themes`, `stylePresets`, `Icon`, `useBreakpoint` |
 | **Tokens** | `config` namespace from `nebula-ds-tokens` (`lightJsTokens`, `darkJsTokens`, `tw`, `utilities`) |

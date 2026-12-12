@@ -5,7 +5,7 @@ import {
   CodeBracketIcon,
   CubeIcon,
 } from '@heroicons/react/24/solid';
-import {ScoopActionGroup, ScoopedPanel} from '../components/scoopedPanel/ScoopedPanel.tsx';
+import {Panel, PanelActionGroup} from '../components/panel/Panel.tsx';
 import {Button} from '../components/button/Button.tsx';
 import {Text} from '../components/typography/Typography.tsx';
 import {Horizon} from '../components/horizon/Horizon.tsx';
@@ -17,7 +17,7 @@ type LandingConceptPageProps = {
 };
 
 /**
- * Nebula 2.0 landing concept built with the sculpted `ScoopedPanel` and
+ * Nebula 2.0 landing concept built with the unified sculpted `Panel` and
  * `Horizon` in orbital mode.
  */
 export const LandingConceptPage = ({onExplore}: LandingConceptPageProps) => {
@@ -26,11 +26,11 @@ export const LandingConceptPage = ({onExplore}: LandingConceptPageProps) => {
 
   return (
     <div className="nb-landing">
-      <ScoopedPanel
-        tabTitle={<Text component="span" variant="header5">Welcome</Text>}
+      <Panel
+        title="Welcome"
         badge="NEBULA 2.0"
         headerActions={
-          <ScoopActionGroup
+          <PanelActionGroup
             items={[
               {
                 id: 'theme',
@@ -52,7 +52,7 @@ export const LandingConceptPage = ({onExplore}: LandingConceptPageProps) => {
           />
         }
         leftSideActions={
-          <ScoopActionGroup
+          <PanelActionGroup
             orientation="vertical"
             items={[
               {
@@ -143,7 +143,7 @@ export const LandingConceptPage = ({onExplore}: LandingConceptPageProps) => {
             />
           </div>
         </div>
-      </ScoopedPanel>
+      </Panel>
 
       <Horizon
         mode="orbital"

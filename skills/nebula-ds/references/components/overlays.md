@@ -78,7 +78,7 @@ const [open, setOpen] = useState(false);
   open={open}
   onOpenChange={setOpen}
   footerActions={
-    <div className="nb-scooped-panel__bay-row">
+    <div className="nb-panel__bay-row">
       <Button variant="standard" size="S" text="Cancel" onClick={() => setOpen(false)}/>
       <Button variant="filled" size="S" rounded="R" text="Remove" onClick={confirm}/>
     </div>
@@ -86,7 +86,7 @@ const [open, setOpen] = useState(false);
 />
 ```
 
-- `Dialog` renders inside a sculpted `ScoopedPanel` hull over a frosted,
+- `Dialog` renders inside a sculpted `Panel` hull over a frosted,
   center-luminous backdrop veil (`backdrop-filter: blur(22px)`).
 - **Put modal action buttons in `footerActions`** (NOT inside body `children`)
   so the sculpted hull carves a dedicated bottom-right footer bay for them,

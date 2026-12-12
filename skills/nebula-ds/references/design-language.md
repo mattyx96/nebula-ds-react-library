@@ -27,10 +27,10 @@ Default  ┌────┐   R      ┌────╮   L      ╭────
   inward into a sibling (`> - -`, `- > -`, or `> > >` are non-compliant).
 - **Footer rows**: place secondary actions flat (`Default`) on the left and the
   primary `filled` action on the far right with `rounded="R"` (`- - >`, or
-  `< - >`). `ScoopActionGroup` enforces this grammar automatically (including
+  `< - >`). `PanelActionGroup` enforces this grammar automatically (including
   when compact widths collapse extra items into its three-dots overflow menu).
-- **Vertical flank buttons** inside `ScoopedPanel`: use `rounded="L"` on the
-  left flank and `rounded="R"` on the right flank so the rounded cap points
+- **Vertical flank buttons** inside a sculpted `Panel`: use `rounded="L"` on
+  the left flank and `rounded="R"` on the right flank so the rounded cap points
   outward away from the hull.
 
 ## Typography
@@ -48,7 +48,7 @@ and header sizes use fluid `clamp()` scaling automatically.
 
 - Spacing: `var(--nb-0)` … `var(--nb-10)` = 0,4,6,8,12,16,24,32,40,48,64 px.
 - Radius: `var(--nb-border-radius-10…500)` (3…100 px) and `--nb-scoop-base-r`
-  for `ScoopedPanel` hulls.
+  for sculpted `Panel` hulls.
 - Rings/borders: `var(--nb-border-0…5)` (0…8 px). Rings grow 2→3 px on
   hover — that growth is the system; don't add your own hover styles.
 
@@ -57,7 +57,8 @@ and header sizes use fluid `clamp()` scaling automatically.
 - zero literal colors / fonts / sizes in the diff;
 - one `filled` primary per view/panel (`Select` in forms uses `variant="standard"`);
 - horizontal button stacks form `< - - >` or `- - >` / `< - -`, never inward caps;
-- pages/workspaces use `ScoopedPanel` + `ScoopActionGroup`, nested cards use
-  uniform-radius `Panel` (`surface="default | subtle | elevated"`) — no hand-rolled LCARS shapes;
+- outer pages/consoles use sculpted `Panel` + `PanelActionGroup`, nested cards
+  stay flat `Panel` (`surface="default"`, `outline="200"`) — never nest
+  sculpted hulls and never hand-roll LCARS shapes;
 - dialogs put action buttons in `footerActions` (not inside body `children`);
 - feedback = `flash()` + `toast.*()` together.

@@ -6,7 +6,7 @@ import {clsxMerge} from '../../common/utils/classNameUtils';
 import {restoreNativeFocus} from '../../common/utils/restoreNativeFocus';
 import {Icon} from '../icon/Icon.tsx';
 import {IconButton} from '../button/IconButton.tsx';
-import {ScoopedPanel, type ScoopTitlePlacement} from '../scoopedPanel/ScoopedPanel.tsx';
+import {Panel, type PanelTitlePlacement} from '../panel/Panel.tsx';
 import {useTheme} from '../themeProvider/themeContext.ts';
 import {buttonVariants} from '../../variants';
 import {
@@ -31,7 +31,7 @@ export interface DialogProps extends ComponentPropsWithRef<'div'> {
   /** Optional status badge displayed next to the dialog title. */
   badge?: string;
   /** Where the dialog title sits relative to the sculpted hull (`'outside'` by default). */
-  titlePlacement?: ScoopTitlePlacement;
+  titlePlacement?: PanelTitlePlacement;
   /** Optional description rendered under the title. */
   description?: string;
   /** Content rendered inside the dialog body. */
@@ -66,7 +66,7 @@ export interface DialogProps extends ComponentPropsWithRef<'div'> {
 
 /**
  * Nebula Dialog — powered by `@zag-js/dialog`, rendered inside a sculpted
- * `ScoopedPanel` hull over a frosted, center-luminous backdrop veil.
+ * `Panel` hull over a frosted, center-luminous backdrop veil.
  */
 export const Dialog = (props: DialogProps) => {
   const {
@@ -147,8 +147,8 @@ export const Dialog = (props: DialogProps) => {
               {...api.getContentProps()}
               className={clsxMerge('nb-dialog__content', contentClassName)}
             >
-              <ScoopedPanel
-                tabTitle={
+              <Panel
+                title={
                   title ? (
                     <h2
                       {...api.getTitleProps()}
@@ -184,7 +184,7 @@ export const Dialog = (props: DialogProps) => {
                   )}
                   {children}
                 </div>
-              </ScoopedPanel>
+              </Panel>
             </div>
           </div>
         </Portal>

@@ -9,7 +9,7 @@ in the top-level references, not here.
 | `Button`, `IconButton`, `Icon`, `Text` | [Actions & display](actions.md) |
 | `Input`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `SegmentedControl`, `Slider` | [Forms](forms.md) |
 | `Menu` (auto dropdown→sheet), `Sheet`, `Dialog`, `ToastProvider`, `Toaster`, `useToast`, `createToastStore`, `FlashProvider`, `useFlash` | [Overlays & feedback](overlays.md) |
-| `ScoopedPanel`, `ScoopActionGroup`, `Panel` (deprecated alias `Paper`), `Horizon` | [Frame & layout](frame-layout.md) |
+| `Panel` (unified flat card + sculpted SVG hull; alias `Paper`), `PanelActionGroup`, `Horizon` | [Frame & layout](frame-layout.md) |
 | `ThemeProvider`, `useTheme`, `themes`, `stylePresets` | [Theming](../theming.md) |
 | `useBreakpoint` | [Composition](../composition.md) |
 | `config` (token objects: `lightJsTokens`, `darkJsTokens`, `tw`, `utilities`) | [Theming](../theming.md#reading-token-values-in-js) |
@@ -30,8 +30,8 @@ in the top-level references, not here.
 | A custom bottom drawer | `Sheet` | `Menu` |
 | A destructive confirm | `Dialog role="alertdialog"` + `footerActions` | `window.confirm` |
 | Submit feedback | `flash()` + `toast.*` together | toast alone |
-| A page/workspace or action-docked hull | `ScoopedPanel` + `ScoopActionGroup` | hand-drawn hull divs (or removed `FramePanel`) |
-| A nested card / surface hierarchy group | `Panel` (`surface="default \| subtle \| elevated"`) | styled div |
+| A page/workspace/console hull | Sculpted `Panel` (with bays) + `PanelActionGroup` | hand-drawn hull divs (or removed `FramePanel`) |
+| A nested card / surface hierarchy group | Flat `Panel` (`surface="default"`, `outline="200"`, no bays) | nested sculpted hulls or styled div |
 
 Version note: features land in released versions — check the installed
 package before using something you saw on repository `main`.

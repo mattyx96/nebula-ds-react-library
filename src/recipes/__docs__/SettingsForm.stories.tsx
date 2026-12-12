@@ -8,11 +8,9 @@ import {ToastProvider} from '../../components/toast/Toast';
 import {useToast} from '../../components/toast/toastContext';
 import {Input} from '../../components/input/Input';
 import {Panel} from '../../components/panel/Panel';
-import {ScoopedPanel} from '../../components/scoopedPanel/ScoopedPanel';
 import {SegmentedControl} from '../../components/segmentedControl/SegmentedControl';
 import {Select} from '../../components/select/Select';
 import {Switch} from '../../components/switch/Switch';
-import {Text} from '../../components/typography/Typography';
 
 const languages = [
   {value: 'en', label: 'English'},
@@ -78,11 +76,11 @@ const SettingsForm = () => {
         if (isDirty) save();
       }}
     >
-      <ScoopedPanel
-        tabTitle={<Text component="span" variant="header5">Preferences</Text>}
+      <Panel
+        title="Preferences"
         badge={isDirty ? 'UNSAVED' : saved ? 'SAVED' : 'SYNCED'}
         footerActions={
-          <div className="nb-scooped-panel__bay-row">
+          <div className="nb-panel__bay-row">
             <Button
               variant="standard"
               size="S"
@@ -106,7 +104,7 @@ const SettingsForm = () => {
           <Panel
             surface="default"
             outline="200"
-            renderTitle={<Text component="h6" variant="header6">Operator Profile</Text>}
+            title="Operator Profile"
           >
             <div className="nb-recipe-fields">
               <Input
@@ -138,7 +136,7 @@ const SettingsForm = () => {
           <Panel
             surface="default"
             outline="200"
-            renderTitle={<Text component="h6" variant="header6">Interface & Alerts</Text>}
+            title="Interface & Alerts"
           >
             <div className="nb-recipe-fields">
               <SegmentedControl
@@ -162,7 +160,7 @@ const SettingsForm = () => {
             </div>
           </Panel>
         </div>
-      </ScoopedPanel>
+      </Panel>
     </form>
   );
 };
@@ -176,7 +174,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A multi-section profile & preferences editor housed in a `ScoopedPanel` with a live dirty-state badge (`SYNCED` / `UNSAVED` / `SAVED`) and sculpted half-pill `footerActions` (`Reset` + `Save changes`). Groups `Operator Profile` (`Input`, `Select variant="standard"`) and `Interface & Alerts` (`SegmentedControl`, `Switch`) into nested `Panel` (`surface="default"`) cards with paired `Flash` and `Toast` feedback.',
+          'A multi-section profile & preferences editor housed in a sculpted `Panel` with a live dirty-state badge (`SYNCED` / `UNSAVED` / `SAVED`) and half-pill `footerActions` (`Reset` + `Save changes`). Groups `Operator Profile` (`Input`, `Select variant="standard"`) and `Interface & Alerts` (`SegmentedControl`, `Switch`) into nested flat `Panel` (`surface="default"`) cards with paired `Flash` and `Toast` feedback.',
       },
     },
   },

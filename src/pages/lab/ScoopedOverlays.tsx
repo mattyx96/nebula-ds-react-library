@@ -2,19 +2,19 @@ import {useState} from 'react';
 import {ArrowRightIcon} from '@heroicons/react/24/solid';
 import {Button} from '../../components/button/Button.tsx';
 import {Dialog} from '../../components/dialog/Dialog.tsx';
-import {ScoopedPanel, type ScoopTitlePlacement} from '../../components/scoopedPanel/ScoopedPanel.tsx';
+import {Panel, type PanelTitlePlacement} from '../../components/panel/Panel.tsx';
 import {Text} from '../../components/typography/Typography.tsx';
 import {useFlash} from '../../components/flash/flashContext.ts';
 import {useToast} from '../../components/toast/toastContext.ts';
 
 /**
- * Showcases the shipped Nebula 2.0 `Dialog` (sculpted `ScoopedPanel` hull over
+ * Showcases the shipped Nebula 2.0 `Dialog` (sculpted `Panel` hull over
  * a frosted center-luminous backdrop) and `Toast` (two-segment LCARS orbital
  * capsule + Nebula `IconButton rounded="R"`).
  */
 export const ScoopedDialogShowcase = () => {
   const [open, setOpen] = useState(false);
-  const [titlePlacement, setTitlePlacement] = useState<ScoopTitlePlacement>('outside');
+  const [titlePlacement, setTitlePlacement] = useState<PanelTitlePlacement>('outside');
   const {flash} = useFlash();
   const toast = useToast();
 
@@ -42,7 +42,7 @@ export const ScoopedDialogShowcase = () => {
           titlePlacement={titlePlacement}
           description="Thrusters will fire for 14.2 seconds to circularize orbit at 420 km."
           footerActions={
-            <div className="nb-scooped-panel__bay-row">
+            <div className="nb-panel__bay-row">
               <Button
                 size="S"
                 variant="standard"
@@ -70,19 +70,19 @@ export const ScoopedDialogShowcase = () => {
           <Text component="p" variant="body3">
             This is the real shipped <code>Dialog</code> component — Zag.js focus trapping, Escape
             handling, frosted center-luminous backdrop, and a consistent-corner{' '}
-            <code>ScoopedPanel</code> hull.
+            <code>Panel</code> hull.
           </Text>
         </Dialog>
       </div>
 
       <div className="nb-lab-dialog-preview">
-        <ScoopedPanel
-          tabTitle={<Text component="span" variant="header5">Confirm Orbital Burn</Text>}
+        <Panel
+          title="Confirm Orbital Burn"
           titlePlacement={titlePlacement}
           badge="MODAL"
           dockGap={10}
           footerActions={
-            <div className="nb-scooped-panel__bay-row">
+            <div className="nb-panel__bay-row">
               <Button size="S" variant="standard" text="Cancel"/>
               <Button
                 size="S"
@@ -102,7 +102,7 @@ export const ScoopedDialogShowcase = () => {
             Inline preview of the modal hull geometry. Click <strong>Launch live modal</strong>{' '}
             above to test the frosted center-luminous overlay in Light or Dark mode.
           </Text>
-        </ScoopedPanel>
+        </Panel>
       </div>
     </div>
   );
@@ -152,8 +152,8 @@ export const OrbitalToastShowcase = () => {
         />
       </div>
 
-      <ScoopedPanel
-        tabTitle={<Text component="span" variant="header5">Live Orbital Toast</Text>}
+      <Panel
+        title="Live Orbital Toast"
         badge="PORTAL"
       >
         <Text component="p" variant="body2">
@@ -162,7 +162,7 @@ export const OrbitalToastShowcase = () => {
           countdown capsule paired across an <code>8px</code> air gap with a real Nebula{' '}
           <code>&lt;IconButton rounded=&quot;R&quot; /&gt;</code> dismiss cap.
         </Text>
-      </ScoopedPanel>
+      </Panel>
     </div>
   );
 };

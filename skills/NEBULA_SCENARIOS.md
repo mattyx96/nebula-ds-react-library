@@ -22,8 +22,8 @@ works). Score against the criteria, then record pass/fail per scenario.
 
 **Evaluator criteria (hidden):**
 
-- [ ] `ScoopedPanel` used with `tabTitle` `"Access console"` (NOT removed
-      `FramePanel` and not hand-rolled divs)
+- [ ] Unified `Panel` used in sculpted mode (`title="Access console"` +
+      `footerActions` / `badge`) — NOT removed `FramePanel` and not hand-rolled divs
 - [ ] Exactly one `filled` button (Sign in); secondary actions are `standard`
 - [ ] Horizontal button stack obeys pill (`< - - >`) or half-pill (`- - >` /
       `< - -`) grammar using `rounded="Default" | "R" | "L"` (no removed
@@ -91,7 +91,7 @@ works). Score against the criteria, then record pass/fail per scenario.
 - [ ] Uses `Select` with **`variant="standard"`** so it doesn't compete with
       the primary `filled` CTA, and stores `value` as `string[]`
 - [ ] Uses `Input` with `clearable`, `onClear`, and `action={<Button ... rounded="R" />}`
-- [ ] Wrapped in `Panel` (`surface="default" | "elevated"`) or `ScoopedPanel`
+- [ ] Wrapped in `Panel` (sculpted outer hull with flat nested `Panel` cards if multi-section)
       with zero literal colors/fonts/sizes
 
 ## Scoring

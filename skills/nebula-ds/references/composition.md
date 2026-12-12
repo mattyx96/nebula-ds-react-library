@@ -22,14 +22,14 @@ public exports from `'nebula-ds-react-library'`.
 - `useFlash()` throws outside `FlashProvider` by design.
 - Omit `ThemeProvider` only if you want light Apollo Ceramic defaults everywhere.
 
-## A page = one ScoopedPanel
+## A page / console = one sculpted Panel
 
 ```jsx
-<ScoopedPanel
-  tabTitle={<Text component="span" variant="header5">Ship Status</Text>}
+<Panel
+  title="Ship Status"
   badge="NOMINAL"
   headerActions={
-    <ScoopActionGroup
+    <PanelActionGroup
       items={[
         {id: 'alerts', label: 'Alerts', icon: <BellIcon/>, iconOnly: true},
         {id: 'export', label: 'Export', variant: 'outlined', onClick: exportLog},
@@ -37,7 +37,7 @@ public exports from `'nebula-ds-react-library'`.
     />
   }
   leftSideActions={
-    <ScoopActionGroup
+    <PanelActionGroup
       orientation="vertical"
       items={[
         {id: 'telemetry', label: 'Telemetry', icon: <SignalIcon/>, iconOnly: true, variant: 'filled', rounded: 'L'},
@@ -46,7 +46,7 @@ public exports from `'nebula-ds-react-library'`.
     />
   }
   footerActions={
-    <ScoopActionGroup
+    <PanelActionGroup
       items={[
         {id: 'back', label: 'Back', onClick: goBack},
         {id: 'save', label: 'Save changes', variant: 'filled', onClick: save},
@@ -55,16 +55,19 @@ public exports from `'nebula-ds-react-library'`.
   }
 >
   {children}
-</ScoopedPanel>
+</Panel>
 ```
 
-- Use `ScoopedPanel` for the page or workspace hull (`FramePanel` and
-  `FrameConnector` were removed in 2.0).
-- `titlePlacement="outside"` (default) carves a clean concave bay for `tabTitle`
+- `Panel` is Nebula 2.0's **unified container** (`FramePanel` and
+  `FrameConnector` were removed in 2.0). Passing any bay or hull prop
+  (`headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`,
+  `badge`, `titlePlacement`, `accentBorder`, `cornerRadius`, or `scooped`)
+  automatically engages the sculpted SVG hull.
+- `titlePlacement="outside"` (default) carves a clean concave bay for `title`
   symmetric with `headerActions`. Set `titlePlacement="inside"` when the title
   should live inside a full-height hull roof.
 - Use `leftSideActions` (navigation) and/or `rightSideActions` (quick utilities)
-  independently. Wrap bay items in `ScoopActionGroup` so compact widths
+  independently. Wrap bay items in `PanelActionGroup` so compact widths
   (`< 560px`) automatically collapse extra items into a three-dots overflow
   `Menu` / mobile `Sheet` while preserving pill / half-pill stacking.
 - Full working reference: `examples/app-shell/AppShellExample.tsx` and
@@ -77,13 +80,13 @@ Adjacent horizontal buttons must form a full pill (`< - - >`) or half-pill
 
 ```jsx
 {/* Half-pill footer stack: - - > */}
-<div className="nb-scooped-panel__bay-row">
+<div className="nb-panel__bay-row">
   <Button variant="standard" size="S" text="Cancel"/>
   <Button variant="filled" size="S" rounded="R" text="Save"/>
 </div>
 
 {/* Full-pill toolbar stack: < - - > */}
-<div className="nb-scooped-panel__bay-row">
+<div className="nb-panel__bay-row">
   <Button variant="standard" size="S" rounded="L" text="Prev"/>
   <Button variant="standard" size="S" text="Today"/>
   <Button variant="standard" size="S" rounded="R" text="Next"/>
@@ -92,31 +95,31 @@ Adjacent horizontal buttons must form a full pill (`< - - >`) or half-pill
 
 Never point a rounded cap inward into a sibling (`> - -`, `- > -`, `> > >`).
 
-## A card / hierarchy section = Panel
+## Nested module cards = flat Panel
 
 ```jsx
 <Panel
   surface="default"
   outline="200"
-  renderTitle={<Text component="h6" variant="header6">Telemetry Module</Text>}
-  renderActions={<Button type="submit" rounded="R">Sign in</Button>}
+  title="Telemetry Module"
 >
   {fields}
 </Panel>
 ```
 
-- `Panel` (deprecated alias `Paper`) has uniform clean corners (`round` was
-  removed in 2.0) and uses background elevation (`surface="default | subtle | elevated"`)
-  plus hairline borders (`outline="50 | 200 | 500 | 700"`, default `'200'`) to
-  structure hierarchy inside a `ScoopedPanel` or page.
-- Inside a `ScoopedPanel` (which already sits on the secondary surface), use
-  `surface="default"` for crisp nested module cards. On a bare page background,
-  use `surface="elevated"` or `surface="subtle"`.
+- When no bay/hull props are passed, `Panel` renders as a zero-overhead flat
+  CSS surface with uniform clean corners (`round` was removed in 2.0) and
+  explicit background elevation (`surface="default | subtle | elevated"`) plus
+  hairline borders (`outline="50 | 200 | 500 | 700"`, default `'200'`).
+- **Nesting rule**: scoop only the outer shell/console; keep nested `Panel`
+  cards flat (`surface="default"`, `outline="200"`). Do not nest sculpted hulls
+  inside sculpted hulls.
 
 ## Forms & feedback wiring
 
-- Group fields inside a `<form noValidate>` wrapping a `Panel` (or inside a
-  `ScoopedPanel` workspace).
+- Wrap forms in `<form noValidate>` around a sculpted `Panel` (putting Submit +
+  Reset/Clear in `footerActions`) with flat nested `Panel` (`surface="default"`)
+  sections for field groups.
 - Keep `variant="filled"` for the primary submit button (`type="submit"`).
   Always pass `variant="standard"` on `Select` inside forms and toolbars so the
   dropdown trigger does not compete with the primary CTA.
@@ -138,7 +141,7 @@ toast.success({title: 'Saved', description: 'Changes have been persisted.'});
 
 ## Responsive behaviour & button menus
 
-- **`ScoopActionGroup`** auto-collapses secondary actions into a three-dots
+- **`PanelActionGroup`** auto-collapses secondary actions into a three-dots
   overflow `Menu` / bottom `Sheet` below `560px` container width.
 - **`Menu` / `<Button menu={...} />`** switches from a popover dropdown to a
   bottom `Sheet` on mobile (`mode="auto"`, the default). Do not build your own
