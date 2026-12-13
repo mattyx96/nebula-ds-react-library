@@ -21,7 +21,7 @@ Architecture & repository reference for `nebula-ds-react-library` (**Nebula 2.0*
 
 `nebula-ds-react-library` is the **React 19 implementation** of the Nebula Design System — a retro-futuristic component library inspired by 1970s space-age industrial design (Braun SK 4 / Apollo), Bauhaus geometry, and Star Trek's **LCARS** interface.
 
-- **Default style preset**: **Apollo Ceramic** (`Orbitron` + `IBM Plex Mono`), alongside built-in `'bauhaus-74'`, `'gemini-orbital'`, and `'classic'` presets selectable on `<ThemeProvider stylePreset={...}>`.
+- **Default style preset**: **Apollo Ceramic** (`Michroma` sci-fi display + `Instrument Sans` UI/body + `Fragment Mono` telemetry), alongside built-in `'bauhaus-74'`, `'gemini-orbital'`, and `'classic'` presets selectable on `<ThemeProvider stylePreset={...}>`.
 - **20 public exports** across actions, typography, forms & tactile hardware, overlays, feedback, unified flat/sculpted `Panel` hulls, decorative `Horizon` bands, theming, and `useBreakpoint`, plus `config` re-exported from `nebula-ds-tokens`.
 
 ---

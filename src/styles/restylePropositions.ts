@@ -30,16 +30,16 @@ export const STYLE_PROPOSITIONS: StyleProposition[] = [
     cornerSignature: 'Precision 6px · 14px hull · 32px sweep',
     tagline: 'Braun SK 4 & Apollo flight-deck polish — warm alabaster, deep anodized slate, calm instrument ergonomics.',
     meaning:
-      'Nebula 2.0 default preset. Preserves Orbitron and the warm ceramic + signal-orange soul while resolving muddy dark surfaces, oversized controls, and optical icon drift.',
+      'Nebula 2.0 default preset. Pairs sci-fi Michroma display headlines with crisp Instrument Sans UI & body prose and Fragment Mono telemetry on warm ceramic surfaces.',
     changes: [
       'Warm alabaster (#F4F2EC) light & deep anodized slate (#1B1D20) dark',
-      'Orbitron (breathing tracking) paired with crisp IBM Plex Mono',
+      'Michroma sci-fi display (Display–H3) + Instrument Sans UI/body + Fragment Mono telemetry',
       'Ergonomic control heights (S 36px / M 46px / L 56px) with matched optical icon compensation',
       'Richer burnt-apricot primary (#E87424) with verified WCAG AA contrast',
     ],
     fonts: {
-      display: 'Orbitron',
-      mono: 'IBM Plex Mono',
+      display: 'Michroma',
+      mono: 'Instrument Sans + Fragment Mono',
     },
     swatches: {
       light: ['#F4F2EC', '#EAE6DC', '#222428', '#E87424', '#C94A29'],

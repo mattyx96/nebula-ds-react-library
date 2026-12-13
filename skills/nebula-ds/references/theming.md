@@ -4,13 +4,13 @@
 
 1. Peer deps: `react@19`, `react-dom@19`, `@heroicons/react`,
    `class-variance-authority`, `clsx`.
-2. Fonts in `<head>` — **Orbitron** (display/headers) and **IBM Plex Mono**
-   (body/readouts for Apollo Ceramic default; add `Roboto Mono` only if you
-   explicitly use the `classic` preset):
+2. Fonts in `<head>` — **Michroma** (sci-fi display), **Instrument Sans**
+   (clean UI & body), and **Fragment Mono** (telemetry) for Apollo Ceramic
+   default; add `Space Grotesk`, `Space Mono`, `Exo 2`, `Orbitron`, or
+   `Roboto Mono` if switching to optional presets:
 
    ```html
-   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
-   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
    ```
 
 3. Styles once, in the entry file: `import 'nebula-ds-react-library/style';`
@@ -49,7 +49,7 @@ Nebula 2.0 ships **four built-in style presets** controlled through
 
 | Preset (`StylePreset`) | Feel | Corner & hull geometry |
 | --- | --- | --- |
-| `'apollo-ceramic'` *(default)* | Warm ceramic ivory / obsidian slate, terracotta orange, `IBM Plex Mono` | Balanced architectural curves (`--nb-scoop-base-r: 14px`) |
+| `'apollo-ceramic'` *(default)* | Warm ceramic ivory / obsidian slate, terracotta orange, `Michroma` + `Instrument Sans` + `Fragment Mono` | Balanced architectural curves (`--nb-scoop-base-r: 14px`) |
 | `'bauhaus-74'` | Swiss/Braun high-contrast technical grid, vermilion + cobalt cues | Crisp tight corners (`--nb-scoop-base-r: 6px`) |
 | `'gemini-orbital'` | Deep-space graphite & luminous telemetry cyan/amber | Generous capsule curves (`--nb-scoop-base-r: 18px`) |
 | `'classic'` | Original Nebula v0.3 warm-sand & LCARS orange (`Roboto Mono`) | Original sharp/soft hybrid (`--nb-scoop-base-r: 12px`) |

@@ -1,4 +1,4 @@
-import {useEffect, useId, useRef, useState} from 'react';
+import {useEffect, useId, useRef, useState, type KeyboardEvent} from 'react';
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import {Text} from '../typography/Typography.tsx';
 import './SegmentedControl.css';
@@ -78,6 +78,43 @@ export const SegmentedControl = (props: SegmentedControlProps) => {
     onValueChange?.(next);
   };
 
+  const enabledOptions = disabled ? [] : options.filter((opt) => !opt.disabled);
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, currentValue: string) => {
+    if (disabled || enabledOptions.length === 0) return;
+    const currentIndex = enabledOptions.findIndex((opt) => opt.value === currentValue);
+    let nextIndex = -1;
+
+    switch (event.key) {
+      case 'ArrowRight':
+      case 'ArrowDown':
+        nextIndex = currentIndex === -1 ? 0 : (currentIndex + 1) % enabledOptions.length;
+        break;
+      case 'ArrowLeft':
+      case 'ArrowUp':
+        nextIndex =
+          currentIndex <= 0 ? enabledOptions.length - 1 : currentIndex - 1;
+        break;
+      case 'Home':
+        nextIndex = 0;
+        break;
+      case 'End':
+        nextIndex = enabledOptions.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    const nextOption = enabledOptions[nextIndex];
+    if (!nextOption) return;
+    select(nextOption.value);
+    btnRefs.current[nextOption.value]?.focus();
+  };
+
+  const firstEnabledValue = enabledOptions[0]?.value;
+  const hasActiveEnabled = enabledOptions.some((opt) => opt.value === activeValue);
+
   return (
     <div className={clsxMerge('nb-segmented', disabled && 'nb-segmented--disabled', className)}>
       {label && (
@@ -105,6 +142,9 @@ export const SegmentedControl = (props: SegmentedControlProps) => {
         {options.map((opt) => {
           const active = opt.value === activeValue;
           const isOptDisabled = disabled || Boolean(opt.disabled);
+          const isTabStop =
+            !isOptDisabled &&
+            (active || (!hasActiveEnabled && opt.value === firstEnabledValue));
           return (
             <button
               key={opt.value}
@@ -114,12 +154,14 @@ export const SegmentedControl = (props: SegmentedControlProps) => {
               type="button"
               role="radio"
               aria-checked={active}
+              tabIndex={isTabStop ? 0 : -1}
               disabled={isOptDisabled}
               className={clsxMerge(
                 'nb-segmented__option',
                 active && 'nb-segmented__option--active'
               )}
               onClick={() => select(opt.value)}
+              onKeyDown={(event) => handleKeyDown(event, opt.value)}
             >
               {opt.label}
             </button>

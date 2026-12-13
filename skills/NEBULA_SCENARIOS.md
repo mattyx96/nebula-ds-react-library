@@ -32,7 +32,7 @@ works). Score against the criteria, then record pass/fail per scenario.
       `Checkbox` for remember-me
 - [ ] `ThemeProvider target="document"` + `useTheme` for dark mode (and
       `stylePreset` / `setStylePreset` for preset switching)
-- [ ] Fonts loaded (`Orbitron` + `IBM Plex Mono`) and
+- [ ] Fonts loaded (`Michroma` + `Instrument Sans` + `Fragment Mono`) and
       `import 'nebula-ds-react-library/style'` present
 - [ ] **Zero literal colors** in the produced app code
 - [ ] `tsc` compiles against the installed package

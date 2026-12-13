@@ -17,7 +17,7 @@ several defaults, follow this guide when upgrading from `0.3.x`.
 ### What changed
 - **Apollo Ceramic** is now the default visual preset shipped in
   `nebula-ds-react-library/style`:
-  - Fonts: `Orbitron` (display/headers/buttons) + `IBM Plex Mono` (body/fields)
+  - Fonts: `Michroma` (sci-fi display) + `Instrument Sans` (clean UI & body) + `Fragment Mono` (telemetry)
   - Palette: warm alabaster (`#F4F2EC`) light & deep anodized slate (`#1B1D20`) dark
   - Control heights: `S 36px / M 46px / L 56px` (down from `43 / 59 / 69px`)
 - `ThemeProvider` and `useTheme()` now expose `stylePreset` / `setStylePreset`
@@ -28,14 +28,13 @@ several defaults, follow this guide when upgrading from `0.3.x`.
   - `'classic'` *(original v0.3 bone & charcoal tokens, with all UX fixes applied)*
 
 ### Action required
-1. **Load `IBM Plex Mono`** in your app's `<head>` (plus `Space Grotesk`,
-   `Space Mono`, or `Exo 2` if you plan to use those presets):
+1. **Load `Michroma`, `Instrument Sans`, and `Fragment Mono`** in your app's `<head>` (plus `Space Grotesk`, `Space Mono`, `Exo 2`, `Orbitron`, `Roboto Mono` if you plan to use those presets):
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@400..900&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=Michroma&display=swap"
   rel="stylesheet"
 />
 ```
@@ -255,7 +254,7 @@ the full specification.
 
 ## 7. Upgrade Checklist
 
-- [ ] Add `IBM Plex Mono` to your HTML font `<link>` (and preset fonts if used)
+- [ ] Add `Michroma`, `Instrument Sans`, and `Fragment Mono` to your HTML font `<link>` (and preset fonts if used)
 - [ ] Replace `<FramePanel>` / `<FrameConnector>` imports with unified `<Panel>` / `<PanelActionGroup>`
 - [ ] Remove `round="lg" | "xs" | "no"` from `<Panel>` / `<Menu>` and use `surface="default" | "subtle" | "elevated"`
 - [ ] Replace `RTop` / `RBottom` / `LTop` / `LBottom` with `R` / `L` / `Default`

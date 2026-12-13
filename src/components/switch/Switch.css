@@ -92,3 +92,19 @@
 .nb-switch__description {
   color: var(--nb-background-contrast-primary-200);
 }
+
+
+.nb-switch__label {
+  cursor: pointer;
+}
+
+.nb-switch--disabled .nb-switch__label {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-switch__track,
+  .nb-switch__thumb {
+    transition: none;
+  }
+}

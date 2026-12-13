@@ -37,8 +37,9 @@ Default  ┌────┐   R      ┌────╮   L      ╭────
 
 `<Text component={tag} variant={role}>`. Roles, not ad-hoc styles:
 
-- **Orbitron** (display/structural): `display1`, `display2`, `header1`–`header6`, `button`, `caption`
-- **IBM Plex Mono** (Apollo Ceramic default; `Roboto Mono` fallback in `classic` preset): `body1`–`body5` (all sentences, field values, telemetry readouts)
+- **Michroma** (sci-fi display): `display1`, `display2`, `header1`–`header3`
+- **Instrument Sans** (clean readable UI & prose): `header4`–`header6`, `body1`–`body5`, `button`
+- **Fragment Mono** (telemetry & codes): `caption`, badges, switch/slider readouts (`classic` preset preserves `Orbitron` + `Roboto Mono`)
 
 `component` (the HTML tag) and `variant` (the look) are independent —
 a semantic `h2` may carry `header4` or `body1` if the design says so. Display

@@ -28,7 +28,7 @@ const COMPONENTS = [
   ['Button', 'actions', 'src/components/button/Button.tsx', 'Action button; variant roles: filled=primary (one per view), standard=secondary, outlined=tertiary, text=inline; supports optional menu prop for dropdown/sheet triggers.', 'components-button--docs'],
   ['IconButton', 'actions', 'src/components/button/IconButton.tsx', 'Icon-only button; requires icon + aria-label; supports optional menu prop.', 'components-iconbutton--docs'],
   ['Icon', 'actions', 'src/components/icon/Icon.tsx', 'Icon sizing wrapper (S/M/L).', null],
-  ['Text', 'typography', 'src/components/typography/Typography.tsx', 'Typography: Orbitron display/header roles (fluid clamp scale), IBM Plex Mono body roles (Roboto Mono fallback in classic preset); component tag and visual variant are independent.', 'foundations-typography--docs'],
+  ['Text', 'typography', 'src/components/typography/Typography.tsx', 'Typography: Michroma sci-fi display (display1-header3), Instrument Sans clean UI & body (header4-body5, button), Fragment Mono telemetry (caption/badges); classic preset preserves Orbitron + Roboto Mono.', 'foundations-typography--docs'],
   ['Input', 'forms', 'src/components/input/Input.tsx', 'Labeled field with helperText, errors list, optional clearable toggle, and LCARS stacked action end-cap.', 'components-input--docs'],
   ['Select', 'forms', 'src/components/select/Select.tsx', 'Listbox; value is string[] even single-select; multiple supported. Pass variant="standard" inside forms/toolbars so it does not compete with the primary filled submit button.', 'components-select--docs'],
   ['Checkbox', 'forms', 'src/components/checkbox/Checkbox.tsx', 'Checkbox incl. "indeterminate"; form participation via name/value.', 'components-checkbox--docs'],
@@ -84,7 +84,7 @@ if (missing.length > 0) {
 const lines = [];
 lines.push('# Nebula Design System');
 lines.push('');
-lines.push('> Retro-futuristic React 19 component library (LCARS-inspired, Apollo Ceramic default with Orbitron + IBM Plex Mono, 4 switchable style presets, token-driven). npm: nebula-ds-react-library. Import the stylesheet once: `import \'nebula-ds-react-library/style\'`. Load Orbitron + IBM Plex Mono fonts. Wrap in ThemeProvider (target="document") > FlashProvider > ToastProvider. Never use literal colors — everything is var(--nb-*).');
+lines.push('> Retro-futuristic React 19 component library (LCARS-inspired, Apollo Ceramic default with Michroma + Instrument Sans + Fragment Mono, 4 switchable style presets, token-driven). npm: nebula-ds-react-library. Import the stylesheet once: `import \'nebula-ds-react-library/style\'`. Load Michroma, Instrument Sans & Fragment Mono fonts. Wrap in ThemeProvider (target="document") > FlashProvider > ToastProvider. Never use literal colors — everything is var(--nb-*).');
 lines.push('');
 lines.push('Storybook (rendered evidence): ' + SB);
 lines.push('npm package: https://www.npmjs.com/package/nebula-ds-react-library');

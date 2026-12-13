@@ -77,7 +77,15 @@ export const FlashProvider = (props: FlashProviderProps) => {
   }, [activeColor, mirrorDocument]);
 
   const flash = useCallback((color: FlashColor, options?: FlashOptions) => {
-    const {repeats = 2, duration = 100} = options ?? {};
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const requestedRepeats = options?.repeats ?? 2;
+    const requestedDuration = options?.duration ?? 100;
+    const repeats = prefersReducedMotion ? 1 : requestedRepeats;
+    const duration = prefersReducedMotion ? Math.max(320, requestedDuration) : requestedDuration;
 
     timers.current.forEach((timer) => clearTimeout(timer));
     timers.current = [];

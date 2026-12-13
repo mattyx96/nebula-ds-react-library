@@ -264,6 +264,11 @@
   color: var(--nb-background-contrast-primary-500);
 }
 
+.nb-input__clear:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 var(--nb-border-1) var(--nb-clickable-outline-500);
+}
+
 .nb-input__action {
   display: flex;
   align-items: stretch;

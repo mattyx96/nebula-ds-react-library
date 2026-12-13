@@ -46,6 +46,7 @@ export const Switch = (props: SwitchProps) => {
   const isControlled = checked !== undefined;
   const isChecked = isControlled ? checked : internal;
 
+  const switchId = useId();
   const labelId = useId();
   const descId = useId();
 
@@ -59,6 +60,7 @@ export const Switch = (props: SwitchProps) => {
   return (
     <div className={clsxMerge('nb-switch', disabled && 'nb-switch--disabled', className)}>
       <button
+        id={switchId}
         type="button"
         role="switch"
         aria-checked={isChecked}
@@ -68,7 +70,9 @@ export const Switch = (props: SwitchProps) => {
         className={clsxMerge('nb-switch__track', isChecked && 'nb-switch__track--on')}
         onClick={toggle}
       >
-        <span className="nb-switch__state">{isChecked ? onLabel : offLabel}</span>
+        <span className="nb-switch__state" aria-hidden="true">
+          {isChecked ? onLabel : offLabel}
+        </span>
         <span className="nb-switch__thumb" aria-hidden="true">
           <span className="nb-switch__grip"/>
           <span className="nb-switch__grip"/>
@@ -77,9 +81,9 @@ export const Switch = (props: SwitchProps) => {
       </button>
 
       <div className="nb-switch__meta">
-        <Text component="span" variant="header6" id={labelId} className="nb-switch__label">
+        <label htmlFor={switchId} id={labelId} className="nb-text nb-text--header6 nb-switch__label">
           {label}
-        </Text>
+        </label>
         {description && (
           <Text component="span" variant="body4" id={descId} className="nb-switch__description">
             {description}

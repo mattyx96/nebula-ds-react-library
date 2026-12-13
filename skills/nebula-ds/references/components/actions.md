@@ -53,10 +53,12 @@ Sizing wrapper for inline icons (`S`/`M`/`L`); spreads native div props, so
 ```
 
 - `variant` = the type role; `component` = the HTML tag. Independent.
-- **Orbitron**: `display1`, `display2`, `header1`–`header6`, `button`, `caption`
-  (fluid `clamp()` sizing and per-preset optical tracking).
-- **IBM Plex Mono** (Apollo Ceramic default; `Roboto Mono` fallback in `classic`):
-  `body1`–`body5` (all sentences, field values, telemetry readouts).
+- **Michroma** (sci-fi display): `display1`, `display2`, `header1`–`header3`
+  (fluid `clamp()` sizing and optical tracking).
+- **Instrument Sans** (clean UI & prose): `header4`–`header6`, `body1`–`body5`,
+  `button`.
+- **Fragment Mono** (telemetry): `caption`, badges, switch/slider readouts
+  (`classic` preset preserves `Orbitron` + `Roboto Mono`).
 - `text` prop is a string shorthand; `children` wins if both are passed.
 - Never hand-set font-family/size/weight — if a role is missing, the
   library's variants get extended, not your app's CSS.

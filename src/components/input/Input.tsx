@@ -66,8 +66,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
   ) => {
     const generatedId = useId();
     const inputId = id ?? generatedId;
+    const messageId = `${inputId}-message`;
 
     const isInvalid = Boolean(errors && errors.length > 0);
+    const hasMessage = isInvalid || Boolean(helperText);
     const hasClear =
       Boolean(clearable && onClear) &&
       typeof value === 'string' &&
@@ -89,7 +91,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             {labelContent ?? (
               <>
                 {label}
-                {Boolean(isRequired) && <span className="nb-input__required">*</span>}
+                {Boolean(isRequired) && (
+                  <span className="nb-input__required" aria-hidden="true">
+                    *
+                  </span>
+                )}
               </>
             )}
           </label>
@@ -110,6 +116,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                 ref={ref}
                 value={value}
                 aria-invalid={isInvalid || undefined}
+                aria-describedby={hasMessage ? messageId : undefined}
                 className="nb-input__well-field"
                 {...rest}
               />
@@ -120,7 +127,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                   aria-label="Clear input"
                   onClick={onClear}
                 >
-                  <XMarkIcon width={14} height={14}/>
+                  <XMarkIcon width={14} height={14} aria-hidden="true"/>
                 </button>
               )}
             </div>
@@ -132,6 +139,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             value={value}
             aria-invalid={isInvalid || undefined}
+            aria-describedby={hasMessage ? messageId : undefined}
             className={clsxMerge(
               inputVariants({size, variant, rounded}),
               isInvalid && 'nb-input--invalid',
@@ -142,9 +150,15 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         )}
 
         {isInvalid ? (
-          <span className="nb-input__error">{errors?.map((e, i) => <span key={i}>{e}</span>)}</span>
+          <span id={messageId} role="alert" aria-live="polite" className="nb-input__error">
+            {errors?.map((e, i) => <span key={i}>{e}</span>)}
+          </span>
         ) : (
-          Boolean(helperText) && <span className="nb-input__helper">{helperText}</span>
+          Boolean(helperText) && (
+            <span id={messageId} className="nb-input__helper">
+              {helperText}
+            </span>
+          )
         )}
       </div>
     );

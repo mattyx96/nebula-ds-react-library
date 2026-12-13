@@ -97,3 +97,12 @@
 .nb-button--rounded-l {
   border-radius: var(--nb-btn-radius-big) var(--nb-btn-radius) var(--nb-btn-radius) var(--nb-btn-radius-big);
 }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-button,
+  .nb-button--filled,
+  .nb-button--outlined {
+    transition: none;
+  }
+}

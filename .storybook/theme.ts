@@ -3,7 +3,7 @@ import {create} from 'storybook/theming/create';
 /**
  * Storybook UI theme aligned with Nebula 2.0's default **Apollo Ceramic**
  * visual system (warm alabaster surfaces, anodized slate toolbar, burnt
- * apricot primary accent, Orbitron + IBM Plex Mono typography).
+ * apricot primary accent, Michroma + Instrument Sans + Fragment Mono typography).
  */
 export const theme: ReturnType<typeof create> = create({
   base: 'light',
@@ -21,8 +21,8 @@ export const theme: ReturnType<typeof create> = create({
   appBorderRadius: 10,
 
   // Typography
-  fontBase: "'Orbitron', sans-serif",
-  fontCode: "'IBM Plex Mono', monospace",
+  fontBase: "'Instrument Sans', sans-serif",
+  fontCode: "'Fragment Mono', monospace",
 
   // Text colors
   textColor: '#222428',

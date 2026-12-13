@@ -230,3 +230,17 @@
   outline: 0;
   box-shadow: 0 0 0 var(--nb-border-1) var(--nb-clickable-outline-500);
 }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-toast,
+  .nb-toast__close {
+    transition: none;
+  }
+
+  .nb-toast--type-loading .nb-toast__corner,
+  .nb-toast--type-loading .nb-toast__bar,
+  .nb-toast--type-loading .nb-toast__spine {
+    animation: none;
+  }
+}

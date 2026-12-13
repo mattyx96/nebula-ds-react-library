@@ -13,7 +13,7 @@ metadata:
 # Consuming Nebula Design System
 
 Nebula 2.0 is a retro-futuristic React 19 component library: **Apollo Ceramic**
-default aesthetic (`Orbitron` + `IBM Plex Mono`), four switchable style presets
+default aesthetic (`Michroma` + `Instrument Sans` + `Fragment Mono`), four switchable style presets
 (`apollo-ceramic`, `bauhaus-74`, `gemini-orbital`, `classic`), one signature
 orange accent, pages housed in unified sculpted `Panel` hulls, everything
 token-driven. Build application UI with its public components; this skill keeps

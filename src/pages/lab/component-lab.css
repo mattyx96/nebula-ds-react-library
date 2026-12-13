@@ -37,7 +37,7 @@
 
 .nb-lab__eyebrow {
   display: inline-block;
-  color: var(--nb-primary-500);
+  color: var(--nb-primary-accessible, var(--nb-primary-500));
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }

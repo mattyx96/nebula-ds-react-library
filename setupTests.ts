@@ -1,4 +1,6 @@
 import * as matchers from '@testing-library/jest-dom/matchers';
+import * as axeMatchers from 'vitest-axe/matchers';
+import 'vitest-axe/extend-expect';
 import '@testing-library/jest-dom/vitest';
 import {expect} from 'vitest';
 import {TestingLibraryMatchers} from '@testing-library/jest-dom/matchers';
@@ -34,7 +36,9 @@ declare module 'vitest' {
   interface Assertion<T = any>
     extends jest.Matchers<void, T>,
       TestingLibraryMatchers<T, void> {
+    toHaveNoViolations(): void;
   }
 }
 
 expect.extend(matchers);
+expect.extend(axeMatchers);

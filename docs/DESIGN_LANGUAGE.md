@@ -9,10 +9,14 @@
 Nebula is a retro-futuristic system: 1970s space-age optimism, Bauhaus geometry,
 and the structural language of Star Trek's LCARS interface.
 
-- **Typography**: `Orbitron` (500–800) carries display, headers, buttons and
-  captions; `IBM Plex Mono` (default Apollo Ceramic) / `Roboto Mono` (Classic)
-  carries all body copy and field labels. Body text being monospace is
-  deliberate — it reads as a ship's console.
+- **Typography**: In the default **Apollo Ceramic** preset, three deliberate
+  voices separate sci-fi presence from reading clarity: `Michroma` carries big
+  display & section headlines (`display1`–`header3`), `Instrument Sans` carries
+  `header4`–`header6`, `body1`–`body5`, and `button` labels for effortless
+  scanning, and `Fragment Mono` carries telemetry `caption`s, badges, and
+  instrument readouts. Optional presets (`bauhaus-74`, `gemini-orbital`,
+  `classic`) supply their own pairings (`Classic` preserves `Orbitron` +
+  `Roboto Mono`).
 - **Style presets**: Apollo Ceramic ships as the 2.0 default, alongside
   built-in `bauhaus-74`, `gemini-orbital`, and `classic` presets selectable on
   `<ThemeProvider stylePreset={...}>`.
@@ -153,10 +157,11 @@ Invalid     > > >        repeated caps fight each other
 
 ### Typography — `Text` variants
 
-Orbitron: `display1` (72), `display2` (60), `header1-6` (48→18), `button`
-(12/500), `caption` (10/500). Roboto Mono: `body1` (16) … `body5` (12).
+Apollo Ceramic uses `Michroma` for `display1`–`header3`, `Instrument Sans` for
+`header4`–`header6`, `body1`–`body5`, and `button`, and `Fragment Mono` for
+`caption` and telemetry badges (`Classic` preserves `Orbitron` + `Roboto Mono`).
 `component` picks the HTML tag (`h1…h6`, `p`, `span`, `label`) independently of
-`variant`. Headers and labels are Orbitron; sentences are Roboto Mono.
+`variant`.
 
 ### Feedback
 

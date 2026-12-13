@@ -3,8 +3,9 @@
  * Shipped as part of the library CSS bundle (`src/styles/index.css`) without
  * touching the generated token files (`primitives.css`, `themes/*.css`).
  *
- * Default visual system: **Apollo Ceramic** (Orbitron + IBM Plex Mono, warm
- * ceramic neutrals, Braun SK 4 / Apollo flight-deck geometry).
+ * Default visual system: **Apollo Ceramic** (Michroma sci-fi display +
+ * Instrument Sans UI/body + Fragment Mono telemetry, warm ceramic neutrals,
+ * Braun SK 4 / Apollo flight-deck geometry).
  *
  * Optional presets selectable via `<ThemeProvider stylePreset="...">` or the
  * `data-nb-style` attribute:
@@ -22,25 +23,27 @@
 [data-nb-style='apollo-ceramic'],
 [data-nb-theme='light'][data-nb-style='apollo-ceramic'],
 [data-nb-style='apollo-ceramic'] [data-nb-theme='light'] {
-  --nb-font-families-orbitron: 'Orbitron', sans-serif;
-  --nb-font-families-roboto-mono: 'IBM Plex Mono', monospace;
-  --nb-display1: 700 68px/1.08 'Orbitron', sans-serif;
-  --nb-display2: 700 56px/1.1 'Orbitron', sans-serif;
-  --nb-header1: 600 44px/1.15 'Orbitron', sans-serif;
-  --nb-header2: 600 34px/1.18 'Orbitron', sans-serif;
-  --nb-header3: 600 26px/1.22 'Orbitron', sans-serif;
-  --nb-header4: 500 22px/1.25 'Orbitron', sans-serif;
-  --nb-header5: 500 18px/1.3 'Orbitron', sans-serif;
-  --nb-header6: 500 16px/1.35 'Orbitron', sans-serif;
-  --nb-body1: 400 16px/1.55 'IBM Plex Mono', monospace;
-  --nb-body2: 400 14px/1.5 'IBM Plex Mono', monospace;
-  --nb-body3: 400 14px/1.45 'IBM Plex Mono', monospace;
-  --nb-body4: 400 12px/1.4 'IBM Plex Mono', monospace;
-  --nb-body5: 400 12px/1.35 'IBM Plex Mono', monospace;
-  --nb-button: 600 13px/1.2 'Orbitron', sans-serif;
-  --nb-caption: 500 11px/1.3 'Orbitron', sans-serif;
+  --nb-font-families-orbitron: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --nb-font-families-roboto-mono: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --nb-font-families-mono: 'Fragment Mono', monospace;
+  --nb-display1: 400 54px/1.12 'Michroma', sans-serif;
+  --nb-display2: 400 44px/1.14 'Michroma', sans-serif;
+  --nb-header1: 400 34px/1.18 'Michroma', sans-serif;
+  --nb-header2: 400 26px/1.22 'Michroma', sans-serif;
+  --nb-header3: 400 20px/1.26 'Michroma', sans-serif;
+  --nb-header4: 500 20px/1.24 'Instrument Sans', sans-serif;
+  --nb-header5: 500 17px/1.3 'Instrument Sans', sans-serif;
+  --nb-header6: 600 15px/1.35 'Instrument Sans', sans-serif;
+  --nb-body1: 400 16px/1.58 'Instrument Sans', sans-serif;
+  --nb-body2: 400 15px/1.54 'Instrument Sans', sans-serif;
+  --nb-body3: 400 14px/1.5 'Instrument Sans', sans-serif;
+  --nb-body4: 400 13px/1.45 'Instrument Sans', sans-serif;
+  --nb-body5: 400 12px/1.4 'Instrument Sans', sans-serif;
+  --nb-button: 500 13px/1.2 'Instrument Sans', sans-serif;
+  --nb-caption: 400 11px/1.3 'Fragment Mono', monospace;
 
   --nb-primary-500: #e87424;
+  --nb-primary-accessible: #b54d0c;
   --nb-primary-300: #f1b782;
   --nb-secondary-500: #c94a29;
   --nb-secondary-300: #df8b74;
@@ -75,7 +78,7 @@
   --nb-input-color-error: #d9481f;
   --nb-input-background-color-focused: rgb(232 116 36 / 0.12);
   --nb-input-label-text-color-secondary: #55585e;
-  --nb-input-label-text-color-placeholder: #8a8478;
+  --nb-input-label-text-color-placeholder: #706b61;
 
   --nb-button-sm: 36px;
   --nb-button-md: 46px;
@@ -106,8 +109,8 @@
   --nb-paper-border-radius-big: 68px;
 
   --nb-scoop-base-r: 14;
-  --nb-display-tracking: 0.025em;
-  --nb-heading-tracking: 0.02em;
+  --nb-display-tracking: -0.01em;
+  --nb-heading-tracking: -0.005em;
 }
 
 :root[data-nb-theme='dark'],
@@ -135,6 +138,7 @@
   --nb-button-text-color-primary: #141517;
   --nb-clickable-outline-500: #f1efe9;
   --nb-primary-500: #f0883e;
+  --nb-primary-accessible: #f0883e;
   --nb-primary-300: #f0883e;
   --nb-secondary-300: #e25a3b;
 
@@ -142,12 +146,27 @@
   --nb-input-color-error: #ff7a4d;
   --nb-input-background-color-focused: rgb(240 136 62 / 0.16);
   --nb-input-label-text-color-secondary: #a8aeb8;
-  --nb-input-label-text-color-placeholder: #828996;
+  --nb-input-label-text-color-placeholder: #8c93a1;
 }
 
 :root .nb-button,
 [data-nb-style='apollo-ceramic'] .nb-button {
-  letter-spacing: 0.04em;
+  letter-spacing: 0.01em;
+}
+
+:root .nb-text--caption,
+[data-nb-style='apollo-ceramic'] .nb-text--caption,
+:root .nb-panel__badge,
+[data-nb-style='apollo-ceramic'] .nb-panel__badge,
+:root .nb-switch__state,
+[data-nb-style='apollo-ceramic'] .nb-switch__state,
+:root .nb-slider__readout,
+[data-nb-style='apollo-ceramic'] .nb-slider__readout,
+:root .nb-slider__stop,
+[data-nb-style='apollo-ceramic'] .nb-slider__stop {
+  font-family: var(--nb-font-families-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.07em;
 }
 
 /* ============================================================================
@@ -202,14 +221,14 @@
   --nb-button-background-secondary: #b83318;
   --nb-button-background-pressed: #ded9cd;
   --nb-button-text-color-default: #151514;
-  --nb-button-text-color-primary: #ffffff;
+  --nb-button-text-color-primary: #141517;
   --nb-clickable-outline-500: #1f567d;
 
   --nb-input-color-focused: #1f567d;
   --nb-input-color-error: #c8331c;
   --nb-input-background-color-focused: rgb(31 86 125 / 0.1);
   --nb-input-label-text-color-secondary: #4c4b47;
-  --nb-input-label-text-color-placeholder: #7c7870;
+  --nb-input-label-text-color-placeholder: #6e6a62;
 
   --nb-button-sm: 36px;
   --nb-button-md: 46px;
@@ -274,7 +293,7 @@
   --nb-input-color-error: #ff7057;
   --nb-input-background-color-focused: rgb(110 176 222 / 0.14);
   --nb-input-label-text-color-secondary: #b2afa6;
-  --nb-input-label-text-color-placeholder: #8a877f;
+  --nb-input-label-text-color-placeholder: #939087;
 }
 
 [data-nb-style='bauhaus-74'] .nb-button {
@@ -347,7 +366,7 @@
   --nb-input-color-error: #d14836;
   --nb-input-background-color-focused: rgb(30 132 127 / 0.11);
   --nb-input-label-text-color-secondary: #4c5c69;
-  --nb-input-label-text-color-placeholder: #7a8d9b;
+  --nb-input-label-text-color-placeholder: #5d6f7d;
 
   --nb-button-sm: 36px;
   --nb-button-md: 46px;
@@ -412,7 +431,7 @@
   --nb-input-color-error: #ff7362;
   --nb-input-background-color-focused: rgb(59 196 181 / 0.14);
   --nb-input-label-text-color-secondary: #9eb3c7;
-  --nb-input-label-text-color-placeholder: #72889e;
+  --nb-input-label-text-color-placeholder: #889fb5;
 }
 
 [data-nb-style='gemini-orbital'] .nb-button {
@@ -485,7 +504,7 @@
   --nb-input-color-error: #ff6700;
   --nb-input-background-color-focused: rgb(230 135 62 / 0.4);
   --nb-input-label-text-color-secondary: #575757;
-  --nb-input-label-text-color-placeholder: #b0aea7;
+  --nb-input-label-text-color-placeholder: #605f59;
 
   --nb-button-sm: 43px;
   --nb-button-md: 59px;
@@ -528,7 +547,7 @@
   --nb-background-accent-200: #898989;
   --nb-background-accent-500: #575757;
   --nb-background-contrast-primary-50: #3e3e3d;
-  --nb-background-contrast-primary-200: #898989;
+  --nb-background-contrast-primary-200: #d2d2c9;
   --nb-background-contrast-primary-500: #e9e9e1;
   --nb-background-contrast-secondary: #ffffff;
 
@@ -549,8 +568,8 @@
   --nb-input-color-focused: #e6873e;
   --nb-input-color-error: #ff6700;
   --nb-input-background-color-focused: rgb(230 135 62 / 0.4);
-  --nb-input-label-text-color-secondary: #898989;
-  --nb-input-label-text-color-placeholder: #575757;
+  --nb-input-label-text-color-secondary: #d2d2c9;
+  --nb-input-label-text-color-placeholder: #cecec5;
 }
 
 [data-nb-style='classic'] .nb-button {

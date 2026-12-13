@@ -73,3 +73,11 @@
 .nb-segmented__option--active {
   color: var(--nb-button-text-color-primary);
 }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-segmented__pill,
+  .nb-segmented__option {
+    transition: none;
+  }
+}

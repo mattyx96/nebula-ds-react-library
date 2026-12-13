@@ -136,7 +136,7 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
                 Alabaster &amp; Anodized Slate
               </Text>
               <Text component="p" variant="body3">
-                Orbitron + IBM Plex Mono · 36 / 46 / 56px ergonomic controls · #F4F2EC light /
+                Michroma + Instrument Sans + Fragment Mono · 36 / 46 / 56px ergonomic controls · #F4F2EC light /
                 #1B1D20 dark · matched optical IconButton compensation.
               </Text>
               <div className="nb-blog__swatches" aria-label="Apollo Ceramic palette">
