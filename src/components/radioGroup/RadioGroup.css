@@ -135,5 +135,5 @@
 .nb-radio--size-l {
   width: var(--nb-input-lg);
   height: var(--nb-input-lg);
-  padding: 4px;
+  padding: var(--nb-1);
 }

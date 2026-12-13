@@ -173,7 +173,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A multi-section profile & preferences editor housed in a sculpted `Panel` with a live dirty-state badge (`SYNCED` / `UNSAVED` / `SAVED`) and half-pill `footerActions` (`Reset` + `Save changes`). Groups `Operator Profile` (`Input`, `Select variant="standard"`) and `Interface & Alerts` (`SegmentedControl`, `Switch`) into nested flat `Panel` (`surface="default"`) cards with paired `Flash` and `Toast` feedback.',
+          'A multi-section profile & preferences editor housed in a sculpted `Panel` with half-pill `footerActions` (`Reset` + `Save changes`). Groups `Operator Profile` (`Input`, `Select variant="standard"`) and `Interface & Alerts` (`SegmentedControl`, `Switch`) into nested flat `Panel` (`surface="default"`) cards with paired `Flash` and `Toast` feedback.',
       },
     },
   },

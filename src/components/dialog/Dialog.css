@@ -38,7 +38,7 @@
   background: radial-gradient(
     ellipse at 50% 46%,
     color-mix(in oklab, var(--nb-background-primary) 76%, transparent) 0%,
-    color-mix(in oklab, var(--nb-background-primary) 54%, #000000 36%) 100%
+    color-mix(in oklab, var(--nb-background-primary) 54%, var(--nb-black) 36%) 100%
   );
 }
 

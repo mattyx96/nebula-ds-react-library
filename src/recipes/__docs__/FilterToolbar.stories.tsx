@@ -168,7 +168,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A sculpted search + filter console for a list. Houses a flat filter `Panel` (`surface="default"`) inside a sculpted `Panel` hull, combining an LCARS stacked `clearable` `Input`, a `Select` (`variant="standard"`), and a `SegmentedControl` status filter — with a live result count badge and a top-right `Reset` button docked into `headerActions`.',
+          'A sculpted search + filter console for a list. Houses a flat filter `Panel` (`surface="default"`) inside a sculpted `Panel` hull, combining an LCARS stacked `clearable` `Input`, a `Select` (`variant="standard"`), and a `SegmentedControl` status filter — with a top-right `Reset` button docked into `headerActions`.',
       },
     },
   },

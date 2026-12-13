@@ -27,7 +27,7 @@ const meta = {
         component: [
           'The **unified container** of Nebula 2.0 (replacing legacy `FramePanel`, `FrameConnector`, and separate card wrappers).',
           '- **Flat hierarchy mode (zero-overhead CSS fast-path)**: pass `surface` (`default | subtle | elevated`) and `outline` (`50 | 200 | 500 | 700`) for clean, uniform-radius nested module cards.',
-          '- **Sculpted SVG hull mode (auto-engaged)**: pass any carved bay or hull prop (`headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`, `badge`, `titlePlacement`, `accentBorder`, `cornerRadius`) or `scooped` to carve continuous negative-space coves around titles and action bays — all sharing a single compass radius.',
+          '- **Sculpted SVG hull mode (auto-engaged)**: pass any carved bay or hull prop (`headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`, `titlePlacement`, `accentBorder`, `cornerRadius`, `bayOutset`) or `scooped` to carve continuous negative-space coves around titles and action bays — all sharing a single compass radius.',
           'Pair sculpted panels with `PanelActionGroup` for automatic three-dots overflow menus on compact widths and guaranteed LCARS pill / half-pill horizontal button stacking. Rule of thumb: scoop the outer shell/console, keep nested `Panel` cards flat (`surface="default"`).',
         ].join('\n\n'),
       },
@@ -58,6 +58,10 @@ const meta = {
     dockGap: {
       control: {type: 'range', min: 6, max: 20, step: 1},
     },
+    bayOutset: {
+      control: {type: 'range', min: 0, max: 16, step: 2},
+    },
+    collapseSideActions: {control: 'boolean'},
     accentBorder: {control: 'boolean'},
     scooped: {control: 'boolean'},
     children: {control: false},
@@ -77,6 +81,7 @@ const meta = {
     accentBorder: false,
     dockGap: 12,
     bayOutset: 0,
+    collapseSideActions: true,
     children: null,
   },
 } satisfies Meta<typeof Panel>;
