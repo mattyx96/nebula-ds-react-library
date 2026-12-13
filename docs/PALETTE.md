@@ -35,7 +35,7 @@ These swap per theme; **this is what app code should use.**
 | `--nb-button-background-primary` | `#E6873E` | `#E6873E` | `filled` button background |
 | `--nb-button-background-pressed` | `#d0cac4` | `#898989` | Active/pressed fill |
 | `--nb-button-text-color-default` | `#3E3E3D` | `#E9E9E1` | Non-filled button text |
-| `--nb-frame-background-primary` | `#DEDED3` | `#575757` | FrameConnector node fill |
+| `--nb-frame-background-primary` | `#DEDED3` | `#575757` | Structural accent surface |
 | `--nb-paper-background-primary` | `#DEDED3` | `#575757` | Panel surface |
 | `--nb-paper-border-*` | per `outline` | per `outline` | Panel borders (`50|200|500|700` strength) |
 | `--nb-input-border-default` | `2px solid #b0aea7` | `2px solid #575757` | Resting input ring |

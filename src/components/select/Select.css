@@ -30,6 +30,7 @@
 
 .nb-select__value {
   flex: 1;
+  text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -76,7 +77,7 @@
 
   font-family: var(--nb-font-families-orbitron);
 
-  background-color: var(--nb-background-secondary-default);
+  background-color: var(--nb-paper-background-primary);
   border: var(--nb-border-1) solid var(--nb-background-accent-500);
   border-radius: var(--nb-border-radius-default);
 }
@@ -158,18 +159,18 @@
   color: var(--nb-button-background-primary);
 }
 
-/* ---- Sizes (items scale with the trigger size) ---- */
+/* ---- Sizes (items scale with the trigger size; keep >= 12px for readability) ---- */
 .nb-select--size-s .nb-select__item {
   padding: var(--nb-2) var(--nb-3);
-  font-size: var(--nb-font-size-1);
+  font-size: var(--nb-font-size-2);
 }
 
 .nb-select--size-m .nb-select__item {
   padding: var(--nb-3) var(--nb-4);
-  font-size: var(--nb-font-size-2);
+  font-size: var(--nb-font-size-3);
 }
 
 .nb-select--size-l .nb-select__item {
   padding: var(--nb-4) var(--nb-5);
-  font-size: var(--nb-font-size-3);
+  font-size: var(--nb-font-size-4);
 }

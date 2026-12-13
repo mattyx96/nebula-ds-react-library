@@ -1,0 +1,59 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting started/Migration (v0.3 → 2.0)"/>
+
+# Migration Guide (v0.3 → v2.0)
+
+Nebula 2.0 is a major visual and architectural upgrade. Updating `nebula-ds-react-library` brings **Apollo Ceramic** as the default visual system, unified sculpted + flat `Panel` containers, frosted modals, orbital LCARS toasts, tactile hardware controls (`Switch`, `SegmentedControl`, `Slider`), and repaired fluid typography directly to consuming apps.
+
+## 1. Visual Default & Style Presets (`ThemeProvider`)
+
+- **Apollo Ceramic** is now the default preset (`Michroma` sci-fi display + `Instrument Sans` UI/body + `Fragment Mono` telemetry, warm alabaster `#F4F2EC` light / deep anodized slate `#1B1D20` dark, ergonomic `36 / 46 / 56px` controls).
+- Built-in presets selectable via `<ThemeProvider stylePreset="...">` or `useTheme().setStylePreset(...)`:
+  - `'apollo-ceramic'` *(default)*
+  - `'bauhaus-74'` (`Space Grotesk` + `Space Mono`)
+  - `'gemini-orbital'` (`Exo 2` + `Space Mono`)
+  - `'classic'` *(v0.3 bone & charcoal tokens, preserved for phased migrations)*
+
+```tsx
+// Opt into the v0.3 bone palette during a phased migration:
+<ThemeProvider theme="light" stylePreset="classic" target="document">
+  {children}
+</ThemeProvider>
+```
+
+## 2. Breaking Removal: `FramePanel` & `FrameConnector` → Unified `Panel`
+
+| v0.3 `FramePanel` prop | v2.0 `Panel` prop | Notes |
+| --- | --- | --- |
+| `title` / `renderTitle` | `title` (+ `titlePlacement`) | Defaults to `'outside'` (centered with `headerActions`); pass `'inside'` for raised roof |
+| `renderHeader` | `headerActions` | Docked top-right on the same row as `title` |
+| `renderSide` | `leftSideActions` / `rightSideActions` (+ `collapseSideActions`) | Independent flanks; below `sm` (`< 768px`), side actions fold into the header three-dots menu (`collapseSideActions` defaults to `true`) |
+| `inverse` | *(removed)* | Place actions directly on `rightSideActions` / `footerAlign="left"` |
+| `renderFooter` | `footerActions` (+ `footerAlign`) | Bottom-right by default |
+| *(none)* | `bayOutset` / `cornerRadius` / `dockGap` | `bayOutset` (`0` flush default) steps docked bays outward; uniform compass corners |
+
+Pair bays with `<PanelActionGroup items={...} />` for automatic responsive three-dots overflow menus and compliant horizontal pill / half-pill button stacking. Plain `<Panel surface="default" outline="200">` cards without bays render as zero-overhead flat CSS hierarchy modules.
+
+## 3. Breaking Simplifications: `Panel`, `Menu`, and `rounded`
+
+- **`Panel`** (and `Menu` dropdowns): Removed oversized bottom-left `round` variants (`lg`, `xs`, `no`). `Panel` now uses uniform corners and adds `surface?: 'default' | 'subtle' | 'elevated'` (with default `outline="200"`) for clean nested background hierarchy.
+- **`rounded` vocabulary**: Removed `RTop`, `RBottom`, `LTop`, and `LBottom` across controls (streamlined to `'Default' | 'R' | 'L'`), and removed `rounded` from `Checkbox` (chamfered molded square) and `RadioGroup` (true molded circle).
+- **`Button` & `IconButton` `menu` prop + inset rings**: Pass `menu={{ items, onSelect, ... }}` directly to turn any Button or IconButton into a portalled responsive dropdown / mobile-sheet trigger. Button rings now render as `inset` box-shadows so perceived dimensions align pixel-flush inside sculpted `Panel` bays.
+
+## 4. Upgraded Components
+
+- **`Dialog`**: Sculpted `Panel` hull over a center-luminous frosted backdrop (`blur(22px)`). Pass modal action rows to `footerActions` and optionally set `titlePlacement` and `accentBorder`.
+- **`Toast`**: Two-segment LCARS orbital countdown capsule + genuine Nebula `<IconButton size="M" rounded="R" />`. Existing `ToastProvider` / `useToast` APIs are unchanged.
+- **`Input`**: Adds optional `action` (renders a `rounded="L"` well paired with `<Button rounded="R" />`) and `clearable` + `onClear`.
+- **`Horizon`**: Defaults to `mode="orbital"`; pass `mode="classic"` for v0.3 straight stripes (also supports `'solar'` and `'telemetry'`).
+
+## 5. Horizontal Button Stacking Rule
+
+Adjacent buttons in a horizontal row must form either a **full pill** (`< - - - >`: `L`, `Default`…, `R`) or a **half-pill** (`- - - >` / `< - - -`). Inner buttons stay `Default`; never point a heavy rounded cap inward into a sibling (`> - -`, `- > -`, or `> > >`).
+
+## Accessibility Improvements (WCAG 2.1 / 2.2 AA)
+
+- **Contrast across all 4 presets**: Fixed `classic` dark placeholders & muted text, updated `bauhaus-74` light `filled` button ink to `#141517` (`4.98:1`), and raised all preset placeholder tokens above `4.5:1`.
+- **Keyboard & ARIA**: Added roving `tabIndex` + arrow/Home/End navigation to `SegmentedControl`, `aria-describedby` + `role="alert"` to `Input`, and `<label htmlFor>` association to `Switch`.
+- **Reduced motion & automated checks**: `FlashProvider`, `Toast`, `Switch`, `SegmentedControl`, `Button`, and `Horizon` honor `prefers-reduced-motion: reduce`; verified by `@storybook/addon-a11y` and `vitest-axe`.

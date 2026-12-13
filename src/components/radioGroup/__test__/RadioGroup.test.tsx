@@ -59,13 +59,13 @@ describe('RadioGroup', () => {
     expect(onValueChange).not.toHaveBeenCalled();
   });
 
-  it('applies size and rounded classes to the controls', () => {
+  it('applies size classes to the controls', () => {
     const {container} = render(
-      <RadioGroup label="Fruits" items={items} size="L" rounded="R"/>
+      <RadioGroup label="Fruits" items={items} size="L"/>
     );
 
     const control = container.querySelector('.nb-radio__control');
-    expect(control).toHaveClass(clsxMerge(radioItemVariants({size: 'L', rounded: 'R'})));
+    expect(control).toHaveClass(clsxMerge(radioItemVariants({size: 'L'})));
   });
 
   it('renders a horizontal layout', () => {

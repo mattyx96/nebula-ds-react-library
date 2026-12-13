@@ -1,11 +1,44 @@
 import React, {type ComponentPropsWithRef} from 'react';
+import {ChevronDownIcon} from '@heroicons/react/24/solid';
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import {Icon} from '../icon/Icon.tsx';
+import {Menu, type MenuProps} from '../menu/Menu.tsx';
 import {buttonVariants} from '../../variants';
-import {ButtonVariants} from "../../variants/button";
+import {ButtonVariants} from '../../variants/button';
 import './Button.css';
 
 type ButtonElementProps = ComponentPropsWithRef<'button'>;
+
+/**
+ * Menu configuration accepted by `<Button menu={...} />` and
+ * `<IconButton menu={...} />` so any Nebula button can act as a responsive
+ * dropdown/sheet menu trigger while retaining every Button variant, size,
+ * rounded corner, icon, and disabled state.
+ */
+export type ButtonMenuConfig = Pick<
+  MenuProps,
+  | 'items'
+  | 'onSelect'
+  | 'onOpenChange'
+  | 'open'
+  | 'defaultOpen'
+  | 'closeOnSelect'
+  | 'align'
+  | 'positioning'
+  | 'outline'
+  | 'mode'
+  | 'breakpoint'
+  | 'title'
+  | 'description'
+  | 'ariaLabel'
+  | 'typeahead'
+  | 'loopFocus'
+  | 'contentClassName'
+  | 'itemClassName'
+> & {
+  /** Custom indicator icon (defaults to a chevron; pass `null` to hide). */
+  indicator?: React.ReactNode | null;
+};
 
 interface ButtonPropsBase
   extends ButtonElementProps,
@@ -23,6 +56,12 @@ export interface ButtonWithTextProps extends ButtonPropsBase {
    * (order: `leftIcon`, `text`, `children`, `rightIcon`).
    */
   text?: string;
+  /**
+   * Turns this button into a responsive `Menu` trigger (dropdown on desktop,
+   * bottom `Sheet` on mobile) while keeping all Button variants, sizes, and
+   * rounded corners.
+   */
+  menu?: ButtonMenuConfig;
 }
 
 export type ButtonProps = ButtonWithTextProps;
@@ -35,12 +74,47 @@ export type ButtonProps = ButtonWithTextProps;
  * secondary actions and groups; `outlined` for tertiary emphasis; `text`
  * for inline/quiet actions.
  *
- * Renders a native `<button type="button">` — pass `type="submit"` inside
- * forms (the spread of native props comes after, so it overrides the
- * default). For links, wrap the button in `<a>`; there is no `href` prop.
+ * Pass `menu={{ items, onSelect }}` to turn any Button variant into a full
+ * responsive dropdown/sheet menu trigger.
  */
 export const Button = (props: ButtonProps) => {
-  const {leftIcon, rightIcon, text, children, className, size, variant, rounded, ...rest} = props;
+  const {
+    leftIcon,
+    rightIcon,
+    text,
+    children,
+    menu,
+    className,
+    size,
+    variant,
+    rounded,
+    disabled,
+    ...rest
+  } = props;
+
+  if (menu) {
+    const {indicator, ...menuRest} = menu;
+    const resolvedIndicator =
+      indicator === null
+        ? undefined
+        : indicator ?? <ChevronDownIcon width={16} height={16}/>;
+
+    return (
+      <Menu
+        {...menuRest}
+        size={size ?? undefined}
+        variant={variant ?? undefined}
+        rounded={rounded ?? undefined}
+        disabled={disabled}
+        leftIcon={leftIcon}
+        rightIcon={rightIcon}
+        text={text}
+        trigger={children}
+        indicator={resolvedIndicator}
+        triggerClassName={className}
+      />
+    );
+  }
 
   return (
     <button
@@ -53,6 +127,7 @@ export const Button = (props: ButtonProps) => {
         className
       )}
       type="button"
+      disabled={disabled}
       {...rest}
     >
       {Boolean(leftIcon) && <Icon size={size}>{leftIcon}</Icon>}
@@ -61,4 +136,4 @@ export const Button = (props: ButtonProps) => {
       {Boolean(rightIcon) && <Icon size={size}>{rightIcon}</Icon>}
     </button>
   );
-}
+};

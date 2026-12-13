@@ -7,15 +7,17 @@ description: >-
   composition, styling, themes or feedback in an app that uses it. Not a
   guide to maintaining the library itself.
 metadata:
-  source-revision: "post-0.3.0 (feat/consumer-feedback)"
+  source-revision: "2.0.0 (feat/nebula-2.0-restyling)"
 ---
 
 # Consuming Nebula Design System
 
-Nebula is a retro-futuristic React component library: Orbitron + Roboto Mono,
-one signature orange, pages drawn as LCARS frames, everything token-driven.
-Build application UI with its public components; this skill keeps the system
-intact while you compose them.
+Nebula 2.0 is a retro-futuristic React 19 component library: **Apollo Ceramic**
+default aesthetic (`Michroma` + `Instrument Sans` + `Fragment Mono`), four switchable style presets
+(`apollo-ceramic`, `bauhaus-74`, `gemini-orbital`, `classic`), one signature
+orange accent, pages housed in unified sculpted `Panel` hulls, everything
+token-driven. Build application UI with its public components; this skill keeps
+the system intact while you compose them.
 
 ## How to work with Nebula
 
@@ -37,17 +39,27 @@ intact while you compose them.
   Semantic tokens before raw primitives.
 - **One `filled` button per view or panel.** Secondary actions are
   `standard` (the group default), tertiary emphasis is `outlined`, inline
-  actions are `text`.
+  actions are `text`. Pass `variant="standard"` on `Select` inside forms and
+  toolbars so dropdown triggers do not compete with the primary submit button.
+- **Horizontal button stacking is pill or half-pill only.** Adjacent buttons in
+  a row must form a full pill (`< - - >`: `L`, `Default`…, `R`) or a half-pill
+  (`- - >` / `< - -`) using `rounded="Default" | "R" | "L"`. Never place an
+  inward-pointing cap (`> - -`, `- > -`, `> > >`). `PanelActionGroup` enforces
+  this automatically.
 - **Prefer existing components to lookalikes.** The app owns page layout and
   content; components own their anatomy. Customize through public props
-  (`variant`, `size`, `rounded`, `outline`, `round`, `className`), never by
-  targeting `nb-*` classes in app CSS.
-- **Structure is composed, never drawn**: page → `FramePanel`, card →
-  `Panel`, connector → `FrameConnector`, decorative band → `Horizon`.
+  (`variant`, `size`, `rounded`, `surface`, `outline`, `menu`, `className`),
+  never by targeting `nb-*` classes in app CSS.
+- **Structure is composed, never drawn**: page/workspace/console → sculpted
+  `Panel` + `PanelActionGroup` (`FramePanel` and `FrameConnector` were
+  removed in 2.0), nested hierarchy card → flat `Panel` (`surface="default |
+  subtle | elevated"`, no bay props; never nest sculpted hulls), decorative
+  band → `Horizon`.
 - **Provider order is fixed**: `ThemeProvider > FlashProvider > ToastProvider
-  > content`. `useFlash` throws outside its provider on purpose.
+  > content`. Whole-page apps must pass `target="document"` on `ThemeProvider`.
+  `useFlash` throws outside its provider on purpose.
 - **Feedback travels in pairs**: `flash('error'|'success')` for the blink,
-  `toast.error/success({ title, description })` for the message.
+  `toast.error/success({ title, description })` for the LCARS Elbow message.
 - **Icons** come from `@heroicons/react` (peer dep) through `leftIcon`/
   `rightIcon`, `icon`, or the `Icon` wrapper; an `IconButton` always needs
   `aria-label`.
@@ -61,14 +73,14 @@ Paths are relative to this skill folder.
 | Task | Read |
 | --- | --- |
 | Create or restyle UI; judge visual consistency | [Design language](references/design-language.md) |
-| Assemble screens, forms, frames, feedback | [Composition](references/composition.md) |
-| Install/integrate CSS; change themes or tokens | [Theming](references/theming.md) |
+| Assemble screens, workspaces, forms, feedback | [Composition](references/composition.md) |
+| Install/integrate CSS; themes, style presets, tokens | [Theming](references/theming.md) |
 | Labels, focus, overlays, icon buttons, a11y | [Accessibility](references/accessibility.md) |
 | Choose/configure a component or check its API | [Component index](references/components/index.md) |
-| Buttons, icons, typography | [Actions & display](references/components/actions.md) |
-| Fields, selection, validation patterns | [Forms](references/components/forms.md) |
-| Menu/Sheet/Dialog + toast/flash wiring | [Overlays & feedback](references/components/overlays.md) |
-| FramePanel slots, Panel cards, connectors | [Frame & layout](references/components/frame-layout.md) |
+| Buttons, button menus, icons, typography | [Actions & display](references/components/actions.md) |
+| Inputs, selects, switches, segmented rail, slider | [Forms](references/components/forms.md) |
+| Menu/Sheet/Dialog (`footerActions`) + toast/flash | [Overlays & feedback](references/components/overlays.md) |
+| `Panel` (flat & sculpted), `PanelActionGroup`, `Horizon` | [Frame & layout](references/components/frame-layout.md) |
 
 Upstream authority when in doubt: the repo's
 [`docs/DESIGN_LANGUAGE.md`](../../docs/DESIGN_LANGUAGE.md) owns visual

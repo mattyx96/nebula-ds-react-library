@@ -1,4 +1,4 @@
-/* Nebula Checkbox — powered by @zag-js/checkbox, styled with Nebula tokens. */
+/* Nebula Checkbox — powered by @zag-js/checkbox, molded ceramic hardware style. */
 
 .nb-checkbox__root {
   display: inline-flex;
@@ -13,19 +13,36 @@
   cursor: not-allowed;
 }
 
-/* ---- Control (the box) ---- */
+/* ---- Control (recessed outer bezel) ---- */
 .nb-checkbox {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-
+  padding: 2px;
   flex-shrink: 0;
 
-  background-color: transparent;
+  background-color: var(--nb-background-secondary-default);
   border: var(--nb-border-1) solid var(--nb-background-accent-500);
   border-radius: var(--nb-checkbox-border-radius-xs-default);
 
-  transition: background-color 120ms ease, box-shadow 120ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 140ms ease;
+}
+
+.nb-checkbox__cap {
+  width: 100%;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--nb-paper-background-primary);
+  border-radius: var(--nb-checkbox-cap-radius, var(--nb-border-radius-10));
+
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.nb-checkbox__root:hover:not([data-disabled]) .nb-checkbox {
+  border-color: var(--nb-background-contrast-primary-500);
 }
 
 .nb-checkbox[data-focus-visible] {
@@ -39,6 +56,15 @@
   border-color: var(--nb-primary-500);
 }
 
+.nb-checkbox[data-state='checked'] .nb-checkbox__cap,
+.nb-checkbox[data-state='indeterminate'] .nb-checkbox__cap {
+  background-color: var(--nb-primary-500);
+}
+
+.nb-checkbox[data-invalid] {
+  border-color: var(--nb-input-color-error);
+}
+
 .nb-checkbox__root[data-disabled] .nb-checkbox {
   opacity: var(--nb-button-opacity-disabled);
   cursor: not-allowed;
@@ -48,16 +74,31 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 82%;
+  height: 82%;
   color: var(--nb-button-text-color-primary);
+}
+
+.nb-checkbox__indicator > svg {
+  width: 100%;
+  height: 100%;
 }
 
 /* ---- Label ---- */
 .nb-checkbox__label {
   font-family: var(--nb-font-families-orbitron);
   font-weight: var(--nb-font-weights-orbitron-3);
-  font-size: var(--nb-font-size-2);
-  line-height: var(--nb-line-heights-2);
+  font-size: var(--nb-font-size-3);
+  line-height: var(--nb-line-heights-3);
   color: var(--nb-background-contrast-primary-500);
+}
+
+.nb-checkbox__root:has(.nb-checkbox--size-s) .nb-checkbox__label {
+  font-size: var(--nb-font-size-2);
+}
+
+.nb-checkbox__root:has(.nb-checkbox--size-l) .nb-checkbox__label {
+  font-size: var(--nb-font-size-4);
 }
 
 .nb-checkbox__root[data-disabled] .nb-checkbox__label {
@@ -66,51 +107,22 @@
 
 /* ---- Sizes ---- */
 .nb-checkbox--size-s {
-  width: var(--nb-input-sm);
-  height: var(--nb-input-sm);
-  --nb-checkbox-radius: var(--nb-checkbox-border-radius-xs-default);
-  --nb-checkbox-radius-big: var(--nb-checkbox-border-radius-xs-big);
+  width: 20px;
+  height: 20px;
+  border-radius: var(--nb-border-radius-20);
+  --nb-checkbox-cap-radius: var(--nb-border-radius-10);
 }
 
 .nb-checkbox--size-m {
-  width: var(--nb-input-md);
-  height: var(--nb-input-md);
-  --nb-checkbox-radius: var(--nb-checkbox-border-radius-md-lg-default);
-  --nb-checkbox-radius-big: var(--nb-checkbox-border-radius-md-big);
+  width: 24px;
+  height: 24px;
+  border-radius: var(--nb-border-radius-20);
+  --nb-checkbox-cap-radius: var(--nb-border-radius-10);
 }
 
 .nb-checkbox--size-l {
   width: var(--nb-input-lg);
   height: var(--nb-input-lg);
-  --nb-checkbox-radius: var(--nb-checkbox-border-radius-md-lg-default);
-  --nb-checkbox-radius-big: var(--nb-checkbox-border-radius-lg-big);
-}
-
-/* ---- Rounded corners (LCARS style — one corner fully rounded) ---- */
-.nb-checkbox--rounded-default {
-  border-radius: var(--nb-checkbox-radius);
-}
-
-.nb-checkbox--rounded-r {
-  border-radius: var(--nb-checkbox-radius) var(--nb-checkbox-radius-big) var(--nb-checkbox-radius-big) var(--nb-checkbox-radius);
-}
-
-.nb-checkbox--rounded-l {
-  border-radius: var(--nb-checkbox-radius-big) var(--nb-checkbox-radius) var(--nb-checkbox-radius) var(--nb-checkbox-radius-big);
-}
-
-.nb-checkbox--rounded-rtop {
-  border-radius: var(--nb-checkbox-radius) var(--nb-checkbox-radius-big) var(--nb-checkbox-radius) var(--nb-checkbox-radius);
-}
-
-.nb-checkbox--rounded-rbottom {
-  border-radius: var(--nb-checkbox-radius) var(--nb-checkbox-radius) var(--nb-checkbox-radius-big) var(--nb-checkbox-radius);
-}
-
-.nb-checkbox--rounded-ltop {
-  border-radius: var(--nb-checkbox-radius-big) var(--nb-checkbox-radius) var(--nb-checkbox-radius) var(--nb-checkbox-radius);
-}
-
-.nb-checkbox--rounded-lbottom {
-  border-radius: var(--nb-checkbox-radius) var(--nb-checkbox-radius) var(--nb-checkbox-radius) var(--nb-checkbox-radius-big);
+  border-radius: var(--nb-border-radius-50);
+  --nb-checkbox-cap-radius: var(--nb-border-radius-20);
 }

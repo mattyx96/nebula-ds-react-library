@@ -2,16 +2,15 @@ import {useState} from 'react';
 import {
   Button,
   FlashProvider,
-  FramePanel,
-  IconButton,
   Input,
-  Menu,
   Panel,
+  PanelActionGroup,
+  SegmentedControl,
   Select,
+  Switch,
   Text,
   ThemeProvider,
   ToastProvider,
-  useBreakpoint,
   useFlash,
   useTheme,
   useToast,
@@ -22,135 +21,22 @@ import {
   ChevronDownIcon,
   Cog6ToothIcon,
   MagnifyingGlassIcon,
-  PencilIcon,
   QuestionMarkCircleIcon,
-  ExclamationTriangleIcon,
 } from '@heroicons/react/24/solid';
 
-type ActionSize = 'M' | 'S';
-
-/** Header actions: theme toggle, notifications, and an overflow menu. */
-const AppShellHeader = ({size}: {size: ActionSize}) => {
-  const {theme, setTheme} = useTheme();
-  const toast = useToast();
-
-  return (
-    <>
-      <Button
-        variant="standard"
-        size={size}
-        text={theme === 'light' ? 'Dark' : 'Light'}
-        onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-      />
-      <IconButton
-        variant="standard"
-        size={size}
-        icon={<BellIcon width={16} height={16}/>}
-        aria-label="Notifications"
-        onClick={() => toast.info({title: 'No new hails', description: 'The channel is quiet.'})}
-      />
-      <Menu
-        variant="outlined"
-        size={size}
-        text="Actions"
-        indicator={<ChevronDownIcon width={16} height={16}/>}
-        items={[
-          {value: 'edit', text: 'Edit ship', leftIcon: <PencilIcon width={16} height={16}/>},
-          {value: 'report', text: 'Generate report'},
-          {value: 'sep-1', separator: true},
-          {value: 'alert', text: 'Red alert', leftIcon: <ExclamationTriangleIcon width={16} height={16}/>},
-        ]}
-        onSelect={(value) => toast.info({title: `Action: ${value}`})}
-      />
-    </>
-  );
-};
-
-/** Side action stack — collapses into a strip above the body on mobile. */
-const AppShellSide = ({size}: {size: ActionSize}) => (
-  <>
-    <IconButton variant="standard" size={size} icon={<MagnifyingGlassIcon width={16} height={16}/>} aria-label="Search"/>
-    <IconButton variant="standard" size={size} icon={<Cog6ToothIcon width={16} height={16}/>} aria-label="Settings"/>
-    <IconButton variant="standard" size={size} icon={<QuestionMarkCircleIcon width={16} height={16}/>} aria-label="Help"/>
-  </>
-);
-
-/** Footer: one standard back action, one filled primary, LCARS-cornered. */
-const AppShellFooter = ({size, onSave}: {size: ActionSize; onSave: () => void}) => (
-  <>
-    <Button variant="standard" size={size} text="Back"/>
-    <Button
-      variant="filled"
-      size={size}
-      rounded="R"
-      text="Save changes"
-      rightIcon={<ArrowRightIcon width={16} height={16}/>}
-      onClick={onSave}
-    />
-  </>
-);
-
-type StatusFormProps = {
-  name: string;
-  onNameChange: (name: string) => void;
-  status: string[];
-  onStatusChange: (status: string[]) => void;
-  submitted: boolean;
-};
-
-/** Body: a Panel card holding the controlled form. State lives in the frame. */
-const StatusForm = (props: StatusFormProps) => {
-  const {name, onNameChange, status, onStatusChange, submitted} = props;
-
-  const nameError =
-    submitted && name.trim().length === 0 ? ['Name is required'] : undefined;
-
-  return (
-    <Panel
-      outline="500"
-      round="lg"
-      className="nb-demo-w-full"
-      renderTitle={<Text component="h6" variant="header6">Ship configuration</Text>}
-    >
-      <div className="nb-recipe-fields">
-        <Input
-          label="Ship name"
-          placeholder="NCC-1701"
-          isRequired
-          value={name}
-          onChange={(event) => onNameChange(event.target.value)}
-          errors={nameError}
-        />
-        <Select
-          label="Status"
-          placeholder="Pick a status"
-          indicator={<ChevronDownIcon width={16} height={16}/>}
-          items={[
-            {label: 'Active', value: 'active'},
-            {label: 'Docked', value: 'docked'},
-            {label: 'Under repair', value: 'repair'},
-          ]}
-          value={status}
-          onValueChange={onStatusChange}
-        />
-        <Text component="p" variant="body3">
-          Feedback pairs Flash (the whole-UI blink) with Toast (the message) —
-          trigger it from the frame footer.
-        </Text>
-      </div>
-    </Panel>
-  );
-};
-
 const AppShell = () => {
-  const breakpoint = useBreakpoint();
-  const actionSize: ActionSize = breakpoint.isDesktop ? 'M' : 'S';
+  const {theme, setTheme} = useTheme();
   const {flash} = useFlash();
   const toast = useToast();
 
   const [name, setName] = useState('USS Enterprise');
   const [status, setStatus] = useState<string[]>(['active']);
+  const [driveMode, setDriveMode] = useState('warp');
+  const [shields, setShields] = useState(true);
   const [submitted, setSubmitted] = useState(false);
+
+  const nameError =
+    submitted && name.trim().length === 0 ? ['Name is required'] : undefined;
 
   const save = () => {
     setSubmitted(true);
@@ -160,39 +46,132 @@ const AppShell = () => {
       return;
     }
     flash('success');
-    toast.success({title: 'Changes saved', description: `${name} is ${status[0] ?? 'active'}.`});
+    toast.success({
+      title: 'Changes saved',
+      description: `${name} (${driveMode.toUpperCase()}) is ${status[0] ?? 'active'}.`,
+    });
   };
 
   return (
-    <FramePanel
-      title="Ship status"
-      renderHeader={<AppShellHeader size={actionSize}/>}
-      renderSide={<AppShellSide size={actionSize}/>}
-      renderFooter={<AppShellFooter size={actionSize} onSave={save}/>}
+    <Panel
+      title="Ship Status"
+      headerActions={
+        <PanelActionGroup
+          items={[
+            {
+              id: 'theme',
+              label: theme === 'light' ? 'Dark' : 'Light',
+              onClick: () => setTheme(theme === 'light' ? 'dark' : 'light'),
+            },
+            {
+              id: 'alerts',
+              label: 'Notifications',
+              icon: <BellIcon/>,
+              iconOnly: true,
+              variant: 'outlined',
+              onClick: () => toast.info({title: 'No new hails', description: 'The channel is quiet.'}),
+            },
+          ]}
+        />
+      }
+      leftSideActions={
+        <PanelActionGroup
+          orientation="vertical"
+          items={[
+            {id: 'search', label: 'Search', icon: <MagnifyingGlassIcon/>, iconOnly: true, variant: 'filled', rounded: 'L'},
+            {id: 'settings', label: 'Settings', icon: <Cog6ToothIcon/>, iconOnly: true, rounded: 'L'},
+            {id: 'help', label: 'Help', icon: <QuestionMarkCircleIcon/>, iconOnly: true, rounded: 'L'},
+          ]}
+        />
+      }
+      footerActions={
+        <div className="nb-panel__bay-row">
+          <Button variant="standard" size="S" text="Back"/>
+          <Button
+            variant="filled"
+            size="S"
+            rounded="R"
+            text="Save changes"
+            rightIcon={<ArrowRightIcon/>}
+            onClick={save}
+          />
+        </div>
+      }
     >
-      <StatusForm
-        name={name}
-        onNameChange={setName}
-        status={status}
-        onStatusChange={setStatus}
-        submitted={submitted}
-      />
-    </FramePanel>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gap: 'var(--nb-5)',
+        }}
+      >
+        <Panel surface="default" outline="200">
+          <Text component="h3" variant="header5">
+            Ship Configuration
+          </Text>
+          <Input
+            label="Ship name"
+            placeholder="NCC-1701"
+            isRequired
+            fullWidth
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            errors={nameError}
+          />
+          <Select
+            label="Operational status"
+            variant="standard"
+            placeholder="Pick a status"
+            indicator={<ChevronDownIcon width={16} height={16}/>}
+            items={[
+              {label: 'Active', value: 'active'},
+              {label: 'Docked', value: 'docked'},
+              {label: 'Under repair', value: 'repair'},
+            ]}
+            value={status}
+            onValueChange={setStatus}
+          />
+        </Panel>
+
+        <Panel surface="default" outline="200">
+          <Text component="h3" variant="header5">
+            Flight Systems
+          </Text>
+          <SegmentedControl
+            label="Propulsion mode"
+            value={driveMode}
+            onValueChange={setDriveMode}
+            options={[
+              {value: 'dock', label: 'Dock'},
+              {value: 'impulse', label: 'Impulse'},
+              {value: 'warp', label: 'Warp'},
+            ]}
+          />
+          <Switch
+            label="Deflector shields"
+            description="Keep primary perimeter active during docking"
+            checked={shields}
+            onCheckedChange={setShields}
+          />
+          <Text component="p" variant="body3">
+            Feedback pairs Flash (the whole-UI blink) with Toast (the orbital LCARS capsule) —
+            trigger it from the footer bay.
+          </Text>
+        </Panel>
+      </div>
+    </Panel>
   );
 };
 
 /**
- * The missing recipe: a complete page inside the LCARS frame.
+ * Complete page recipe inside Nebula 2.0's unified sculpted `Panel`.
  * Demonstrates provider order (ThemeProvider > FlashProvider > ToastProvider),
- * FramePanel slots with real actions, responsive action sizes via
- * useBreakpoint, a Panel card holding a controlled form whose state is
- * lifted to the frame, and the Flash + Toast feedback pair on submit.
- *
- * Repo-internal imports point at `../../index` — in a consuming app every
- * named import here comes from 'nebula-ds-react-library'.
+ * sculpted header/flank/footer bays with `PanelActionGroup`, flat nested
+ * hierarchy `Panel` cards, tactile hardware controls (`SegmentedControl`,
+ * `Switch`), and the Flash + Toast feedback pair on submit.
  */
 export const AppShellExample = () => (
-  <ThemeProvider theme="light">
+  <ThemeProvider theme="light" stylePreset="apollo-ceramic">
     <FlashProvider>
       <ToastProvider placement="bottom-end">
         <AppShell/>

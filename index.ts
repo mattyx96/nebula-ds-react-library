@@ -13,9 +13,10 @@ export * from './src/components/dialog/Dialog.tsx';
 export * from './src/components/input/Input.tsx';
 export * from './src/components/checkbox/Checkbox.tsx';
 export * from './src/components/radioGroup/RadioGroup.tsx';
+export * from './src/components/switch/Switch.tsx';
+export * from './src/components/segmentedControl/SegmentedControl.tsx';
+export * from './src/components/slider/Slider.tsx';
 export * from './src/components/horizon/Horizon.tsx';
-export * from './src/components/frameConnector/FrameConnector.tsx';
-export * from './src/components/framePanel/FramePanel.tsx';
 export * from './src/components/typography/Typography.tsx';
 export * from './src/components/themeProvider/ThemeProvider.tsx';
 export * from './src/components/themeProvider/themeContext.ts';
@@ -25,4 +26,3 @@ export * from './src/components/toast/toastContext.ts';
 export * from './src/components/toast/Toast.tsx';
 export * from './src/variants/toast';
 export {useBreakpoint} from './src/hook/useBreakpoint.ts';
-

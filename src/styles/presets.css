@@ -1,0 +1,577 @@
+/* Nebula Design System — Style Presets (Nebula 2.0)
+ *
+ * Shipped as part of the library CSS bundle (`src/styles/index.css`) without
+ * touching the generated token files (`primitives.css`, `themes/*.css`).
+ *
+ * Default visual system: **Apollo Ceramic** (Michroma sci-fi display +
+ * Instrument Sans UI/body + Fragment Mono telemetry, warm ceramic neutrals,
+ * Braun SK 4 / Apollo flight-deck geometry).
+ *
+ * Optional presets selectable via `<ThemeProvider stylePreset="...">` or the
+ * `data-nb-style` attribute:
+ *   - `apollo-ceramic` (default)
+ *   - `bauhaus-74`
+ *   - `gemini-orbital`
+ *   - `classic` (v0.3 Original Nebula bone & charcoal tokens)
+ */
+
+/* ============================================================================
+ * DEFAULT: APOLLO CERAMIC (Braun SK 4 & Apollo flight-deck ceramic polish)
+ * ========================================================================== */
+:root,
+[data-nb-theme='light'],
+[data-nb-style='apollo-ceramic'],
+[data-nb-theme='light'][data-nb-style='apollo-ceramic'],
+[data-nb-style='apollo-ceramic'] [data-nb-theme='light'] {
+  --nb-font-families-orbitron: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --nb-font-families-roboto-mono: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --nb-font-families-mono: 'Fragment Mono', monospace;
+  --nb-display1: 400 54px/1.12 'Michroma', sans-serif;
+  --nb-display2: 400 44px/1.14 'Michroma', sans-serif;
+  --nb-header1: 400 34px/1.18 'Michroma', sans-serif;
+  --nb-header2: 400 26px/1.22 'Michroma', sans-serif;
+  --nb-header3: 400 20px/1.26 'Michroma', sans-serif;
+  --nb-header4: 500 20px/1.24 'Instrument Sans', sans-serif;
+  --nb-header5: 500 17px/1.3 'Instrument Sans', sans-serif;
+  --nb-header6: 600 15px/1.35 'Instrument Sans', sans-serif;
+  --nb-body1: 400 16px/1.58 'Instrument Sans', sans-serif;
+  --nb-body2: 400 15px/1.54 'Instrument Sans', sans-serif;
+  --nb-body3: 400 14px/1.5 'Instrument Sans', sans-serif;
+  --nb-body4: 400 13px/1.45 'Instrument Sans', sans-serif;
+  --nb-body5: 400 12px/1.4 'Instrument Sans', sans-serif;
+  --nb-button: 500 13px/1.2 'Instrument Sans', sans-serif;
+  --nb-caption: 400 11px/1.3 'Fragment Mono', monospace;
+
+  --nb-primary-500: #e87424;
+  --nb-primary-accessible: #b54d0c;
+  --nb-primary-300: #f1b782;
+  --nb-secondary-500: #c94a29;
+  --nb-secondary-300: #df8b74;
+  --nb-orange-500: #e87424;
+  --nb-red-500: #c94a29;
+  --nb-core-error-1: #d9481f;
+  --nb-core-success-1: #2a8a5b;
+  --nb-shamrock-green-500: #2a8a5b;
+  --nb-bice-blue-500: #245a7c;
+
+  --nb-background-primary: #f4f2ec;
+  --nb-background-secondary-default: #eae6dc;
+  --nb-background-accent-200: #d4cec2;
+  --nb-background-accent-500: #9f988b;
+  --nb-background-contrast-primary-50: #ece9e1;
+  --nb-background-contrast-primary-200: #55585e;
+  --nb-background-contrast-primary-500: #222428;
+  --nb-background-contrast-secondary: #111214;
+
+  --nb-frame-background-primary: #ded8cb;
+  --nb-paper-background-primary: #f8f7f3;
+  --nb-paper-background-pressed: #e2dcd0;
+
+  --nb-button-background-primary: #e87424;
+  --nb-button-background-secondary: #c94a29;
+  --nb-button-background-pressed: #ddd7ca;
+  --nb-button-text-color-default: #222428;
+  --nb-button-text-color-primary: #141517;
+  --nb-clickable-outline-500: #222428;
+
+  --nb-input-color-focused: #e87424;
+  --nb-input-color-error: #d9481f;
+  --nb-input-background-color-focused: rgb(232 116 36 / 0.12);
+  --nb-input-label-text-color-secondary: #55585e;
+  --nb-input-label-text-color-placeholder: #706b61;
+
+  --nb-button-sm: 36px;
+  --nb-button-md: 46px;
+  --nb-button-lg: 56px;
+  --nb-button-spacing-xs-h-default: 14px;
+  --nb-button-spacing-xs-v-default: 6px;
+  --nb-button-spacing-xs-compensation: 11px;
+  --nb-button-spacing-md-h-default: 24px;
+  --nb-button-spacing-md-v-default: 10px;
+  --nb-button-spacing-md-compensation: 19px;
+  --nb-button-spacing-lg-h-default: 32px;
+  --nb-button-spacing-lg-v-default: 14px;
+  --nb-button-spacing-lg-compensation: 29px;
+  --nb-input-spacing-xs-h-default: 12px;
+  --nb-input-spacing-xs-v-default: 6px;
+  --nb-input-spacing-md-h-default: 16px;
+  --nb-input-spacing-md-v-default: 10px;
+  --nb-input-spacing-lg-h-default: 20px;
+  --nb-input-spacing-lg-v-default: 14px;
+
+  --nb-border-radius-default: 10px;
+  --nb-button-border-radius-xs-default: 5px;
+  --nb-button-border-radius-md-lg-default: 6px;
+  --nb-button-border-radius-xs-big: 22px;
+  --nb-button-border-radius-md-big: 32px;
+  --nb-button-border-radius-lg-big: 40px;
+  --nb-paper-border-radius-md: 36px;
+  --nb-paper-border-radius-big: 68px;
+
+  --nb-scoop-base-r: 14;
+  --nb-display-tracking: -0.01em;
+  --nb-heading-tracking: -0.005em;
+}
+
+:root[data-nb-theme='dark'],
+[data-nb-theme='dark'],
+[data-nb-theme='dark'][data-nb-style='apollo-ceramic'],
+[data-nb-theme='dark'] [data-nb-style='apollo-ceramic'],
+[data-nb-style='apollo-ceramic'] [data-nb-theme='dark'] {
+  --nb-background-primary: #1b1d20;
+  --nb-background-secondary-default: #26292e;
+  --nb-background-accent-200: #464b54;
+  --nb-background-accent-500: #666d79;
+  --nb-background-contrast-primary-50: #2b2f35;
+  --nb-background-contrast-primary-200: #a8aeb8;
+  --nb-background-contrast-primary-500: #f1efe9;
+  --nb-background-contrast-secondary: #ffffff;
+
+  --nb-frame-background-primary: #343942;
+  --nb-paper-background-primary: #22252a;
+  --nb-paper-background-pressed: #32363d;
+
+  --nb-button-background-primary: #f0883e;
+  --nb-button-background-secondary: #e25a3b;
+  --nb-button-background-pressed: #393e47;
+  --nb-button-text-color-default: #f1efe9;
+  --nb-button-text-color-primary: #141517;
+  --nb-clickable-outline-500: #f1efe9;
+  --nb-primary-500: #f0883e;
+  --nb-primary-accessible: #f0883e;
+  --nb-primary-300: #f0883e;
+  --nb-secondary-300: #e25a3b;
+
+  --nb-input-color-focused: #f0883e;
+  --nb-input-color-error: #ff7a4d;
+  --nb-input-background-color-focused: rgb(240 136 62 / 0.16);
+  --nb-input-label-text-color-secondary: #a8aeb8;
+  --nb-input-label-text-color-placeholder: #8c93a1;
+}
+
+:root .nb-button,
+[data-nb-style='apollo-ceramic'] .nb-button {
+  letter-spacing: 0.01em;
+}
+
+:root .nb-text--caption,
+[data-nb-style='apollo-ceramic'] .nb-text--caption,
+:root .nb-panel__badge,
+[data-nb-style='apollo-ceramic'] .nb-panel__badge,
+:root .nb-switch__state,
+[data-nb-style='apollo-ceramic'] .nb-switch__state,
+:root .nb-slider__readout,
+[data-nb-style='apollo-ceramic'] .nb-slider__readout,
+:root .nb-slider__stop,
+[data-nb-style='apollo-ceramic'] .nb-slider__stop {
+  font-family: var(--nb-font-families-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.07em;
+}
+
+/* ============================================================================
+ * PRESET: BAUHAUS '74 (1975 NASA GSM / Modernist 70s editorial)
+ * ========================================================================== */
+[data-nb-style='bauhaus-74'],
+[data-nb-theme='light'][data-nb-style='bauhaus-74'],
+[data-nb-style='bauhaus-74'] [data-nb-theme='light'] {
+  --nb-font-families-orbitron: 'Space Grotesk', sans-serif;
+  --nb-font-families-roboto-mono: 'Space Mono', monospace;
+  --nb-display1: 700 72px/1.02 'Space Grotesk', sans-serif;
+  --nb-display2: 700 58px/1.05 'Space Grotesk', sans-serif;
+  --nb-header1: 700 46px/1.1 'Space Grotesk', sans-serif;
+  --nb-header2: 700 34px/1.14 'Space Grotesk', sans-serif;
+  --nb-header3: 600 28px/1.18 'Space Grotesk', sans-serif;
+  --nb-header4: 600 22px/1.22 'Space Grotesk', sans-serif;
+  --nb-header5: 600 19px/1.26 'Space Grotesk', sans-serif;
+  --nb-header6: 600 16px/1.3 'Space Grotesk', sans-serif;
+  --nb-body1: 400 15px/1.6 'Space Mono', monospace;
+  --nb-body2: 400 14px/1.55 'Space Mono', monospace;
+  --nb-body3: 400 13px/1.5 'Space Mono', monospace;
+  --nb-body4: 400 12px/1.45 'Space Mono', monospace;
+  --nb-body5: 400 12px/1.4 'Space Mono', monospace;
+  --nb-button: 600 14px/1.2 'Space Grotesk', sans-serif;
+  --nb-caption: 600 11px/1.3 'Space Grotesk', sans-serif;
+
+  --nb-primary-500: #e85420;
+  --nb-primary-300: #f39b7a;
+  --nb-secondary-500: #b83318;
+  --nb-secondary-300: #dc7e67;
+  --nb-orange-500: #e85420;
+  --nb-red-500: #c8331c;
+  --nb-core-error-1: #c8331c;
+  --nb-core-success-1: #1f7a4d;
+  --nb-shamrock-green-500: #1f7a4d;
+  --nb-bice-blue-500: #1f567d;
+
+  --nb-background-primary: #f7f5f0;
+  --nb-background-secondary-default: #ebe7de;
+  --nb-background-accent-200: #c9c4b8;
+  --nb-background-accent-500: #7c7870;
+  --nb-background-contrast-primary-50: #e4e0d6;
+  --nb-background-contrast-primary-200: #4c4b47;
+  --nb-background-contrast-primary-500: #151514;
+  --nb-background-contrast-secondary: #000000;
+
+  --nb-frame-background-primary: #dbd6ca;
+  --nb-paper-background-primary: #fcfbf8;
+  --nb-paper-background-pressed: #e2ddd1;
+
+  --nb-button-background-primary: #e85420;
+  --nb-button-background-secondary: #b83318;
+  --nb-button-background-pressed: #ded9cd;
+  --nb-button-text-color-default: #151514;
+  --nb-button-text-color-primary: #141517;
+  --nb-clickable-outline-500: #1f567d;
+
+  --nb-input-color-focused: #1f567d;
+  --nb-input-color-error: #c8331c;
+  --nb-input-background-color-focused: rgb(31 86 125 / 0.1);
+  --nb-input-label-text-color-secondary: #4c4b47;
+  --nb-input-label-text-color-placeholder: #6e6a62;
+
+  --nb-button-sm: 36px;
+  --nb-button-md: 46px;
+  --nb-button-lg: 56px;
+  --nb-button-spacing-xs-h-default: 14px;
+  --nb-button-spacing-xs-v-default: 6px;
+  --nb-button-spacing-xs-compensation: 11px;
+  --nb-button-spacing-md-h-default: 22px;
+  --nb-button-spacing-md-v-default: 10px;
+  --nb-button-spacing-md-compensation: 17px;
+  --nb-button-spacing-lg-h-default: 30px;
+  --nb-button-spacing-lg-v-default: 14px;
+  --nb-button-spacing-lg-compensation: 27px;
+  --nb-input-spacing-xs-h-default: 12px;
+  --nb-input-spacing-xs-v-default: 6px;
+  --nb-input-spacing-md-h-default: 16px;
+  --nb-input-spacing-md-v-default: 10px;
+  --nb-input-spacing-lg-h-default: 20px;
+  --nb-input-spacing-lg-v-default: 14px;
+
+  --nb-border-radius-default: 4px;
+  --nb-button-border-radius-xs-default: 3px;
+  --nb-button-border-radius-md-lg-default: 4px;
+  --nb-button-border-radius-xs-big: 24px;
+  --nb-button-border-radius-md-big: 36px;
+  --nb-button-border-radius-lg-big: 46px;
+  --nb-paper-border-radius-md: 32px;
+  --nb-paper-border-radius-big: 64px;
+
+  --nb-scoop-base-r: 18;
+  --nb-display-tracking: -0.03em;
+  --nb-heading-tracking: -0.02em;
+}
+
+[data-nb-theme='dark'][data-nb-style='bauhaus-74'],
+[data-nb-theme='dark'] [data-nb-style='bauhaus-74'],
+[data-nb-style='bauhaus-74'] [data-nb-theme='dark'] {
+  --nb-background-primary: #171716;
+  --nb-background-secondary-default: #242422;
+  --nb-background-accent-200: #494844;
+  --nb-background-accent-500: #706e67;
+  --nb-background-contrast-primary-50: #292926;
+  --nb-background-contrast-primary-200: #b2afa6;
+  --nb-background-contrast-primary-500: #f4f1ea;
+  --nb-background-contrast-secondary: #ffffff;
+
+  --nb-frame-background-primary: #343430;
+  --nb-paper-background-primary: #1e1e1c;
+  --nb-paper-background-pressed: #31312d;
+
+  --nb-button-background-primary: #f26430;
+  --nb-button-background-secondary: #d94126;
+  --nb-button-background-pressed: #363632;
+  --nb-button-text-color-default: #f4f1ea;
+  --nb-button-text-color-primary: #121211;
+  --nb-clickable-outline-500: #6eb0de;
+  --nb-primary-500: #f26430;
+  --nb-primary-300: #f26430;
+  --nb-secondary-300: #d94126;
+
+  --nb-input-color-focused: #6eb0de;
+  --nb-input-color-error: #ff7057;
+  --nb-input-background-color-focused: rgb(110 176 222 / 0.14);
+  --nb-input-label-text-color-secondary: #b2afa6;
+  --nb-input-label-text-color-placeholder: #939087;
+}
+
+[data-nb-style='bauhaus-74'] .nb-button {
+  letter-spacing: 0.01em;
+}
+
+[data-nb-style='bauhaus-74'] .nb-text--body1,
+[data-nb-style='bauhaus-74'] .nb-text--body2,
+[data-nb-style='bauhaus-74'] .nb-text--body3,
+[data-nb-style='bauhaus-74'] .nb-text--body4 {
+  letter-spacing: -0.015em;
+}
+
+/* ============================================================================
+ * PRESET: GEMINI ORBITAL (Cool Titanium Aerospace + Apricot & Teal)
+ * ========================================================================== */
+[data-nb-style='gemini-orbital'],
+[data-nb-theme='light'][data-nb-style='gemini-orbital'],
+[data-nb-style='gemini-orbital'] [data-nb-theme='light'] {
+  --nb-font-families-orbitron: 'Exo 2', sans-serif;
+  --nb-font-families-roboto-mono: 'Space Mono', monospace;
+  --nb-display1: 700 72px/1.04 'Exo 2', sans-serif;
+  --nb-display2: 700 58px/1.06 'Exo 2', sans-serif;
+  --nb-header1: 700 46px/1.12 'Exo 2', sans-serif;
+  --nb-header2: 700 34px/1.16 'Exo 2', sans-serif;
+  --nb-header3: 600 28px/1.2 'Exo 2', sans-serif;
+  --nb-header4: 600 22px/1.24 'Exo 2', sans-serif;
+  --nb-header5: 600 18px/1.28 'Exo 2', sans-serif;
+  --nb-header6: 600 16px/1.32 'Exo 2', sans-serif;
+  --nb-body1: 400 15px/1.55 'Space Mono', monospace;
+  --nb-body2: 400 14px/1.5 'Space Mono', monospace;
+  --nb-body3: 400 13px/1.45 'Space Mono', monospace;
+  --nb-body4: 400 12px/1.4 'Space Mono', monospace;
+  --nb-body5: 400 12px/1.35 'Space Mono', monospace;
+  --nb-button: 600 14px/1.2 'Exo 2', sans-serif;
+  --nb-caption: 700 11px/1.25 'Exo 2', sans-serif;
+
+  --nb-primary-500: #ea732e;
+  --nb-primary-300: #f3b588;
+  --nb-secondary-500: #1e847f;
+  --nb-secondary-300: #6ab5b0;
+  --nb-orange-500: #ea732e;
+  --nb-red-500: #d14836;
+  --nb-core-error-1: #d14836;
+  --nb-core-success-1: #1e847f;
+  --nb-shamrock-green-500: #1e847f;
+  --nb-bice-blue-500: #295b7d;
+
+  --nb-background-primary: #eef1f3;
+  --nb-background-secondary-default: #e0e6ea;
+  --nb-background-accent-200: #c0ccd4;
+  --nb-background-accent-500: #7f919e;
+  --nb-background-contrast-primary-50: #e5ebef;
+  --nb-background-contrast-primary-200: #4c5c69;
+  --nb-background-contrast-primary-500: #1a222b;
+  --nb-background-contrast-secondary: #0c1218;
+
+  --nb-frame-background-primary: #cfd9e0;
+  --nb-paper-background-primary: #f7f9fa;
+  --nb-paper-background-pressed: #d6e0e6;
+
+  --nb-button-background-primary: #ea732e;
+  --nb-button-background-secondary: #1e847f;
+  --nb-button-background-pressed: #d2dce2;
+  --nb-button-text-color-default: #1a222b;
+  --nb-button-text-color-primary: #12181f;
+  --nb-clickable-outline-500: #1e847f;
+
+  --nb-input-color-focused: #1e847f;
+  --nb-input-color-error: #d14836;
+  --nb-input-background-color-focused: rgb(30 132 127 / 0.11);
+  --nb-input-label-text-color-secondary: #4c5c69;
+  --nb-input-label-text-color-placeholder: #5d6f7d;
+
+  --nb-button-sm: 36px;
+  --nb-button-md: 46px;
+  --nb-button-lg: 56px;
+  --nb-button-spacing-xs-h-default: 15px;
+  --nb-button-spacing-xs-v-default: 6px;
+  --nb-button-spacing-xs-compensation: 12px;
+  --nb-button-spacing-md-h-default: 24px;
+  --nb-button-spacing-md-v-default: 10px;
+  --nb-button-spacing-md-compensation: 19px;
+  --nb-button-spacing-lg-h-default: 32px;
+  --nb-button-spacing-lg-v-default: 14px;
+  --nb-button-spacing-lg-compensation: 29px;
+  --nb-input-spacing-xs-h-default: 14px;
+  --nb-input-spacing-xs-v-default: 6px;
+  --nb-input-spacing-md-h-default: 18px;
+  --nb-input-spacing-md-v-default: 10px;
+  --nb-input-spacing-lg-h-default: 22px;
+  --nb-input-spacing-lg-v-default: 14px;
+
+  --nb-border-radius-default: 14px;
+  --nb-button-border-radius-xs-default: 10px;
+  --nb-button-border-radius-md-lg-default: 12px;
+  --nb-button-border-radius-xs-big: 28px;
+  --nb-button-border-radius-md-big: 40px;
+  --nb-button-border-radius-lg-big: 52px;
+  --nb-paper-border-radius-md: 40px;
+  --nb-paper-border-radius-big: 74px;
+
+  --nb-scoop-base-r: 22;
+  --nb-display-tracking: -0.02em;
+  --nb-heading-tracking: -0.012em;
+}
+
+[data-nb-theme='dark'][data-nb-style='gemini-orbital'],
+[data-nb-theme='dark'] [data-nb-style='gemini-orbital'],
+[data-nb-style='gemini-orbital'] [data-nb-theme='dark'] {
+  --nb-background-primary: #131a22;
+  --nb-background-secondary-default: #1e2834;
+  --nb-background-accent-200: #3d4f63;
+  --nb-background-accent-500: #667e96;
+  --nb-background-contrast-primary-50: #232f3d;
+  --nb-background-contrast-primary-200: #9eb3c7;
+  --nb-background-contrast-primary-500: #ecf1f5;
+  --nb-background-contrast-secondary: #ffffff;
+
+  --nb-frame-background-primary: #2a3848;
+  --nb-paper-background-primary: #19222c;
+  --nb-paper-background-pressed: #293645;
+
+  --nb-button-background-primary: #f48b44;
+  --nb-button-background-secondary: #3bc4b5;
+  --nb-button-background-pressed: #2d3b4c;
+  --nb-button-text-color-default: #ecf1f5;
+  --nb-button-text-color-primary: #10161d;
+  --nb-clickable-outline-500: #3bc4b5;
+  --nb-primary-500: #f48b44;
+  --nb-primary-300: #f48b44;
+  --nb-secondary-300: #3bc4b5;
+
+  --nb-input-color-focused: #3bc4b5;
+  --nb-input-color-error: #ff7362;
+  --nb-input-background-color-focused: rgb(59 196 181 / 0.14);
+  --nb-input-label-text-color-secondary: #9eb3c7;
+  --nb-input-label-text-color-placeholder: #889fb5;
+}
+
+[data-nb-style='gemini-orbital'] .nb-button {
+  letter-spacing: 0.015em;
+}
+
+[data-nb-style='gemini-orbital'] .nb-text--body1,
+[data-nb-style='gemini-orbital'] .nb-text--body2,
+[data-nb-style='gemini-orbital'] .nb-text--body3,
+[data-nb-style='gemini-orbital'] .nb-text--body4 {
+  letter-spacing: -0.012em;
+}
+
+/* ============================================================================
+ * PRESET: CLASSIC NEBULA (v0.3 Original Bone & Charcoal tokens)
+ * ========================================================================== */
+[data-nb-style='classic'],
+[data-nb-theme='light'][data-nb-style='classic'],
+[data-nb-style='classic'] [data-nb-theme='light'] {
+  --nb-font-families-orbitron: Orbitron, sans-serif;
+  --nb-font-families-roboto-mono: 'Roboto Mono', monospace;
+  --nb-display1: 700 72px/1.1 Orbitron, sans-serif;
+  --nb-display2: 800 60px/1.1 Orbitron, sans-serif;
+  --nb-header1: 600 48px/1.2 Orbitron, sans-serif;
+  --nb-header2: 600 36px/1.2 Orbitron, sans-serif;
+  --nb-header3: 500 30px/1.3 Orbitron, sans-serif;
+  --nb-header4: 500 24px/1.3 Orbitron, sans-serif;
+  --nb-header5: 500 20px/1.4 Orbitron, sans-serif;
+  --nb-header6: 500 18px/1.4 Orbitron, sans-serif;
+  --nb-body1: 400 16px/1.5 'Roboto Mono', monospace;
+  --nb-body2: 400 14px/1.5 'Roboto Mono', monospace;
+  --nb-body3: 400 14px/1.4 'Roboto Mono', monospace;
+  --nb-body4: 400 12px/1.4 'Roboto Mono', monospace;
+  --nb-body5: 400 12px/1.3 'Roboto Mono', monospace;
+  --nb-button: 500 12px/1.2 Orbitron, sans-serif;
+  --nb-caption: 500 10px/1.1 Orbitron, sans-serif;
+
+  --nb-primary-500: #e6873e;
+  --nb-primary-300: #e9bf79;
+  --nb-secondary-500: #e35a3d;
+  --nb-secondary-300: #d3846c;
+  --nb-orange-500: #e6873e;
+  --nb-red-500: #e35a3d;
+  --nb-core-error-1: #ff6700;
+  --nb-core-success-1: #53ab7b;
+  --nb-shamrock-green-500: #28965a;
+  --nb-bice-blue-500: #22577a;
+
+  --nb-background-primary: #e9e9e1;
+  --nb-background-secondary-default: #deded3;
+  --nb-background-accent-200: #d0cac4;
+  --nb-background-accent-500: #b0aea7;
+  --nb-background-contrast-primary-50: #e7e6e1;
+  --nb-background-contrast-primary-200: #575757;
+  --nb-background-contrast-primary-500: #3e3e3d;
+  --nb-background-contrast-secondary: #000000;
+
+  --nb-frame-background-primary: #deded3;
+  --nb-paper-background-primary: #deded3;
+  --nb-paper-background-pressed: #d0cac4;
+
+  --nb-button-background-primary: #e6873e;
+  --nb-button-background-secondary: #e35a3d;
+  --nb-button-background-pressed: #d0cac4;
+  --nb-button-text-color-default: #3e3e3d;
+  --nb-button-text-color-primary: #1a1a1a;
+  --nb-clickable-outline-500: #3e3e3d;
+
+  --nb-input-color-focused: #e6873e;
+  --nb-input-color-error: #ff6700;
+  --nb-input-background-color-focused: rgb(230 135 62 / 0.4);
+  --nb-input-label-text-color-secondary: #575757;
+  --nb-input-label-text-color-placeholder: #605f59;
+
+  --nb-button-sm: 43px;
+  --nb-button-md: 59px;
+  --nb-button-lg: 69px;
+  --nb-button-spacing-xs-h-default: 16px;
+  --nb-button-spacing-xs-v-default: 8px;
+  --nb-button-spacing-xs-compensation: 12px;
+  --nb-button-spacing-md-h-default: 36px;
+  --nb-button-spacing-md-v-default: 16px;
+  --nb-button-spacing-md-compensation: 30px;
+  --nb-button-spacing-lg-h-default: 42px;
+  --nb-button-spacing-lg-v-default: 21px;
+  --nb-button-spacing-lg-compensation: 38px;
+  --nb-input-spacing-xs-h-default: 16px;
+  --nb-input-spacing-xs-v-default: 8px;
+  --nb-input-spacing-md-h-default: 32px;
+  --nb-input-spacing-md-v-default: 16px;
+  --nb-input-spacing-lg-h-default: 48px;
+  --nb-input-spacing-lg-v-default: 24px;
+
+  --nb-border-radius-default: 10px;
+  --nb-button-border-radius-xs-default: 6px;
+  --nb-button-border-radius-md-lg-default: 8px;
+  --nb-button-border-radius-xs-big: 30px;
+  --nb-button-border-radius-md-big: 40px;
+  --nb-button-border-radius-lg-big: 50px;
+  --nb-paper-border-radius-md: 50px;
+  --nb-paper-border-radius-big: 100px;
+
+  --nb-scoop-base-r: 18;
+  --nb-display-tracking: 0.02em;
+  --nb-heading-tracking: 0.015em;
+}
+
+[data-nb-theme='dark'][data-nb-style='classic'],
+[data-nb-theme='dark'] [data-nb-style='classic'],
+[data-nb-style='classic'] [data-nb-theme='dark'] {
+  --nb-background-primary: #3e3e3d;
+  --nb-background-secondary-default: #575757;
+  --nb-background-accent-200: #898989;
+  --nb-background-accent-500: #575757;
+  --nb-background-contrast-primary-50: #3e3e3d;
+  --nb-background-contrast-primary-200: #d2d2c9;
+  --nb-background-contrast-primary-500: #e9e9e1;
+  --nb-background-contrast-secondary: #ffffff;
+
+  --nb-frame-background-primary: #575757;
+  --nb-paper-background-primary: #575757;
+  --nb-paper-background-pressed: #898989;
+
+  --nb-button-background-primary: #e6873e;
+  --nb-button-background-secondary: #e35a3d;
+  --nb-button-background-pressed: #898989;
+  --nb-button-text-color-default: #e9e9e1;
+  --nb-button-text-color-primary: #000000;
+  --nb-clickable-outline-500: #e9e9e1;
+  --nb-primary-500: #e6873e;
+  --nb-primary-300: #e6873e;
+  --nb-secondary-300: #e35a3d;
+
+  --nb-input-color-focused: #e6873e;
+  --nb-input-color-error: #ff6700;
+  --nb-input-background-color-focused: rgb(230 135 62 / 0.4);
+  --nb-input-label-text-color-secondary: #d2d2c9;
+  --nb-input-label-text-color-placeholder: #cecec5;
+}
+
+[data-nb-style='classic'] .nb-button {
+  letter-spacing: 0;
+}

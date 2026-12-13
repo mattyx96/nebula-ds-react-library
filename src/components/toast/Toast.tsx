@@ -4,14 +4,7 @@ import {
   useMachine,
 } from '@zag-js/react';
 import * as toast from '@zag-js/toast';
-import {
-  ArrowPathIcon,
-  CheckCircleIcon,
-  ExclamationTriangleIcon,
-  InformationCircleIcon,
-  XCircleIcon,
-  XMarkIcon,
-} from '@heroicons/react/24/solid';
+import {XMarkIcon} from '@heroicons/react/24/solid';
 import {
   useId,
   useState,
@@ -19,6 +12,7 @@ import {
 } from 'react';
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import {restoreNativeFocus} from '../../common/utils/restoreNativeFocus';
+import {Button} from '../button/Button.tsx';
 import {useTheme} from '../themeProvider/themeContext.ts';
 import type {
   ToastPlacement,
@@ -77,8 +71,6 @@ export const ToastProvider = (props: ToastProviderProps) => {
     className,
   } = props;
 
-  // The store is created once per provider mount (placement/gap/etc. are
-  // provider-level configuration, like most design systems do).
   const [store] = useState(() =>
     toast.createStore({
       placement,
@@ -105,9 +97,7 @@ export const ToastProvider = (props: ToastProviderProps) => {
 /* ------------------------------------------------------------------ */
 
 export interface ToasterProps {
-  /** The toast store whose toasts should be rendered.
-   *  Create one with `createToastStore()` (e.g. at module scope) and pass it
-   *  here, or rely on the store created internally by `<ToastProvider>`. */
+  /** The toast store whose toasts should be rendered. */
   store: toast.Store;
   /** Where the toasts appear on screen. @default 'bottom-end' */
   placement?: ToastPlacement;
@@ -116,13 +106,12 @@ export interface ToasterProps {
 
 /**
  * Standalone toast viewport. Mount it once (rendered through a Portal) and
- * drive it from any store: `createToastStore()` + `store.success({...})`,
- * without needing a `<ToastProvider>` around your app.
+ * drive it from any store: `createToastStore()` + `store.success({...})`.
  */
 export const Toaster = (props: ToasterProps) => {
   const {store, placement, className} = props;
 
-  const {theme} = useTheme();
+  const {theme, stylePreset} = useTheme();
 
   const service = useMachine(toast.group.machine, {
     id: useId(),
@@ -132,14 +121,9 @@ export const Toaster = (props: ToasterProps) => {
 
   return (
     <Portal>
-      {/*
-        The viewport is portaled to <body>, outside the themed wrapper the
-        ThemeProvider renders. Carry the active theme on the group root so the
-        theme-scoped CSS variables (e.g. --nb-background-secondary-default)
-        resolve for the toasts in both light and dark mode.
-      */}
       <div
         data-nb-theme={theme}
+        data-nb-style={stylePreset}
         {...api.getGroupProps()}
         className={clsxMerge(toastGroupVariants({placement}), className)}
       >
@@ -152,16 +136,8 @@ export const Toaster = (props: ToasterProps) => {
 };
 
 /* ------------------------------------------------------------------ */
-/* Single toast item                                                    */
+/* Single toast item — Minimal LCARS Elbow                             */
 /* ------------------------------------------------------------------ */
-
-const toastTypeIcons: Record<ToastType, ReactNode> = {
-  info: <InformationCircleIcon width={20} height={20} />,
-  success: <CheckCircleIcon width={20} height={20} />,
-  error: <XCircleIcon width={20} height={20} />,
-  warning: <ExclamationTriangleIcon width={20} height={20} />,
-  loading: <ArrowPathIcon width={20} height={20} />,
-};
 
 type ToastItemProps = {
   toast: toast.Props;
@@ -181,37 +157,68 @@ const ToastItem = (props: ToastItemProps) => {
   const api = toast.connect(service, normalizeProps);
 
   const type = (api.type ?? 'info') as ToastType;
+  const hasControls = Boolean(item.action) || api.closable;
 
   return (
     <div
       {...api.getRootProps()}
       className={clsxMerge(toastVariants({type}), className)}
     >
-      <span className="nb-toast__icon">{toastTypeIcons[type]}</span>
-
-      <div className="nb-toast__body">
-        {Boolean(api.title) && (
-          <h3 {...api.getTitleProps()} className="nb-toast__title">
-            {api.title}
-          </h3>
-        )}
-        {Boolean(api.description) && (
-          <p {...api.getDescriptionProps()} className="nb-toast__description">
-            {api.description}
-          </p>
-        )}
-        {Boolean(item.action) && (
-          <button {...api.getActionTriggerProps()} className="nb-toast__action">
-            {item.action?.label}
-          </button>
-        )}
+      <div className="nb-toast__top" aria-hidden="true">
+        <svg
+          className="nb-toast__corner"
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          aria-hidden="true"
+        >
+          <path d="M0 20 A20 20 0 0 1 20 0 L20 8 A12 12 0 0 0 8 20 Z" />
+        </svg>
+        <div className="nb-toast__bar" />
       </div>
 
-      {api.closable && (
-        <button {...api.getCloseTriggerProps()} className="nb-toast__close" aria-label="Dismiss">
-          <XMarkIcon width={14} height={14} />
-        </button>
-      )}
+      <div className="nb-toast__lower">
+        <div className="nb-toast__spine" aria-hidden="true" />
+
+        <div className="nb-toast__body">
+          <div className="nb-toast__copy">
+            {Boolean(api.title) && (
+              <h3 {...api.getTitleProps()} className="nb-toast__title">
+                {api.title}
+              </h3>
+            )}
+            {Boolean(api.description) && (
+              <p {...api.getDescriptionProps()} className="nb-toast__description">
+                {api.description}
+              </p>
+            )}
+          </div>
+
+          {hasControls && (
+            <div className="nb-toast__controls">
+              {Boolean(item.action) && (
+                <Button
+                  {...api.getActionTriggerProps()}
+                  size="S"
+                  variant="standard"
+                  rounded="R"
+                  text={item.action?.label}
+                />
+              )}
+              {api.closable && (
+                <button
+                  {...api.getCloseTriggerProps()}
+                  type="button"
+                  className="nb-toast__close"
+                  aria-label="Dismiss"
+                >
+                  <XMarkIcon width={14} height={14} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 };

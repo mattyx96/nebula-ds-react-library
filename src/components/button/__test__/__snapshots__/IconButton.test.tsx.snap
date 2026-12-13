@@ -86,115 +86,7 @@ exports[`IconButton > render correctly with rounded prop 2`] = `
 exports[`IconButton > render correctly with rounded prop 3`] = `
 <div>
   <button
-    class="nb-button nb-button--filled nb-button--size-m nb-button--rounded-rtop nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > render correctly with rounded prop 4`] = `
-<div>
-  <button
-    class="nb-button nb-button--filled nb-button--size-m nb-button--rounded-rbottom nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > render correctly with rounded prop 5`] = `
-<div>
-  <button
     class="nb-button nb-button--filled nb-button--size-m nb-button--rounded-l nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > render correctly with rounded prop 6`] = `
-<div>
-  <button
-    class="nb-button nb-button--filled nb-button--size-m nb-button--rounded-ltop nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > render correctly with rounded prop 7`] = `
-<div>
-  <button
-    class="nb-button nb-button--filled nb-button--size-m nb-button--rounded-lbottom nb-icon-button nb-icon-button--size-m"
     type="button"
   >
     <div
@@ -597,7 +489,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 exports[`IconButton > should render correctly with all props mix and handle click 3`] = `
 <div>
   <button
-    class="nb-button nb-button--filled nb-button--size-l nb-button--rounded-rtop nb-icon-button nb-icon-button--size-l"
+    class="nb-button nb-button--filled nb-button--size-l nb-button--rounded-l nb-icon-button nb-icon-button--size-l"
     type="button"
   >
     <div
@@ -624,114 +516,6 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 exports[`IconButton > should render correctly with all props mix and handle click 4`] = `
 <div>
   <button
-    class="nb-button nb-button--filled nb-button--size-l nb-button--rounded-rbottom nb-icon-button nb-icon-button--size-l"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-l"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 5`] = `
-<div>
-  <button
-    class="nb-button nb-button--filled nb-button--size-l nb-button--rounded-l nb-icon-button nb-icon-button--size-l"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-l"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 6`] = `
-<div>
-  <button
-    class="nb-button nb-button--filled nb-button--size-l nb-button--rounded-ltop nb-icon-button nb-icon-button--size-l"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-l"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 7`] = `
-<div>
-  <button
-    class="nb-button nb-button--filled nb-button--size-l nb-button--rounded-lbottom nb-icon-button nb-icon-button--size-l"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-l"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 8`] = `
-<div>
-  <button
     class="nb-button nb-button--filled nb-button--size-m nb-button--rounded-default nb-icon-button nb-icon-button--size-m"
     type="button"
   >
@@ -756,7 +540,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 9`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 5`] = `
 <div>
   <button
     class="nb-button nb-button--filled nb-button--size-m nb-button--rounded-r nb-icon-button nb-icon-button--size-m"
@@ -783,61 +567,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 10`] = `
-<div>
-  <button
-    class="nb-button nb-button--filled nb-button--size-m nb-button--rounded-rtop nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 11`] = `
-<div>
-  <button
-    class="nb-button nb-button--filled nb-button--size-m nb-button--rounded-rbottom nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 12`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 6`] = `
 <div>
   <button
     class="nb-button nb-button--filled nb-button--size-m nb-button--rounded-l nb-icon-button nb-icon-button--size-m"
@@ -864,61 +594,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 13`] = `
-<div>
-  <button
-    class="nb-button nb-button--filled nb-button--size-m nb-button--rounded-ltop nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 14`] = `
-<div>
-  <button
-    class="nb-button nb-button--filled nb-button--size-m nb-button--rounded-lbottom nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 15`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 7`] = `
 <div>
   <button
     class="nb-button nb-button--filled nb-button--size-s nb-button--rounded-default nb-icon-button nb-icon-button--size-s"
@@ -945,7 +621,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 16`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 8`] = `
 <div>
   <button
     class="nb-button nb-button--filled nb-button--size-s nb-button--rounded-r nb-icon-button nb-icon-button--size-s"
@@ -972,61 +648,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 17`] = `
-<div>
-  <button
-    class="nb-button nb-button--filled nb-button--size-s nb-button--rounded-rtop nb-icon-button nb-icon-button--size-s"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-s"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 18`] = `
-<div>
-  <button
-    class="nb-button nb-button--filled nb-button--size-s nb-button--rounded-rbottom nb-icon-button nb-icon-button--size-s"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-s"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 19`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 9`] = `
 <div>
   <button
     class="nb-button nb-button--filled nb-button--size-s nb-button--rounded-l nb-icon-button nb-icon-button--size-s"
@@ -1053,61 +675,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 20`] = `
-<div>
-  <button
-    class="nb-button nb-button--filled nb-button--size-s nb-button--rounded-ltop nb-icon-button nb-icon-button--size-s"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-s"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 21`] = `
-<div>
-  <button
-    class="nb-button nb-button--filled nb-button--size-s nb-button--rounded-lbottom nb-icon-button nb-icon-button--size-s"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-s"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 22`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 10`] = `
 <div>
   <button
     class="nb-button nb-button--outlined nb-button--size-l nb-button--rounded-default nb-icon-button nb-icon-button--size-l"
@@ -1134,7 +702,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 23`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 11`] = `
 <div>
   <button
     class="nb-button nb-button--outlined nb-button--size-l nb-button--rounded-r nb-icon-button nb-icon-button--size-l"
@@ -1161,61 +729,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 24`] = `
-<div>
-  <button
-    class="nb-button nb-button--outlined nb-button--size-l nb-button--rounded-rtop nb-icon-button nb-icon-button--size-l"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-l"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 25`] = `
-<div>
-  <button
-    class="nb-button nb-button--outlined nb-button--size-l nb-button--rounded-rbottom nb-icon-button nb-icon-button--size-l"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-l"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 26`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 12`] = `
 <div>
   <button
     class="nb-button nb-button--outlined nb-button--size-l nb-button--rounded-l nb-icon-button nb-icon-button--size-l"
@@ -1242,61 +756,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 27`] = `
-<div>
-  <button
-    class="nb-button nb-button--outlined nb-button--size-l nb-button--rounded-ltop nb-icon-button nb-icon-button--size-l"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-l"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 28`] = `
-<div>
-  <button
-    class="nb-button nb-button--outlined nb-button--size-l nb-button--rounded-lbottom nb-icon-button nb-icon-button--size-l"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-l"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 29`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 13`] = `
 <div>
   <button
     class="nb-button nb-button--outlined nb-button--size-m nb-button--rounded-default nb-icon-button nb-icon-button--size-m"
@@ -1323,7 +783,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 30`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 14`] = `
 <div>
   <button
     class="nb-button nb-button--outlined nb-button--size-m nb-button--rounded-r nb-icon-button nb-icon-button--size-m"
@@ -1350,61 +810,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 31`] = `
-<div>
-  <button
-    class="nb-button nb-button--outlined nb-button--size-m nb-button--rounded-rtop nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 32`] = `
-<div>
-  <button
-    class="nb-button nb-button--outlined nb-button--size-m nb-button--rounded-rbottom nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 33`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 15`] = `
 <div>
   <button
     class="nb-button nb-button--outlined nb-button--size-m nb-button--rounded-l nb-icon-button nb-icon-button--size-m"
@@ -1431,61 +837,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 34`] = `
-<div>
-  <button
-    class="nb-button nb-button--outlined nb-button--size-m nb-button--rounded-ltop nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 35`] = `
-<div>
-  <button
-    class="nb-button nb-button--outlined nb-button--size-m nb-button--rounded-lbottom nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 36`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 16`] = `
 <div>
   <button
     class="nb-button nb-button--outlined nb-button--size-s nb-button--rounded-default nb-icon-button nb-icon-button--size-s"
@@ -1512,7 +864,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 37`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 17`] = `
 <div>
   <button
     class="nb-button nb-button--outlined nb-button--size-s nb-button--rounded-r nb-icon-button nb-icon-button--size-s"
@@ -1539,61 +891,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 38`] = `
-<div>
-  <button
-    class="nb-button nb-button--outlined nb-button--size-s nb-button--rounded-rtop nb-icon-button nb-icon-button--size-s"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-s"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 39`] = `
-<div>
-  <button
-    class="nb-button nb-button--outlined nb-button--size-s nb-button--rounded-rbottom nb-icon-button nb-icon-button--size-s"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-s"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 40`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 18`] = `
 <div>
   <button
     class="nb-button nb-button--outlined nb-button--size-s nb-button--rounded-l nb-icon-button nb-icon-button--size-s"
@@ -1620,61 +918,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 41`] = `
-<div>
-  <button
-    class="nb-button nb-button--outlined nb-button--size-s nb-button--rounded-ltop nb-icon-button nb-icon-button--size-s"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-s"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 42`] = `
-<div>
-  <button
-    class="nb-button nb-button--outlined nb-button--size-s nb-button--rounded-lbottom nb-icon-button nb-icon-button--size-s"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-s"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 43`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 19`] = `
 <div>
   <button
     class="nb-button nb-button--standard nb-button--size-l nb-button--rounded-default nb-icon-button nb-icon-button--size-l"
@@ -1701,7 +945,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 44`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 20`] = `
 <div>
   <button
     class="nb-button nb-button--standard nb-button--size-l nb-button--rounded-r nb-icon-button nb-icon-button--size-l"
@@ -1728,61 +972,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 45`] = `
-<div>
-  <button
-    class="nb-button nb-button--standard nb-button--size-l nb-button--rounded-rtop nb-icon-button nb-icon-button--size-l"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-l"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 46`] = `
-<div>
-  <button
-    class="nb-button nb-button--standard nb-button--size-l nb-button--rounded-rbottom nb-icon-button nb-icon-button--size-l"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-l"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 47`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 21`] = `
 <div>
   <button
     class="nb-button nb-button--standard nb-button--size-l nb-button--rounded-l nb-icon-button nb-icon-button--size-l"
@@ -1809,61 +999,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 48`] = `
-<div>
-  <button
-    class="nb-button nb-button--standard nb-button--size-l nb-button--rounded-ltop nb-icon-button nb-icon-button--size-l"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-l"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 49`] = `
-<div>
-  <button
-    class="nb-button nb-button--standard nb-button--size-l nb-button--rounded-lbottom nb-icon-button nb-icon-button--size-l"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-l"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 50`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 22`] = `
 <div>
   <button
     class="nb-button nb-button--standard nb-button--size-m nb-button--rounded-default nb-icon-button nb-icon-button--size-m"
@@ -1890,7 +1026,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 51`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 23`] = `
 <div>
   <button
     class="nb-button nb-button--standard nb-button--size-m nb-button--rounded-r nb-icon-button nb-icon-button--size-m"
@@ -1917,61 +1053,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 52`] = `
-<div>
-  <button
-    class="nb-button nb-button--standard nb-button--size-m nb-button--rounded-rtop nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 53`] = `
-<div>
-  <button
-    class="nb-button nb-button--standard nb-button--size-m nb-button--rounded-rbottom nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 54`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 24`] = `
 <div>
   <button
     class="nb-button nb-button--standard nb-button--size-m nb-button--rounded-l nb-icon-button nb-icon-button--size-m"
@@ -1998,61 +1080,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 55`] = `
-<div>
-  <button
-    class="nb-button nb-button--standard nb-button--size-m nb-button--rounded-ltop nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 56`] = `
-<div>
-  <button
-    class="nb-button nb-button--standard nb-button--size-m nb-button--rounded-lbottom nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 57`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 25`] = `
 <div>
   <button
     class="nb-button nb-button--standard nb-button--size-s nb-button--rounded-default nb-icon-button nb-icon-button--size-s"
@@ -2079,7 +1107,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 58`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 26`] = `
 <div>
   <button
     class="nb-button nb-button--standard nb-button--size-s nb-button--rounded-r nb-icon-button nb-icon-button--size-s"
@@ -2106,61 +1134,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 59`] = `
-<div>
-  <button
-    class="nb-button nb-button--standard nb-button--size-s nb-button--rounded-rtop nb-icon-button nb-icon-button--size-s"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-s"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 60`] = `
-<div>
-  <button
-    class="nb-button nb-button--standard nb-button--size-s nb-button--rounded-rbottom nb-icon-button nb-icon-button--size-s"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-s"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 61`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 27`] = `
 <div>
   <button
     class="nb-button nb-button--standard nb-button--size-s nb-button--rounded-l nb-icon-button nb-icon-button--size-s"
@@ -2187,61 +1161,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 62`] = `
-<div>
-  <button
-    class="nb-button nb-button--standard nb-button--size-s nb-button--rounded-ltop nb-icon-button nb-icon-button--size-s"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-s"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 63`] = `
-<div>
-  <button
-    class="nb-button nb-button--standard nb-button--size-s nb-button--rounded-lbottom nb-icon-button nb-icon-button--size-s"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-s"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 64`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 28`] = `
 <div>
   <button
     class="nb-button nb-button--text nb-button--size-l nb-button--rounded-default nb-icon-button nb-icon-button--size-l"
@@ -2268,7 +1188,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 65`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 29`] = `
 <div>
   <button
     class="nb-button nb-button--text nb-button--size-l nb-button--rounded-r nb-icon-button nb-icon-button--size-l"
@@ -2295,61 +1215,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 66`] = `
-<div>
-  <button
-    class="nb-button nb-button--text nb-button--size-l nb-button--rounded-rtop nb-icon-button nb-icon-button--size-l"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-l"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 67`] = `
-<div>
-  <button
-    class="nb-button nb-button--text nb-button--size-l nb-button--rounded-rbottom nb-icon-button nb-icon-button--size-l"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-l"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 68`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 30`] = `
 <div>
   <button
     class="nb-button nb-button--text nb-button--size-l nb-button--rounded-l nb-icon-button nb-icon-button--size-l"
@@ -2376,61 +1242,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 69`] = `
-<div>
-  <button
-    class="nb-button nb-button--text nb-button--size-l nb-button--rounded-ltop nb-icon-button nb-icon-button--size-l"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-l"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 70`] = `
-<div>
-  <button
-    class="nb-button nb-button--text nb-button--size-l nb-button--rounded-lbottom nb-icon-button nb-icon-button--size-l"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-l"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 71`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 31`] = `
 <div>
   <button
     class="nb-button nb-button--text nb-button--size-m nb-button--rounded-default nb-icon-button nb-icon-button--size-m"
@@ -2457,7 +1269,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 72`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 32`] = `
 <div>
   <button
     class="nb-button nb-button--text nb-button--size-m nb-button--rounded-r nb-icon-button nb-icon-button--size-m"
@@ -2484,61 +1296,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 73`] = `
-<div>
-  <button
-    class="nb-button nb-button--text nb-button--size-m nb-button--rounded-rtop nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 74`] = `
-<div>
-  <button
-    class="nb-button nb-button--text nb-button--size-m nb-button--rounded-rbottom nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 75`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 33`] = `
 <div>
   <button
     class="nb-button nb-button--text nb-button--size-m nb-button--rounded-l nb-icon-button nb-icon-button--size-m"
@@ -2565,61 +1323,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 76`] = `
-<div>
-  <button
-    class="nb-button nb-button--text nb-button--size-m nb-button--rounded-ltop nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 77`] = `
-<div>
-  <button
-    class="nb-button nb-button--text nb-button--size-m nb-button--rounded-lbottom nb-icon-button nb-icon-button--size-m"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-m"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 78`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 34`] = `
 <div>
   <button
     class="nb-button nb-button--text nb-button--size-s nb-button--rounded-default nb-icon-button nb-icon-button--size-s"
@@ -2646,7 +1350,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 79`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 35`] = `
 <div>
   <button
     class="nb-button nb-button--text nb-button--size-s nb-button--rounded-r nb-icon-button nb-icon-button--size-s"
@@ -2673,61 +1377,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 80`] = `
-<div>
-  <button
-    class="nb-button nb-button--text nb-button--size-s nb-button--rounded-rtop nb-icon-button nb-icon-button--size-s"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-s"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 81`] = `
-<div>
-  <button
-    class="nb-button nb-button--text nb-button--size-s nb-button--rounded-rbottom nb-icon-button nb-icon-button--size-s"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-s"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 82`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 36`] = `
 <div>
   <button
     class="nb-button nb-button--text nb-button--size-s nb-button--rounded-l nb-icon-button nb-icon-button--size-s"
@@ -2754,61 +1404,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 83`] = `
-<div>
-  <button
-    class="nb-button nb-button--text nb-button--size-s nb-button--rounded-ltop nb-icon-button nb-icon-button--size-s"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-s"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 84`] = `
-<div>
-  <button
-    class="nb-button nb-button--text nb-button--size-s nb-button--rounded-lbottom nb-icon-button nb-icon-button--size-s"
-    type="button"
-  >
-    <div
-      class="nb-icon-button__icon nb-icon-button__icon--size-s"
-    >
-      <svg
-        aria-hidden="true"
-        data-slot="icon"
-        fill="currentColor"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          clip-rule="evenodd"
-          d="M12 3.75a.75.75 0 0 1 .75.75v6.75h6.75a.75.75 0 0 1 0 1.5h-6.75v6.75a.75.75 0 0 1-1.5 0v-6.75H4.5a.75.75 0 0 1 0-1.5h6.75V4.5a.75.75 0 0 1 .75-.75Z"
-          fill-rule="evenodd"
-        />
-      </svg>
-    </div>
-  </button>
-</div>
-`;
-
-exports[`IconButton > should render correctly with all props mix and handle click 85`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 37`] = `
 <div>
   <button
     class="nb-button nb-button--filled nb-button--size-l nb-button--rounded-default nb-icon-button nb-icon-button--size-l"
@@ -2835,7 +1431,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 86`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 38`] = `
 <div>
   <button
     class="nb-button nb-button--filled nb-button--size-m nb-button--rounded-default nb-icon-button nb-icon-button--size-m"
@@ -2862,7 +1458,7 @@ exports[`IconButton > should render correctly with all props mix and handle clic
 </div>
 `;
 
-exports[`IconButton > should render correctly with all props mix and handle click 87`] = `
+exports[`IconButton > should render correctly with all props mix and handle click 39`] = `
 <div>
   <button
     class="nb-button nb-button--filled nb-button--size-s nb-button--rounded-default nb-icon-button nb-icon-button--size-s"

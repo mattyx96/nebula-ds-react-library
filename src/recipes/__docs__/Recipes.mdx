@@ -1,25 +1,28 @@
-import {Meta} from "@storybook/addon-docs/blocks";
-
+import {Meta} from '@storybook/addon-docs/blocks';
 
 <Meta title="Recipes"/>
 
 # Recipes
 
-Recipes are **copy-paste compositions** that combine two or more Nebula components into a common, reusable flow — a login form, a destructive-action confirmation, a filter toolbar. Unlike the components under `Components`, a recipe is not a new API: it shows you *how to compose* the existing library to solve a real product problem.
+Recipes are **copy-paste compositions** that combine two or more Nebula components into a common, reusable flow — a sculpted `Panel` workspace, a login form, a destructive-action confirmation, a filter toolbar. Unlike the components under `Components`, a recipe is not a new API: it shows you *how to compose* the existing library to solve a real product problem.
 
-Every recipe is a self-contained example with working state, validation and feedback, so you can lift it straight into your app.
+Every recipe is a self-contained example with working state, validation, and feedback, so you can lift it straight into your app.
 
 ## Available recipes
 
-- [Login Form](?path=/docs/recipes-login-form--docs) — `Paper` + `Input` + `Checkbox` + `Button` with inline validation and `Toast` feedback.
-- [Sign Up Form](?path=/docs/recipes-sign-up-form--docs) — a longer registration form mixing `Select`, `RadioGroup`, `Checkbox` and validation.
-- [Confirm Delete Dialog](?path=/docs/recipes-confirm-delete-dialog--docs) — a reusable destructive-action dialog (`Dialog` + `Button` + `Flash` + `Toast`).
-- [Settings Form](?path=/docs/recipes-settings-form--docs) — a profile editor with `Select`, `RadioGroup` and `Checkbox` grouped in a `Paper`.
-- [Filter Toolbar](?path=/docs/recipes-filter-toolbar--docs) — a search + filter toolbar applied to a list.
+- [Scooped Workspace](?path=/docs/recipes-scooped-workspace--docs) — the canonical Nebula 2.0 sculpted `Panel` page shell with `PanelActionGroup` (header, left nav flank, right utility flank, footer), flat nested `Panel` hierarchy cards, `SegmentedControl`, `Slider`, `Switch`, LCARS stacked `Input`, and the full-page `AppShell` story.
+- [Login Form](?path=/docs/recipes-login-form--docs) — a sculpted `Panel` sign-in console with nested flat `Panel` fields, inline validation, half-pill `footerActions`, and `Flash` + `Toast` feedback.
+- [Sign Up Form](?path=/docs/recipes-sign-up-form--docs) — a sculpted `Panel` registration flow nesting `Input`, `Select` (`variant="standard"`), `RadioGroup`, and `Checkbox` inside a flat `Panel` with half-pill `footerActions`.
+- [Confirm Delete Dialog](?path=/docs/recipes-confirm-delete-dialog--docs) — a reusable destructive-action modal (`Dialog` with sculpted `footerActions` + `Flash` + `Toast`) inside a sculpted `Panel` roster.
+- [Settings Form](?path=/docs/recipes-settings-form--docs) — a sculpted `Panel` preferences console with nested flat `Panel` sections (`Operator Profile` and `Interface & Alerts`), `SegmentedControl`, and `Switch`.
+- [Filter Toolbar](?path=/docs/recipes-filter-toolbar--docs) — a sculpted `Panel` fleet registry with an LCARS stacked search `Input`, `Select` (`variant="standard"`), and `SegmentedControl` status filter.
 
 ## Conventions
 
+- **One container (`Panel`): scoop the outer shell, keep nested cards flat**: pass bays (`headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`) to the outer `Panel` to carve a sculpted SVG hull, and nest flat `Panel` (`surface="default"`, `outline="200"`) cards inside it for grouping. Do not nest sculpted panels inside sculpted panels.
+- **Horizontal button stacking**: adjacent horizontal buttons must form a full pill (`< - - >`) or half-pill (`- - >` / `< - -`) using `rounded="Default" | "R" | "L"`. Never place an inward-pointing rounded cap (`> - -`, `- > -`, `> > >`). `PanelActionGroup` enforces this automatically.
+- **Form emphasis discipline**: keep `variant="filled"` for the primary submit CTA (one per form or bay). Pass `variant="standard"` on `Select` inside forms and toolbars so dropdown triggers do not compete visually with the primary button.
+- **Dialog actions go in `footerActions`**: place modal Cancel/Confirm buttons in `Dialog`'s `footerActions` slot so the sculpted hull carves a dedicated footer cove for them.
 - **Validation is inline**: `Input` renders its own `errors`; for `Select`/`RadioGroup`/`Checkbox` use the `invalid` flag and render a small error line.
-- **Feedback uses `Toast` + `Flash` together**: wrap the recipe in `<ToastProvider>` and `<FlashProvider>`. On submit, call `flash('error'|'success')` for the whole-UI blink **and** `toast.error(...)`/`toast.success(...)` for the message.
-- **Controlled inputs**: every recipe keeps the component state in `useState` and passes `value`/`onChange` down, so the pattern works in any framework (React Hook Form, Zod, Formik, etc.).
-- **Controlled inputs**: every recipe keeps the component state in `useState` and passes `value`/`onChange` down, so the pattern works in any framework (React Hook Form, Zod, Formik, etc.).
+- **Feedback uses `Toast` + `Flash` together**: wrap the recipe in `<ToastProvider>` and `<FlashProvider>`. On submit, call `flash('error'|'success')` for the whole-UI blink **and** `toast.error(...)`/`toast.success(...)` for the orbital pill message.
+- **Controlled inputs**: every recipe keeps component state in `useState` and passes `value`/`onChange` down, so the pattern works with React Hook Form, Zod, Formik, or plain state.

@@ -1,9 +1,11 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {useState} from 'react';
+import {ArrowPathIcon} from '@heroicons/react/24/solid';
 import {Button} from '../../components/button/Button';
 import {Dialog} from '../../components/dialog/Dialog';
 import {FlashProvider} from '../../components/flash/FlashProvider';
 import {useFlash} from '../../components/flash/flashContext';
+import {Panel} from '../../components/panel/Panel';
 import {ToastProvider} from '../../components/toast/Toast';
 import {useToast} from '../../components/toast/toastContext';
 import {Text} from '../../components/typography/Typography';
@@ -49,21 +51,22 @@ const ConfirmDeleteDialog = (props: ConfirmDeleteDialogProps) => {
       role="alertdialog"
       open={open}
       onOpenChange={setOpen}
-    >
-      <div className="nb-recipe-row">
-        <Button variant="standard" size="S" text="Cancel" onClick={() => setOpen(false)} />
-        <Button
-          variant="filled"
-          size="S"
-          rounded="R"
-          text={confirmLabel}
-          onClick={() => {
-            setOpen(false);
-            onConfirm();
-          }}
-        />
-      </div>
-    </Dialog>
+      footerActions={
+        <div className="nb-panel__bay-row">
+          <Button variant="standard" size="S" text="Cancel" onClick={() => setOpen(false)} />
+          <Button
+            variant="filled"
+            size="S"
+            rounded="R"
+            text={confirmLabel}
+            onClick={() => {
+              setOpen(false);
+              onConfirm();
+            }}
+          />
+        </div>
+      }
+    />
   );
 };
 
@@ -83,27 +86,45 @@ const CrewManifest = () => {
 
   return (
     <div className="nb-recipe-col">
-      <Text component="h6" variant="header6">Crew manifest</Text>
-      <div className="nb-recipe-list">
-        {crew.map((member) => (
-          <div key={member.id} className="nb-recipe-list__item">
-            <div>
-              <Text component="span" variant="body1">{member.name}</Text>
-              <Text component="span" variant="body3">{member.role}</Text>
+      <Panel
+        title="Crew Manifest"
+        headerActions={
+          <Button
+            variant="standard"
+            size="S"
+            rounded="R"
+            leftIcon={<ArrowPathIcon aria-hidden="true" />}
+            text="Restore"
+            disabled={crew.length === initialCrew.length}
+            onClick={() => setCrew(initialCrew)}
+          />
+        }
+      >
+        <div className="nb-recipe-list">
+          {crew.map((member) => (
+            <div key={member.id} className="nb-recipe-list__item">
+              <div>
+                <Text component="span" variant="body1">{member.name}</Text>
+                <Text component="span" variant="body3" className="nb-recipe-list__sub">
+                  {member.role}
+                </Text>
+              </div>
+              <ConfirmDeleteDialog
+                text="Remove"
+                title={`Remove ${member.name}?`}
+                description={`${member.name} will be removed from the roster. This action cannot be undone.`}
+                confirmLabel="Remove"
+                onConfirm={() => removeMember(member)}
+              />
             </div>
-            <ConfirmDeleteDialog
-              text="Remove"
-              title={`Remove ${member.name}?`}
-              description={`${member.name} will be removed from the roster. This action cannot be undone.`}
-              confirmLabel="Remove"
-              onConfirm={() => removeMember(member)}
-            />
-          </div>
-        ))}
-        {crew.length === 0 && (
-          <Text component="span" variant="body3">All crew members removed.</Text>
-        )}
-      </div>
+          ))}
+          {crew.length === 0 && (
+            <div className="nb-recipe-list__empty">
+              <Text component="span" variant="body3">All crew members removed.</Text>
+            </div>
+          )}
+        </div>
+      </Panel>
     </div>
   );
 };

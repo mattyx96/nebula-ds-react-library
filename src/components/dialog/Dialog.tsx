@@ -5,6 +5,9 @@ import {XMarkIcon} from '@heroicons/react/24/solid';
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import {restoreNativeFocus} from '../../common/utils/restoreNativeFocus';
 import {Icon} from '../icon/Icon.tsx';
+import {IconButton} from '../button/IconButton.tsx';
+import {Panel, type PanelTitlePlacement} from '../panel/Panel.tsx';
+import {useTheme} from '../themeProvider/themeContext.ts';
 import {buttonVariants} from '../../variants';
 import {
   type MenuRounded,
@@ -25,10 +28,18 @@ export interface DialogProps extends ComponentPropsWithRef<'div'> {
   rightIcon?: ReactNode;
   /** The dialog title (labelled by the dialog). */
   title?: string;
+  /** Where the dialog title sits relative to the sculpted hull (`'outside'` by default). */
+  titlePlacement?: PanelTitlePlacement;
   /** Optional description rendered under the title. */
   description?: string;
   /** Content rendered inside the dialog body. */
   children?: ReactNode;
+  /** Optional action buttons docked into the bottom-right sculpted footer bay. */
+  footerActions?: ReactNode;
+  /** Emphasize the sculpted hull border in `--nb-primary-500` (defaults to `true`). */
+  accentBorder?: boolean;
+  /** Optional explicit hull corner radius in px (defaults to the active style preset). */
+  cornerRadius?: number;
   size?: MenuSize;
   variant?: MenuVariant;
   rounded?: MenuRounded;
@@ -51,6 +62,10 @@ export interface DialogProps extends ComponentPropsWithRef<'div'> {
   titleClassName?: string;
 }
 
+/**
+ * Nebula Dialog — powered by `@zag-js/dialog`, rendered inside a sculpted
+ * `Panel` hull over a frosted, center-luminous backdrop veil.
+ */
 export const Dialog = (props: DialogProps) => {
   const {
     trigger,
@@ -58,8 +73,12 @@ export const Dialog = (props: DialogProps) => {
     leftIcon,
     rightIcon,
     title,
+    titlePlacement = 'outside',
     description,
     children,
+    footerActions,
+    accentBorder = true,
+    cornerRadius,
     size,
     variant,
     rounded,
@@ -76,6 +95,8 @@ export const Dialog = (props: DialogProps) => {
     titleClassName,
     ...rest
   } = props;
+
+  const {theme, stylePreset} = useTheme();
 
   const service = useMachine(dialog.machine, {
     id: useId(),
@@ -107,30 +128,59 @@ export const Dialog = (props: DialogProps) => {
       </button>
       {api.open && (
         <Portal>
-          <div {...api.getBackdropProps()} className="nb-dialog__backdrop"/>
-          <div {...api.getPositionerProps()} className="nb-dialog__positioner">
+          <div
+            data-nb-theme={theme}
+            data-nb-style={stylePreset}
+            {...api.getBackdropProps()}
+            className="nb-dialog__backdrop"
+          />
+          <div
+            data-nb-theme={theme}
+            data-nb-style={stylePreset}
+            {...api.getPositionerProps()}
+            className="nb-dialog__positioner"
+          >
             <div
               {...api.getContentProps()}
               className={clsxMerge('nb-dialog__content', contentClassName)}
             >
-              <div className="nb-dialog__header">
-                {Boolean(title) && (
-                  <h2 {...api.getTitleProps()} className={clsxMerge('nb-dialog__title', titleClassName)}>
-                    {title}
-                  </h2>
-                )}
-                <button {...api.getCloseTriggerProps()} className="nb-dialog__close" aria-label="Close">
-                  <XMarkIcon width={16} height={16}/>
-                </button>
-              </div>
-              <div className="nb-dialog__body">
-                {Boolean(description) && (
-                  <p {...api.getDescriptionProps()} className="nb-dialog__description">
-                    {description}
-                  </p>
-                )}
-                {children}
-              </div>
+              <Panel
+                title={
+                  title ? (
+                    <h2
+                      {...api.getTitleProps()}
+                      className={clsxMerge('nb-dialog__title', titleClassName)}
+                    >
+                      {title}
+                    </h2>
+                  ) : undefined
+                }
+                titlePlacement={titlePlacement}
+                accentBorder={accentBorder}
+                cornerRadius={cornerRadius}
+                dockGap={10}
+                headerActions={
+                  <IconButton
+                    {...api.getCloseTriggerProps()}
+                    size="S"
+                    variant="standard"
+                    rounded="R"
+                    icon={<XMarkIcon/>}
+                    className="nb-dialog__close"
+                    aria-label="Close"
+                  />
+                }
+                footerActions={footerActions}
+              >
+                <div className="nb-dialog__body">
+                  {Boolean(description) && (
+                    <p {...api.getDescriptionProps()} className="nb-dialog__description">
+                      {description}
+                    </p>
+                  )}
+                  {children}
+                </div>
+              </Panel>
             </div>
           </div>
         </Portal>

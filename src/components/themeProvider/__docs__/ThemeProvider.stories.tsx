@@ -1,8 +1,8 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {ThemeProvider} from '../ThemeProvider.tsx';
-import {useTheme} from '../themeContext.ts';
+import {stylePresets, useTheme} from '../themeContext.ts';
 import {Button} from '../../button/Button.tsx';
-import {Paper} from '../../panel/Panel.tsx';
+import {Panel} from '../../panel/Panel.tsx';
 import {Text} from '../../typography/Typography.tsx';
 
 const meta = {
@@ -13,10 +13,9 @@ const meta = {
     docs: {
       description: {
         component: [
-          'Scopes a theme to a subtree by rendering `<div data-nb-theme="…">`. Every Nebula component below the wrapper switches semantic tokens; nested providers theme only their own subtree (see the SideBySide story).',
-          '**Whole-page apps: `target="document"`** puts the attribute on `<html>` instead — the page background *and anything portalled to `document.body`* (toasts, menus, dialogs) resolve the same theme. The default `subtree` mode leaves them on the light `:root` default, which shows as two themes on one dark page. Mount document mode once at the app root; nested document providers are not supported.',
-          '`theme` is a controlled prop that also seeds internal state; call `useTheme().setTheme` for a toggle. Without a provider, components render the light theme.',
-          'Gotcha (subtree mode): the attribute lives on the wrapper `<div>`, **not** on `<html>` — read theme-scoped CSS variables from the wrapper when using `getComputedStyle`.',
+          'Scopes both color theme (`data-nb-theme`: `light | dark`) and visual preset (`data-nb-style`: `apollo-ceramic` default, `bauhaus-74`, `gemini-orbital`, `classic`) to a subtree or the entire document.',
+          '**Whole-page apps: `target="document"`** puts both attributes on `<html>` so the page background *and portalled overlays* (`Dialog`, `Toast`, `Sheet`, `Select`) resolve the same theme and preset.',
+          'Call `useTheme()` to read or switch `{ theme, setTheme, stylePreset, setStylePreset }` at runtime.',
         ].join('\n\n'),
       },
     },
@@ -25,11 +24,12 @@ const meta = {
     theme: {
       control: {type: 'inline-radio'},
       options: ['light', 'dark'],
-      table: {
-        defaultValue: {
-          summary: 'light',
-        },
-      },
+      table: {defaultValue: {summary: 'light'}},
+    },
+    stylePreset: {
+      control: {type: 'inline-radio'},
+      options: stylePresets,
+      table: {defaultValue: {summary: 'apollo-ceramic'}},
     },
     target: {
       control: {type: 'inline-radio'},
@@ -49,6 +49,7 @@ const meta = {
   },
   args: {
     theme: 'light',
+    stylePreset: 'apollo-ceramic',
   },
 } satisfies Meta<typeof ThemeProvider>;
 
@@ -57,11 +58,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const DemoCard = ({label}: {label: string}) => (
-  <Paper outline="500" round="xs" renderTitle={<Text variant="header6">{label}</Text>}>
-    <div className="nb-demo-block">
-      <Text component="span" variant="body1">Themed content</Text>
+  <Panel surface="elevated" outline="200" renderTitle={<Text variant="header6">{label}</Text>}>
+    <div className="nb-demo-row">
+      <Button size="S" variant="standard" rounded="L" text="Inspect"/>
+      <Button size="S" variant="filled" rounded="R" text="Launch"/>
     </div>
-  </Paper>
+  </Panel>
 );
 
 export const Default: Story = {
@@ -79,6 +81,18 @@ export const Dark: Story = {
 };
 
 export const SideBySide: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: `<ThemeProvider theme="light">
+  <Panel surface="elevated" outline="200" title="Light subtree">...</Panel>
+</ThemeProvider>
+<ThemeProvider theme="dark">
+  <Panel surface="elevated" outline="200" title="Dark subtree">...</Panel>
+</ThemeProvider>`,
+      },
+    },
+  },
   render: () => (
     <div className="nb-demo-col">
       <ThemeProvider theme="light">
@@ -87,6 +101,29 @@ export const SideBySide: Story = {
       <ThemeProvider theme="dark">
         <DemoCard label="Dark subtree"/>
       </ThemeProvider>
+    </div>
+  ),
+};
+
+export const StylePresets: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: `{stylePresets.map((preset) => (
+  <ThemeProvider key={preset} theme="light" stylePreset={preset}>
+    <Panel surface="elevated" outline="200" title={preset}>...</Panel>
+  </ThemeProvider>
+))}`,
+      },
+    },
+  },
+  render: () => (
+    <div className="nb-demo-row">
+      {stylePresets.map((preset) => (
+        <ThemeProvider key={preset} theme="light" stylePreset={preset}>
+          <DemoCard label={preset}/>
+        </ThemeProvider>
+      ))}
     </div>
   ),
 };
@@ -122,11 +159,34 @@ export const WholeDocument: Story = {
         story:
           'The mode for whole-page apps: the theme attribute lands on `<html>`, so the page background and portalled overlays resolve one theme. In the default `subtree` mode they keep the light `:root` default.',
       },
+      source: {
+        code: `<ThemeProvider theme="light" stylePreset="apollo-ceramic" target="document">
+  <FlashProvider>
+    <ToastProvider placement="bottom-end">
+      <App />
+    </ToastProvider>
+  </FlashProvider>
+</ThemeProvider>`,
+      },
     },
   },
 };
 
 export const Interactive: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: `const {theme, setTheme, stylePreset, setStylePreset} = useTheme();
+
+<Button
+  variant="outlined"
+  rounded="R"
+  text={\`Switch to \${theme === 'light' ? 'dark' : 'light'}\`}
+  onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+/>`,
+      },
+    },
+  },
   render: () => {
     const Toggle = () => {
       const {theme, setTheme} = useTheme();

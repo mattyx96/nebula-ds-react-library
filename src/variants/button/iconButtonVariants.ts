@@ -29,10 +29,6 @@ export const buttonIconIconVariants = cva(
         Default: '',
         R: '',
         L: '',
-        RTop: '',
-        RBottom: '',
-        LTop: '',
-        LBottom: '',
       },
     },
     defaultVariants: {

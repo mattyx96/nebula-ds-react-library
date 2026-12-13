@@ -26,7 +26,7 @@
 
   font-family: var(--nb-font-families-orbitron);
 
-  background-color: var(--nb-background-secondary-default);
+  background-color: var(--nb-paper-background-primary);
   border: var(--nb-border-1) solid var(--nb-background-accent-500);
   border-radius: var(--nb-border-radius-default);
 }
@@ -35,18 +35,6 @@
    so a closed menu's panel stays rendered/focusable. Restore the hidden rule. */
 .nb-menu__content[hidden] {
   display: none;
-}
-
-.nb-menu__content--round-no {
-  border-bottom-left-radius: var(--nb-border-radius-default);
-}
-
-.nb-menu__content--round-xs {
-  border-bottom-left-radius: var(--nb-paper-border-radius-md);
-}
-
-.nb-menu__content--round-lg {
-  border-bottom-left-radius: var(--nb-paper-border-radius-big);
 }
 
 .nb-menu__content--outline-700 {
@@ -132,18 +120,18 @@
   transform: rotate(180deg);
 }
 
-/* ---- Sizes (items scale with the trigger size) ---- */
+/* ---- Sizes (items scale with the trigger size; keep >= 12px for readability) ---- */
 .nb-menu--size-s .nb-menu__item {
   padding: var(--nb-2) var(--nb-3);
-  font-size: var(--nb-font-size-1);
+  font-size: var(--nb-font-size-2);
 }
 
 .nb-menu--size-m .nb-menu__item {
   padding: var(--nb-3) var(--nb-4);
-  font-size: var(--nb-font-size-2);
+  font-size: var(--nb-font-size-3);
 }
 
 .nb-menu--size-l .nb-menu__item {
   padding: var(--nb-4) var(--nb-5);
-  font-size: var(--nb-font-size-3);
+  font-size: var(--nb-font-size-4);
 }

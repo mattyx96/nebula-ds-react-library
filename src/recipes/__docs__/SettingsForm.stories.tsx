@@ -1,17 +1,16 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {useState} from 'react';
-import {ChevronDownIcon} from '@heroicons/react/24/solid';
+import {ArrowRightIcon, ChevronDownIcon} from '@heroicons/react/24/solid';
 import {Button} from '../../components/button/Button';
-import {Checkbox} from '../../components/checkbox/Checkbox';
 import {FlashProvider} from '../../components/flash/FlashProvider';
 import {useFlash} from '../../components/flash/flashContext';
 import {ToastProvider} from '../../components/toast/Toast';
 import {useToast} from '../../components/toast/toastContext';
 import {Input} from '../../components/input/Input';
-import {Paper} from '../../components/panel/Panel';
-import {RadioGroup} from '../../components/radioGroup/RadioGroup';
+import {Panel} from '../../components/panel/Panel';
+import {SegmentedControl} from '../../components/segmentedControl/SegmentedControl';
 import {Select} from '../../components/select/Select';
-import {Text} from '../../components/typography/Typography';
+import {Switch} from '../../components/switch/Switch';
 
 const languages = [
   {value: 'en', label: 'English'},
@@ -25,13 +24,13 @@ const themes = [
   {value: 'dark', label: 'Dark'},
 ];
 
-const chevron = <ChevronDownIcon width={16} height={16} />;
+const chevron = <ChevronDownIcon width={16} height={16} aria-hidden="true" />;
 
 type SettingsValues = {
   displayName: string;
   email: string;
   language: string[];
-  theme: string | null;
+  theme: string;
   alerts: boolean;
   reports: boolean;
 };
@@ -48,17 +47,19 @@ const defaultSettings: SettingsValues = {
 const SettingsForm = () => {
   const {flash} = useFlash();
   const toast = useToast();
+  const [savedSnapshot, setSavedSnapshot] = useState<SettingsValues>(defaultSettings);
   const [values, setValues] = useState<SettingsValues>(defaultSettings);
   const [saved, setSaved] = useState(false);
 
-  const isDirty = JSON.stringify(values) !== JSON.stringify(defaultSettings);
+  const isDirty = JSON.stringify(values) !== JSON.stringify(savedSnapshot);
 
   const reset = () => {
-    setValues(defaultSettings);
+    setValues(savedSnapshot);
     setSaved(false);
   };
 
   const save = () => {
+    setSavedSnapshot(values);
     setSaved(true);
     flash('success');
     toast.success({
@@ -69,64 +70,96 @@ const SettingsForm = () => {
 
   return (
     <form
-      className="nb-recipe-form"
+      className="nb-recipe-form nb-recipe-form--wide"
       onSubmit={(event) => {
         event.preventDefault();
-        save();
+        if (isDirty) save();
       }}
     >
-      <Paper
-        round="lg"
-        outline="500"
-        renderTitle={<Text component="h6" variant="header6">Preferences</Text>}
-        renderActions={
-          <div className="nb-recipe-row">
-            <Button variant="standard" size="S" text="Reset" onClick={reset} disabled={!isDirty} />
-            <Button type="submit" size="S" rounded="R" text={saved ? 'Saved' : 'Save changes'} disabled={!isDirty} />
+      <Panel
+        title="Preferences"
+        footerActions={
+          <div className="nb-panel__bay-row">
+            <Button
+              variant="standard"
+              size="S"
+              text="Reset"
+              onClick={reset}
+              disabled={!isDirty}
+            />
+            <Button
+              type="submit"
+              variant="filled"
+              size="S"
+              rounded="R"
+              rightIcon={<ArrowRightIcon aria-hidden="true" />}
+              text={saved && !isDirty ? 'Saved' : 'Save changes'}
+              disabled={!isDirty}
+            />
           </div>
         }
       >
         <div className="nb-recipe-fields">
-          <Input
-            label="Display name"
-            placeholder="Your name"
-            value={values.displayName}
-            onChange={(event) => setValues({...values, displayName: event.target.value})}
-          />
-          <Input
-            label="Email"
-            type="email"
-            placeholder="you@example.com"
-            value={values.email}
-            onChange={(event) => setValues({...values, email: event.target.value})}
-          />
-          <Select
-            label="Language"
-            placeholder="Pick a language"
-            indicator={chevron}
-            items={languages}
-            value={values.language}
-            onValueChange={(language) => setValues({...values, language})}
-          />
-          <RadioGroup
-            label="Theme"
-            orientation="horizontal"
-            items={themes}
-            value={values.theme}
-            onValueChange={(theme) => setValues({...values, theme})}
-          />
-          <Checkbox
-            label="Receive mission alerts"
-            checked={values.alerts}
-            onCheckedChange={(checked) => setValues({...values, alerts: checked === true})}
-          />
-          <Checkbox
-            label="Receive weekly reports"
-            checked={values.reports}
-            onCheckedChange={(checked) => setValues({...values, reports: checked === true})}
-          />
+          <Panel
+            surface="default"
+            outline="200"
+            title="Operator Profile"
+          >
+            <div className="nb-recipe-fields">
+              <Input
+                label="Display name"
+                placeholder="Your name"
+                value={values.displayName}
+                onChange={(event) => setValues({...values, displayName: event.target.value})}
+              />
+              <Input
+                label="Email"
+                type="email"
+                placeholder="you@example.com"
+                value={values.email}
+                onChange={(event) => setValues({...values, email: event.target.value})}
+              />
+              <Select
+                label="Language"
+                variant="standard"
+                placeholder="Pick a language"
+                indicator={chevron}
+                items={languages}
+                value={values.language}
+                onValueChange={(language) => setValues({...values, language})}
+                className="nb-recipe-select-full"
+              />
+            </div>
+          </Panel>
+
+          <Panel
+            surface="default"
+            outline="200"
+            title="Interface & Alerts"
+          >
+            <div className="nb-recipe-fields">
+              <SegmentedControl
+                label="Theme"
+                options={themes}
+                value={values.theme}
+                onValueChange={(theme) => setValues({...values, theme})}
+              />
+              <div className="nb-recipe-switches">
+                <Switch
+                  label="Receive mission alerts"
+                  checked={values.alerts}
+                  onCheckedChange={(checked) => setValues({...values, alerts: checked})}
+                />
+                <Switch
+                  label="Receive weekly reports"
+                  checked={values.reports}
+                  onCheckedChange={(checked) => setValues({...values, reports: checked})}
+                />
+              </div>
+            </div>
+          </Panel>
         </div>
-      </Paper>
+      </Panel>
     </form>
   );
 };
@@ -140,7 +173,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A profile/settings editor. Groups `Input`, `Select`, `RadioGroup` and `Checkbox` in one `Paper`, tracks dirty state against a default snapshot and disables the actions until something changes. Saving fires a success `Flash` and `Toast`.',
+          'A multi-section profile & preferences editor housed in a sculpted `Panel` with half-pill `footerActions` (`Reset` + `Save changes`). Groups `Operator Profile` (`Input`, `Select variant="standard"`) and `Interface & Alerts` (`SegmentedControl`, `Switch`) into nested flat `Panel` (`surface="default"`) cards with paired `Flash` and `Toast` feedback.',
       },
     },
   },

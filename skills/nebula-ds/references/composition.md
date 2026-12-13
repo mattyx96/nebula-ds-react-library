@@ -1,113 +1,149 @@
 # Composition
 
-How pieces combine into screens. All names import from
-`'nebula-ds-react-library'`.
+How Nebula components snap together into screens. Every example uses only
+public exports from `'nebula-ds-react-library'`.
 
 ## Provider order (fixed)
 
 ```jsx
-<ThemeProvider theme="light">
+<ThemeProvider theme="light" stylePreset="apollo-ceramic" target="document">
   <FlashProvider>
-    <ToastProvider placement="bottom-end">
-      <App />
+    <ToastProvider>
+      <App/>
     </ToastProvider>
   </FlashProvider>
 </ThemeProvider>
 ```
 
-`ThemeProvider` is the only required one. `useFlash()` throws outside
-`FlashProvider` — that is intentional; mount the provider instead of working
-around it.
+- Always this nesting: `ThemeProvider` outermost (with `target="document"` for
+  whole-page apps so `<html>` and portalled dialogs/menus/toasts inherit both
+  `data-nb-theme` and `data-nb-style`), then `FlashProvider`, then
+  `ToastProvider`.
+- `useFlash()` throws outside `FlashProvider` by design.
+- Omit `ThemeProvider` only if you want light Apollo Ceramic defaults everywhere.
 
-## A page = one FramePanel
-
-Wrap the page (or a major section) in a `FramePanel` and fill the slots;
-never draw the frame geometry yourself.
-
-```jsx
-<FramePanel
-  title="Ship status"                 // or renderTitle — never both
-  renderHeader={<ThemeToggle/>}       // opposite the title
-  renderSide={<IconActions/>}         // collapses to a strip on mobile
-  renderFooter={<SaveBackRow/>}
->
-  {content}                           // Panel cards, forms, tables
-</FramePanel>
-```
-
-`inverse` mirrors every slot position — flip the footer primary's corner
-from `R*` to `L*` to keep the heavy corner opening toward the edge.
-
-## A card = one Panel
+## A page / console = one sculpted Panel
 
 ```jsx
 <Panel
-  outline="500"
-  round="lg"
-  className="app-grid__full"          // layout only, never internals
-  renderTitle={<Text component="h6" variant="header6">Crew</Text>}
-  renderActions={<Button variant="filled" rounded="R">Save</Button>}
+  title="Ship Status"
+  headerActions={
+    <PanelActionGroup
+      items={[
+        {id: 'alerts', label: 'Alerts', icon: <BellIcon/>, iconOnly: true},
+        {id: 'export', label: 'Export', variant: 'outlined', onClick: exportLog},
+      ]}
+    />
+  }
+  leftSideActions={
+    <PanelActionGroup
+      orientation="vertical"
+      items={[
+        {id: 'telemetry', label: 'Telemetry', icon: <SignalIcon/>, iconOnly: true, variant: 'filled', rounded: 'L'},
+        {id: 'settings', label: 'Settings', icon: <Cog6ToothIcon/>, iconOnly: true, rounded: 'L'},
+      ]}
+    />
+  }
+  footerActions={
+    <PanelActionGroup
+      items={[
+        {id: 'back', label: 'Back', onClick: goBack},
+        {id: 'save', label: 'Save changes', variant: 'filled', onClick: save},
+      ]}
+    />
+  }
 >
-  <Text component="p" variant="body1">…</Text>
+  {children}
 </Panel>
 ```
 
-## A form
+- `Panel` is Nebula 2.0's **unified container** (`FramePanel` and
+  `FrameConnector` were removed in 2.0). Passing any bay or hull prop
+  (`headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`,
+  `titlePlacement`, `accentBorder`, `cornerRadius`, `bayOutset`, or `scooped`)
+  automatically engages the sculpted SVG hull.
+- `titlePlacement="outside"` (default) carves a clean concave bay for `title`
+  symmetric with `headerActions`. Set `titlePlacement="inside"` when the title
+  should live inside a full-height hull roof.
+- Use `leftSideActions` (navigation) and/or `rightSideActions` (quick utilities)
+  independently. Wrap bay items in `PanelActionGroup` so compact widths
+  (`< 560px`) automatically collapse extra items into a three-dots overflow
+  `Menu` / mobile `Sheet` while preserving pill / half-pill stacking.
+- Full working reference: `examples/app-shell/AppShellExample.tsx` and
+  Storybook **Recipes / Scooped Workspace**.
 
-Controlled fields in one state object; validate on submit; surface errors
-through each control's error path:
+## Horizontal button stacking
 
-```jsx
-const [values, setValues] = useState({email: '', role: []});
-const [submitted, setSubmitted] = useState(false);
-
-const emailError = submitted && !/^\S+@\S+\.\S+$/.test(values.email)
-  ? ['Enter a valid email'] : undefined;
-
-<Input label="Email" isRequired value={values.email}
-       onChange={(e) => setValues({...values, email: e.target.value})}
-       errors={emailError}/>
-
-<Select label="Role" items={roles} value={values.role}
-        onValueChange={(role) => setValues({...values, role})}/>
-```
-
-- `Input` renders its own `errors` list.
-- `Select`/`RadioGroup`/`Checkbox` take `invalid` + an error line you render.
-- `Checkbox` submits: pass `name` + `value` and it participates in forms.
-
-## Submit = flash + toast, always together
+Adjacent horizontal buttons must form a full pill (`< - - >`) or half-pill
+(`- - >` or `< - -`) using `rounded="Default" | "R" | "L"`:
 
 ```jsx
-const {flash} = useFlash();
-const toast = useToast();
+{/* Half-pill footer stack: - - > */}
+<div className="nb-panel__bay-row">
+  <Button variant="standard" size="S" text="Cancel"/>
+  <Button variant="filled" size="S" rounded="R" text="Save"/>
+</div>
 
-function onSubmit(e) {
-  e.preventDefault();
-  setSubmitted(true);
-  if (invalid) {
-    flash('error');
-    toast.error({title: 'Cannot save', description: 'Check the fields.'});
-    return;
-  }
-  flash('success');
-  toast.success({title: 'Saved', description: 'Configuration persisted.'});
-}
+{/* Full-pill toolbar stack: < - - > */}
+<div className="nb-panel__bay-row">
+  <Button variant="standard" size="S" rounded="L" text="Prev"/>
+  <Button variant="standard" size="S" text="Today"/>
+  <Button variant="standard" size="S" rounded="R" text="Next"/>
+</div>
 ```
 
-## Responsive actions (Menu switches itself)
+Never point a rounded cap inward into a sibling (`> - -`, `- > -`, `> > >`).
 
-`Menu` is responsive by default: `mode="auto"` renders the dropdown on
-desktop and a bottom **sheet** below its `breakpoint` (pass `title`/
-`description` for the sheet header). Pin a presentation with
-`mode="menu"` or `mode="sheet"`; reach for the standalone `Sheet` component
-only when the trigger is not a menu (custom bottom drawers).
+## Nested module cards = flat Panel
 
-Frame actions step down a size on mobile:
-`const size = isMobile ? 'S' : 'M'`.
+```jsx
+<Panel
+  surface="default"
+  outline="200"
+  title="Telemetry Module"
+>
+  {fields}
+</Panel>
+```
 
-## Complete page reference
+- When no bay/hull props are passed, `Panel` renders as a zero-overhead flat
+  CSS surface with uniform clean corners (`round` was removed in 2.0) and
+  explicit background elevation (`surface="default | subtle | elevated"`) plus
+  hairline borders (`outline="50 | 200 | 500 | 700"`, default `'200'`).
+- **Nesting rule**: scoop only the outer shell/console; keep nested `Panel`
+  cards flat (`surface="default"`, `outline="200"`). Do not nest sculpted hulls
+  inside sculpted hulls.
 
-[`examples/app-shell`](../../../examples/app-shell) in the repo — frame +
-header actions + side stack + footer with the one primary + lifted form
-state + feedback, with a slot map in its README.
+## Forms & feedback wiring
+
+- Wrap forms in `<form noValidate>` around a sculpted `Panel` (putting Submit +
+  Reset/Clear in `footerActions`) with flat nested `Panel` (`surface="default"`)
+  sections for field groups.
+- Keep `variant="filled"` for the primary submit button (`type="submit"`).
+  Always pass `variant="standard"` on `Select` inside forms and toolbars so the
+  dropdown trigger does not compete with the primary CTA.
+- Inline errors: `Input` renders its `errors: string[]`; `Select`, `Checkbox`,
+  `RadioGroup` take `invalid` and you render a `<Text variant="body3">` line
+  next to them.
+- For hardware/preference controls, prefer `Switch` (on/off rocker),
+  `SegmentedControl` (2–4 mutually exclusive modes), and `Slider` (stepped or
+  continuous range).
+- On submit result, call **both**:
+
+```jsx
+flash('error');
+toast.error({title: 'Cannot save', description: 'Check the highlighted fields.'});
+// or on success:
+flash('success');
+toast.success({title: 'Saved', description: 'Changes have been persisted.'});
+```
+
+## Responsive behaviour & button menus
+
+- **`PanelActionGroup`** auto-collapses secondary actions into a three-dots
+  overflow `Menu` / bottom `Sheet` below `560px` container width.
+- **`Menu` / `<Button menu={...} />`** switches from a popover dropdown to a
+  bottom `Sheet` on mobile (`mode="auto"`, the default). Do not build your own
+  `useBreakpoint` wrapper around `Menu` and `Sheet`.
+- **`useBreakpoint()`** returns `{current, isDesktop, isMobile, isTablet}`
+  when your *own* layout needs to branch (e.g. grid columns).

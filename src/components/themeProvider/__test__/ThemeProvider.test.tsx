@@ -83,16 +83,37 @@ describe('ThemeProvider', () => {
     expect(themes).toEqual(['light', 'dark']);
   });
 
-  it('target="document" reflects the theme on <html> and cleans up on unmount', () => {
+  it('defaults to apollo-ceramic stylePreset and allows switching presets', () => {
+    const PresetToggle = () => {
+      const {stylePreset, setStylePreset} = useTheme();
+      return (
+        <button type="button" onClick={() => setStylePreset('bauhaus-74')}>
+          {stylePreset}
+        </button>
+      );
+    };
+    const {container} = render(
+      <ThemeProvider>
+        <PresetToggle/>
+      </ThemeProvider>
+    );
+    expect(container.querySelector('[data-nb-style="apollo-ceramic"]')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name: 'apollo-ceramic'}));
+    expect(container.querySelector('[data-nb-style="bauhaus-74"]')).toBeTruthy();
+  });
+
+  it('target="document" reflects the theme and stylePreset on <html> and cleans up on unmount', () => {
     const {unmount} = render(
-      <ThemeProvider theme="dark" target="document">
+      <ThemeProvider theme="dark" stylePreset="gemini-orbital" target="document">
         <Consumer/>
       </ThemeProvider>
     );
     expect(document.documentElement.getAttribute('data-nb-theme')).toBe('dark');
+    expect(document.documentElement.getAttribute('data-nb-style')).toBe('gemini-orbital');
     expect(screen.getByTestId('consumer')).toHaveTextContent('dark');
     unmount();
     expect(document.documentElement.hasAttribute('data-nb-theme')).toBe(false);
+    expect(document.documentElement.hasAttribute('data-nb-style')).toBe(false);
   });
 
   it('target="document" renders no wrapper and follows setTheme on <html>', () => {

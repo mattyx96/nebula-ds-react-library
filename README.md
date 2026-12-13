@@ -1,11 +1,14 @@
 # nebula-ds-react-library
 
 React implementation of the **Nebula Design System** — a retro-futuristic,
-LCARS-inspired component library. Orbitron + Roboto Mono, one signature
-orange, structure drawn as frames, everything token-driven.
+1970s space-age / Bauhaus / LCARS component library. Apollo Ceramic default
+(`Michroma` sci-fi display + `Instrument Sans` UI/body + `Fragment Mono`
+telemetry, plus `bauhaus-74`, `gemini-orbital`, and `classic` presets), one
+signature orange, unified flat + sculpted `Panel` hulls, everything token-driven.
 
 - **Storybook:** https://nebula-ds-react-library.irongalaxy.space
 - **Design language (read this before styling anything):** [`docs/DESIGN_LANGUAGE.md`](docs/DESIGN_LANGUAGE.md)
+- **Migration guide (v0.3 → v2.0 breaking changes):** [`docs/MIGRATION.md`](docs/MIGRATION.md)
 - **Palette and color roles:** [`docs/PALETTE.md`](docs/PALETTE.md)
 - **Copyable full-page examples:** [`examples/`](examples/)
 - **Tokens repository:** https://github.com/mattyx96/nebula-ds-tokens
@@ -20,13 +23,12 @@ bundled).
 pnpm add nebula-ds-react-library @heroicons/react class-variance-authority clsx
 ```
 
-**1. Load the fonts** — Orbitron and Roboto Mono are required, in `<head>`:
+**1. Load the fonts** — `Michroma` (sci-fi display), `Instrument Sans` (clean UI & body), and `Fragment Mono` (telemetry) are used by the default Apollo Ceramic preset (add `Space Grotesk` / `Space Mono` / `Exo 2` / `Orbitron` / `Roboto Mono` if using other presets):
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
 ```
 
 **2. Import the stylesheet** once, in your entry file:
@@ -44,7 +46,7 @@ import {
 } from 'nebula-ds-react-library';
 
 root.render(
-  <ThemeProvider theme="light">
+  <ThemeProvider theme="light" target="document">
     <FlashProvider>
       <ToastProvider placement="bottom-end">
         <App />
@@ -61,8 +63,8 @@ Only `ThemeProvider` is strictly required; add the others when you use
 
 ```jsx
 import {
-  Button, IconButton, Text, Panel, FramePanel,
-  Input, Checkbox, Select, RadioGroup,
+  Button, IconButton, Text, Panel, PanelActionGroup,
+  Input, Checkbox, Select, RadioGroup, Switch, SegmentedControl, Slider,
   Menu, Sheet, Dialog,
   useToast, useFlash, useTheme,
 } from 'nebula-ds-react-library';
@@ -77,8 +79,24 @@ import { PlusIcon, TrashIcon } from '@heroicons/react/24/solid';
 <Input label="Email" type="email" value={v} onChange={e => setV(e.target.value)}
        errors={submitted && !valid ? ['Enter a valid email'] : undefined} />
 
-<Panel outline="500" round="lg" renderTitle={<Text component="h6" variant="header6">Crew</Text>}>
-  <Text component="p" variant="body1">Content…</Text>
+{/* Flat nested card (pure CSS) */}
+<Panel surface="default" outline="200" title="Crew">
+  <Text component="p" variant="body2">Content…</Text>
+</Panel>
+
+{/* Sculpted SVG hull (auto-engaged by any bay prop) */}
+<Panel
+  title="Bridge Console"
+  footerActions={
+    <PanelActionGroup
+      items={[
+        { id: 'cancel', label: 'Cancel', variant: 'standard', onClick: cancel },
+        { id: 'save', label: 'Save', variant: 'filled', rounded: 'R', onClick: save },
+      ]}
+    />
+  }
+>
+  <Text component="p" variant="body2">Workspace content…</Text>
 </Panel>
 ```
 
@@ -87,26 +105,29 @@ import { PlusIcon, TrashIcon } from '@heroicons/react/24/solid';
 | Group | Exports |
 | --- | --- |
 | **Actions** | `Button`, `IconButton` |
-| **Forms** | `Input`, `Select`, `Checkbox`, `RadioGroup` |
-| **Overlays** | `Dialog`, `Sheet`, `Menu` (responsive menu → sheet), `ToastProvider`, `Toaster`, `useToast`, `createToastStore` |
+| **Forms & hardware** | `Input` (with optional LCARS stacked `action`), `Select`, `Checkbox`, `RadioGroup`, `Switch`, `SegmentedControl`, `Slider` |
+| **Overlays** | `Dialog` (frosted backdrop + sculpted `Panel` hull), `Sheet`, `Menu` (responsive menu → sheet), `ToastProvider`, `Toaster`, `useToast`, `createToastStore` |
 | **Feedback** | `FlashProvider`, `useFlash` (`flash('error' \| 'success')` blinks the whole UI) |
-| **Layout & frames** | `FramePanel` (page frame), `Panel` (card, alias `Paper`), `FrameConnector`, `Horizon` (decorative line band) |
-| **Typography** | `Text` — Orbitron display/headers (`display1-2`, `header1-6`, `button`, `caption`), Roboto Mono body (`body1-5`) |
-| **Theme & utils** | `ThemeProvider`, `useTheme`, `themes`, `Icon` (icon sizing wrapper), `useBreakpoint` |
+| **Layout & hulls** | `Panel`, `PanelActionGroup` (unified flat hierarchy card + sculpted SVG hull — replaces `FramePanel` & `FrameConnector`; deprecated alias `Paper`), `Horizon` (`orbital` / `solar` / `telemetry` / `classic`) |
+| **Typography** | `Text` — display/headers (`display1-2`, `header1-6`, `button`, `caption`), monospace body (`body1-5`) |
+| **Theme & utils** | `ThemeProvider` (`theme` + `stylePreset`), `useTheme`, `themes`, `stylePresets`, `Icon`, `useBreakpoint` |
 | **Tokens** | `config` namespace from `nebula-ds-tokens` (`lightJsTokens`, `darkJsTokens`, `tw`, `utilities`) |
 
 ### The two contract rules agents break most often
 
-1. **Variant semantics are fixed** (see
+1. **Variant semantics & button stacking are fixed** (see
    [DESIGN_LANGUAGE.md](docs/DESIGN_LANGUAGE.md#button--variant-semantics-names-are-fixed)):
-   `filled` = the one primary action per view/panel; `standard` = secondary;
-   `outlined` = tertiary emphasis; `text` = inline/quiet.
-2. **Frame slots are positional** (see
+   `filled` = the one primary action per view/panel (`Select` inside forms
+   should pass `variant="standard"`); `standard` = secondary; `outlined` =
+   tertiary; `text` = inline/quiet. Horizontal rows form pills (`< - - >`) or
+   half-pills (`- - >`), never inward-pointing caps (`> - -`).
+2. **Unified `Panel` handles both flat cards and sculpted shells** (see
    [examples/app-shell](examples/app-shell)):
-   `FramePanel` takes `title` **or** `renderTitle` (never both), plus
-   `renderHeader`, `renderSide`, `renderSideHeader`, `renderFooter`;
-   `inverse` mirrors the frame; on mobile `renderSide` collapses into a strip
-   above the content.
+   `FramePanel` and `FrameConnector` were removed in 2.0. Pass bay props
+   (`headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`)
+   with `PanelActionGroup` on outer page/console shells to engage the sculpted
+   SVG hull; keep nested `Panel` cards flat (`surface="default"`,
+   `outline="200"`).
 
 ### Feedback wiring
 
@@ -150,14 +171,16 @@ attribute on `<html>` instead, so portals and background follow.
 ```
 
 ```jsx
-function App() {
-  const { theme, setTheme } = useTheme();
+function ThemeToggle() {
+  const { theme, setTheme, stylePreset, setStylePreset } = useTheme();
   return (
-    <ThemeProvider theme="light">
-      <Button variant="outlined" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
-        Toggle
-      </Button>
-    </ThemeProvider>
+    <Button
+      variant="outlined"
+      rounded="R"
+      onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+    >
+      {theme === 'light' ? 'Dark' : 'Light'} ({stylePreset})
+    </Button>
   );
 }
 ```
@@ -203,4 +226,4 @@ tag; publish and the GitHub Release only via the workflow).
 - [X] update everything to latest majors (Storybook 10, React 19, Vite 8, Vitest 4, TS 6)
 - [X] agent-usability layer (design language, examples, consumer skill —
       see [`rework/REWORK-006-agent-usability.md`](rework/REWORK-006-agent-usability.md))
-- [ ] accessibility pass (a11y addon, WCAG audit)
+- [X] accessibility pass (a11y addon, WCAG audit)

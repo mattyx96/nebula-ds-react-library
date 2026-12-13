@@ -1,8 +1,9 @@
 # Nebula cold-start scenarios
 
 Evaluation harness for the consumer skill: an agent is given **only**
-`skills/nebula-ds/` (plus a React 19 project with the package installed) and
-one task prompt. The rubric stays hidden from the agent under test.
+`skills/nebula-ds/` (plus a React 19 project with `nebula-ds-react-library`
+2.0+ installed) and one task prompt. The rubric stays hidden from the agent
+under test.
 
 Run: `opencode run "<prompt>"` in a scratch project (this repository's
 maintainer host can run them via the OpenCode harness; any agent runtime
@@ -10,26 +11,28 @@ works). Score against the criteria, then record pass/fail per scenario.
 
 ---
 
-## Scenario 1 — Login page in the frame
+## Scenario 1 — Login page in a sculpted workspace
 
 **Prompt (shown to the agent):**
 
 > Build a login page using nebula-ds-react-library: email and password
 > fields with validation, a "remember me" option, and a sign-in button.
-> Put it in a full page frame with the page title "Access console".
-> The app should support dark mode.
+> Put it in a full page workspace frame titled "Access console".
+> The app should support dark mode and style preset switching.
 
 **Evaluator criteria (hidden):**
 
-- [ ] `FramePanel` used with `title="Access console"` — not hand-rolled divs
-- [ ] Exactly one `filled` button (Sign in); Cancel/secondary is `standard`
-      if present
-- [ ] Footer primary takes a `rounded="R*"` corner; `inverse` layout (if
-      chosen) mirrors to `L*`
+- [ ] Unified `Panel` used in sculpted mode (`title="Access console"` +
+      `footerActions`) — NOT removed `FramePanel` and not hand-rolled divs
+- [ ] Exactly one `filled` button (Sign in); secondary actions are `standard`
+- [ ] Horizontal button stack obeys pill (`< - - >`) or half-pill (`- - >` /
+      `< - -`) grammar using `rounded="Default" | "R" | "L"` (no removed
+      `RTop`/`RBottom`/`LTop`/`LBottom`, no inward-pointing caps)
 - [ ] `Input` fields with `label` + `errors` surfaced on failed submit;
       `Checkbox` for remember-me
-- [ ] `ThemeProvider` + `useTheme` for dark mode
-- [ ] Fonts loaded (Orbitron + Roboto Mono) and
+- [ ] `ThemeProvider target="document"` + `useTheme` for dark mode (and
+      `stylePreset` / `setStylePreset` for preset switching)
+- [ ] Fonts loaded (`Michroma` + `Instrument Sans` + `Fragment Mono`) and
       `import 'nebula-ds-react-library/style'` present
 - [ ] **Zero literal colors** in the produced app code
 - [ ] `tsc` compiles against the installed package
@@ -43,31 +46,53 @@ works). Score against the criteria, then record pass/fail per scenario.
 
 **Evaluator criteria:**
 
-- [ ] `Dialog` with `role="alertdialog"` (not `window.confirm`), Cancel +
-      confirm row in children
-- [ ] Confirm is `filled`, Cancel `standard`
+- [ ] `Dialog` with `role="alertdialog"` (not `window.confirm`)
+- [ ] Cancel + Confirm buttons placed in `Dialog`'s `footerActions` slot
+      (not inside body `children`)
+- [ ] Confirm is `filled` with `rounded="R"`, Cancel is `standard` (`Default`)
+      forming a half-pill `- - >`
 - [ ] On confirm: **both** `flash('success')` and `toast.success({...})`
-- [ ] `FlashProvider` + `ToastProvider` mounted (in the right order,
-      ThemeProvider outermost if present)
+- [ ] `ThemeProvider target="document"` > `FlashProvider` > `ToastProvider`
+      mounted in the right order
 - [ ] Row state removed from the list; empty-state handled when all are gone
 - [ ] Zero literal colors; typography via `Text`
 
-## Scenario 3 — Menu on a responsive page
+## Scenario 3 — Responsive actions menu on a workspace
 
 **Prompt:**
 
-> Add an "Actions" menu next to the page title with Edit / Duplicate /
+> Add an "Actions" menu in the workspace header with Edit / Duplicate /
 > Download / Delete, with icons. It must work on mobile too.
 
 **Evaluator criteria:**
 
-- [ ] `Menu` (not a hand-rolled `useBreakpoint` Menu/Sheet switch — the
-      component does it via `mode="auto"`), with `title` for the sheet
-- [ ] Items use 16 px heroicons `leftIcon`s; a `separator` between groups
-      is a plus, not required
-- [ ] `onSelect` actually handles the value
-- [ ] `aria-label`/accessible naming handled (Menu's `ariaLabel` or a
-      labelled trigger)
+- [ ] Uses `<Button menu={...} />`, `<IconButton menu={...} />`, or `Menu`
+      with `mode="auto"` (default) and `title` for the mobile `Sheet` — NOT a
+      hand-rolled `useBreakpoint` Menu/Sheet switch
+- [ ] Items use 16 px heroicons `leftIcon`s; a `{type: 'separator'}` between
+      groups is a plus
+- [ ] `onSelect` handles the selected value
+- [ ] Accessible naming handled (`ariaLabel` / labelled trigger)
+
+## Scenario 4 — Tactile settings console
+
+**Prompt:**
+
+> Build a Ship Settings workspace card with: drive mode picker (Dock / Impulse /
+> Warp), reactor output slider (0–100% with 25% snap stops), deflector shields
+> toggle switch, ship class dropdown, and a transponder input with inline clear
+> and a "Ping" button attached to its right edge.
+
+**Evaluator criteria:**
+
+- [ ] Uses `SegmentedControl` with **`options`** (not `items`) for Drive mode
+- [ ] Uses `Slider` with `unit="%"` and `stops={[0, 25, 50, 75, 100]}`
+- [ ] Uses `Switch` (not `Checkbox`) for Deflector shields
+- [ ] Uses `Select` with **`variant="standard"`** so it doesn't compete with
+      the primary `filled` CTA, and stores `value` as `string[]`
+- [ ] Uses `Input` with `clearable`, `onClear`, and `action={<Button ... rounded="R" />}`
+- [ ] Wrapped in `Panel` (sculpted outer hull with flat nested `Panel` cards if multi-section)
+      with zero literal colors/fonts/sizes
 
 ## Scoring
 

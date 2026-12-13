@@ -36,14 +36,19 @@ exports[`RadioGroup > renders a group label and all options 1`] = `
     >
       <span
         aria-hidden="true"
-        class="nb-radio__control nb-radio nb-radio--size-m nb-radio--rounded-default"
+        class="nb-radio__control nb-radio nb-radio--size-m"
         data-orientation="vertical"
         data-part="item-control"
         data-scope="radio-group"
         data-ssr=""
         data-state="unchecked"
         id="radio-group:_r_0_:radio:control:apple"
-      />
+      >
+        <span
+          aria-hidden="true"
+          class="nb-radio__dot"
+        />
+      </span>
       <span
         class="nb-radio__label"
         data-orientation="vertical"
@@ -77,14 +82,19 @@ exports[`RadioGroup > renders a group label and all options 1`] = `
     >
       <span
         aria-hidden="true"
-        class="nb-radio__control nb-radio nb-radio--size-m nb-radio--rounded-default"
+        class="nb-radio__control nb-radio nb-radio--size-m"
         data-orientation="vertical"
         data-part="item-control"
         data-scope="radio-group"
         data-ssr=""
         data-state="unchecked"
         id="radio-group:_r_0_:radio:control:orange"
-      />
+      >
+        <span
+          aria-hidden="true"
+          class="nb-radio__dot"
+        />
+      </span>
       <span
         class="nb-radio__label"
         data-orientation="vertical"
@@ -118,14 +128,19 @@ exports[`RadioGroup > renders a group label and all options 1`] = `
     >
       <span
         aria-hidden="true"
-        class="nb-radio__control nb-radio nb-radio--size-m nb-radio--rounded-default"
+        class="nb-radio__control nb-radio nb-radio--size-m"
         data-orientation="vertical"
         data-part="item-control"
         data-scope="radio-group"
         data-ssr=""
         data-state="unchecked"
         id="radio-group:_r_0_:radio:control:mango"
-      />
+      >
+        <span
+          aria-hidden="true"
+          class="nb-radio__dot"
+        />
+      </span>
       <span
         class="nb-radio__label"
         data-orientation="vertical"

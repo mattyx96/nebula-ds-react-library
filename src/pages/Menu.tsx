@@ -1,17 +1,19 @@
 import {useState} from 'react';
 import {
   ChevronDownIcon,
+  EllipsisHorizontalIcon,
   PencilIcon,
   PlusIcon,
   TrashIcon,
 } from '@heroicons/react/24/solid';
+import {Button} from '../components/button/Button.tsx';
+import {IconButton} from '../components/button/IconButton.tsx';
 import {Menu, type MenuItem} from '../components/menu/Menu.tsx';
 import {Text} from '../components/typography/Typography.tsx';
 import {
   menuAlignVariants,
   menuOutlineVariants,
   menuRoundedVariants,
-  menuRoundVariants,
   menuSizeVariants,
   menuVariantVariants,
 } from '../variants/menu';
@@ -29,6 +31,16 @@ export const MenuPage = () => {
 
   return (
     <>
+      <div className="nb-demo-page-header">
+        <Text component="h1" variant="header2">
+          Menu (Responsive Dropdown → Sheet)
+        </Text>
+        <Text component="p" variant="body2" className="nb-demo-page-header__sub">
+          Repaired size-S item typography (10px → 12px) and bottom-sheet portal sizing. Shrink
+          below 768px to see automatic bottom-sheet conversion.
+        </Text>
+      </div>
+
       <section className="nb-demo-menu__section">
         <Text component="h2" variant="header2" className="nb-demo-menu__title">
           Default
@@ -127,18 +139,34 @@ export const MenuPage = () => {
 
       <section className="nb-demo-menu__section">
         <Text component="h2" variant="header2" className="nb-demo-menu__title">
-          Panel Rounds
+          Button &amp; IconButton Menu Prop
         </Text>
         <div className="nb-demo-menu__row">
-          {menuRoundVariants.map((round) => (
-            <Menu
-              key={round}
-              text={`Round ${round}`}
-              round={round}
-              indicator={chevron}
-              items={defaultItems}
-            />
-          ))}
+          <Button
+            variant="standard"
+            rounded="L"
+            text="File"
+            menu={{items: defaultItems, onSelect: setLastSelected}}
+          />
+          <Button
+            variant="outlined"
+            rounded="Default"
+            text="Export"
+            menu={{items: defaultItems, onSelect: setLastSelected}}
+          />
+          <Button
+            variant="filled"
+            rounded="Default"
+            text="Actions"
+            menu={{items: defaultItems, onSelect: setLastSelected}}
+          />
+          <IconButton
+            variant="standard"
+            rounded="R"
+            icon={<EllipsisHorizontalIcon/>}
+            aria-label="More actions"
+            menu={{items: defaultItems, align: 'end', onSelect: setLastSelected}}
+          />
         </div>
       </section>
 

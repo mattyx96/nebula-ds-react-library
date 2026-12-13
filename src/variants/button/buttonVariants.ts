@@ -19,10 +19,6 @@ export const buttonVariants = cva(
         Default: 'nb-button--rounded-default',
         R: 'nb-button--rounded-r',
         L: 'nb-button--rounded-l',
-        RTop: 'nb-button--rounded-rtop',
-        RBottom: 'nb-button--rounded-rbottom',
-        LTop: 'nb-button--rounded-ltop',
-        LBottom: 'nb-button--rounded-lbottom',
       },
     },
     defaultVariants: {

@@ -7,30 +7,33 @@ import {
   type ReactNode,
 } from 'react';
 import {clsxMerge} from '../../common/utils/classNameUtils';
-import {ThemeContext, themes, type Theme} from './themeContext';
+import {
+  ThemeContext,
+  stylePresets,
+  themes,
+  type StylePreset,
+  type Theme,
+} from './themeContext';
 
 import './ThemeProvider.css';
 
 export type ThemeProviderTarget = 'subtree' | 'document';
 
 export type ThemeProviderProps = {
-  /** Active theme (defaults to light). Controlled prop; also seeds internal state. */
+  /** Active color theme (defaults to `'light'`). Controlled prop; also seeds internal state. */
   theme?: Theme;
   /**
-   * Where the `data-nb-theme` attribute lands.
+   * Active Nebula style preset (defaults to `'apollo-ceramic'`).
+   * Built-in presets: `'apollo-ceramic'`, `'bauhaus-74'`, `'gemini-orbital'`, `'classic'`.
+   */
+  stylePreset?: StylePreset;
+  /**
+   * Where `data-nb-theme` and `data-nb-style` land.
    *
    * - `'subtree'` (default): on a wrapper `<div>`. Themes the subtree only —
-   *   the page background and anything portalled to `document.body` (toasts,
-   *   menus, dialogs) keep the `:root` light default. Use for themed islands
-   *   or side-by-side comparisons inside a page.
+   *   use for themed islands or side-by-side comparisons inside a page.
    * - `'document'`: on `<html>`, applied before paint. Themes the whole
    *   document, portalled overlays included — the mode for whole-page apps.
-   *   Mount once at the app root; a nested `'document'` provider is not
-   *   supported (they would fight over one attribute). Subtree providers may
-   *   still nest inside it (e.g. a light island in a dark app).
-   *
-   * In `'document'` mode no wrapper `<div>` is rendered, so `className` has
-   * no effect.
    */
   target?: ThemeProviderTarget;
   className?: string;
@@ -38,32 +41,54 @@ export type ThemeProviderProps = {
 };
 
 export const ThemeProvider = (props: ThemeProviderProps) => {
-  const {theme = 'light', target = 'subtree', className, children} = props;
+  const {
+    theme = 'light',
+    stylePreset = 'apollo-ceramic',
+    target = 'subtree',
+    className,
+    children,
+  } = props;
   const [current, setCurrent] = useState<Theme>(theme);
+  const [currentStyle, setCurrentStyle] = useState<StylePreset>(stylePreset);
 
   useEffect(() => {
     setCurrent(theme);
   }, [theme]);
 
-  // Document mode: reflect the theme on <html> before paint, so the page
-  // background and anything portalled outside the React tree resolve the
-  // same theme. The dark block is `:root[data-nb-theme="dark"]`, which
-  // outranks the `:root` light default, and the light default applies
-  // unchanged when the attribute is removed on unmount.
+  useEffect(() => {
+    setCurrentStyle(stylePreset);
+  }, [stylePreset]);
+
   useLayoutEffect(() => {
     if (target !== 'document') return;
     const root = document.documentElement;
     root.setAttribute('data-nb-theme', current);
-    return () => root.removeAttribute('data-nb-theme');
-  }, [current, target]);
+    root.setAttribute('data-nb-style', currentStyle);
+    return () => {
+      root.removeAttribute('data-nb-theme');
+      root.removeAttribute('data-nb-style');
+    };
+  }, [current, currentStyle, target]);
 
   const setTheme = useCallback((next: Theme) => {
     setCurrent(next);
   }, []);
 
+  const setStylePreset = useCallback((next: StylePreset) => {
+    setCurrentStyle(next);
+  }, []);
+
   const value = useMemo(
-    () => ({theme: current, setTheme, themes}),
-    [current, setTheme]
+    () => ({
+      theme: current,
+      setTheme,
+      themes,
+      stylePreset: currentStyle,
+      setStylePreset,
+      stylePresets,
+      target,
+    }),
+    [current, setTheme, currentStyle, setStylePreset, target]
   );
 
   if (target === 'document') {
@@ -78,6 +103,7 @@ export const ThemeProvider = (props: ThemeProviderProps) => {
     <ThemeContext.Provider value={value}>
       <div
         data-nb-theme={current}
+        data-nb-style={currentStyle}
         className={clsxMerge('nb-theme-provider', className)}
       >
         {children}

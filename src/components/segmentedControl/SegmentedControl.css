@@ -1,0 +1,83 @@
+/* Nebula SegmentedControl — Sculpted Segmented Rail */
+
+.nb-segmented {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nb-2);
+  width: 100%;
+}
+
+.nb-segmented--disabled {
+  opacity: var(--nb-button-opacity-disabled);
+}
+
+.nb-segmented__label {
+  font-family: var(--nb-font-families-orbitron);
+  font-weight: var(--nb-font-weights-orbitron-3);
+  font-size: var(--nb-font-size-2);
+  line-height: var(--nb-line-heights-2);
+  color: var(--nb-background-contrast-primary-500);
+}
+
+.nb-segmented__rail {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--nb-button-md);
+  padding: var(--nb-1);
+  background-color: var(--nb-background-secondary-default);
+  border: var(--nb-border-1) solid var(--nb-background-accent-200);
+  border-radius: var(--nb-border-radius-50) var(--nb-border-radius-300) var(--nb-border-radius-300)
+    var(--nb-border-radius-50);
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.nb-segmented__pill {
+  position: absolute;
+  top: var(--nb-1);
+  bottom: var(--nb-1);
+  left: 0;
+  border-radius: var(--nb-border-radius-20) var(--nb-border-radius-250) var(--nb-border-radius-250)
+    var(--nb-border-radius-20);
+  background-color: var(--nb-primary-500);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.nb-segmented__option {
+  position: relative;
+  z-index: 1;
+  padding: var(--nb-3) var(--nb-5);
+  font-family: var(--nb-font-families-orbitron);
+  font-size: var(--nb-font-size-2);
+  font-weight: var(--nb-font-weights-orbitron-2);
+  color: var(--nb-background-contrast-primary-500);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.nb-segmented__option:focus-visible {
+  outline: var(--nb-border-1) solid var(--nb-background-contrast-primary-500);
+  outline-offset: -2px;
+  border-radius: var(--nb-border-radius-20);
+}
+
+.nb-segmented__option:disabled {
+  cursor: not-allowed;
+  opacity: var(--nb-button-opacity-disabled);
+}
+
+.nb-segmented__option--active {
+  color: var(--nb-button-text-color-primary);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-segmented__pill,
+  .nb-segmented__option {
+    transition: none;
+  }
+}

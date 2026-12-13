@@ -9,11 +9,7 @@ const sizes = ['L', 'M', 'S'] as const;
 const rounded = [
   'Default',
   'R',
-  'RTop',
-  'RBottom',
   'L',
-  'LTop',
-  'LBottom',
 ] as const;
 const variants = ['filled', 'outlined', 'standard', 'text'] as const;
 

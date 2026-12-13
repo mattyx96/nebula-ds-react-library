@@ -1,56 +1,57 @@
 import {create} from 'storybook/theming/create';
-import {lightJsTokens} from 'nebula-ds-tokens';
 
+/**
+ * Storybook UI theme aligned with Nebula 2.0's default **Apollo Ceramic**
+ * visual system (warm alabaster surfaces, anodized slate toolbar, burnt
+ * apricot primary accent, Michroma + Instrument Sans + Fragment Mono typography).
+ */
 export const theme: ReturnType<typeof create> = create({
   base: 'light',
 
-  // Brand
-  colorPrimary: lightJsTokens.nbPrimary500, // Nebula orange
-  colorSecondary: lightJsTokens.nbSecondary500, // Nebula red-orange
+  // Brand (Apollo Ceramic)
+  colorPrimary: '#E87424',
+  colorSecondary: '#C94A29',
 
-  // UI
-  appBg: lightJsTokens.nbBackgroundPrimary,
-  appContentBg: lightJsTokens.nbBackgroundPrimary,
-  appHoverBg: lightJsTokens.nbBackgroundAccent200,
-  appPreviewBg: lightJsTokens.nbBackgroundPrimary,
-  appBorderColor: lightJsTokens.nbBackgroundAccent500,
-  appBorderRadius: parseInt(lightJsTokens.nbBorderRadiusDefault.slice(0, -2)),
+  // UI surfaces
+  appBg: '#F4F2EC',
+  appContentBg: '#F4F2EC',
+  appHoverBg: '#EAE6DC',
+  appPreviewBg: '#F4F2EC',
+  appBorderColor: '#D4CEC2',
+  appBorderRadius: 10,
 
   // Typography
-  fontBase: lightJsTokens.nbFontFamiliesOrbitron,
-  fontCode: lightJsTokens.nbFontFamiliesRobotoMono,
+  fontBase: "'Instrument Sans', sans-serif",
+  fontCode: "'Fragment Mono', monospace",
 
   // Text colors
-  textColor: lightJsTokens.nbBackgroundContrastPrimary500,
-  textInverseColor: lightJsTokens.nbBackgroundPrimary,
-  textMutedColor: lightJsTokens.nbBackgroundContrastPrimary200,
+  textColor: '#222428',
+  textInverseColor: '#F4F2EC',
+  textMutedColor: '#55585E',
 
-  // Toolbar (LCARS-style dark bar with orange accents)
-  barTextColor: lightJsTokens.nbBackgroundPrimary,
-  barHoverColor: lightJsTokens.nbBackgroundContrastPrimary200,
-  barSelectedColor: lightJsTokens.nbPrimary500,
-  barBg: lightJsTokens.nbBackgroundContrastPrimary500,
+  // Toolbar (Apollo Ceramic anodized slate bar with bright apricot selection)
+  barTextColor: '#F4F2EC',
+  barHoverColor: '#FF9A4D',
+  barSelectedColor: '#FF9A4D',
+  barBg: '#1B1D20',
 
   // Buttons
-  buttonBg: 'transparent',
-  buttonBorder: lightJsTokens.nbPrimary500,
+  buttonBg: '#F8F7F3',
+  buttonBorder: '#9F988B',
 
-  // Boolean controls (switch / checkbox)
-  booleanBg: lightJsTokens.nbBackgroundAccent200,
-  booleanSelectedBg: lightJsTokens.nbPrimary500,
+  // Boolean controls
+  booleanBg: '#D4CEC2',
+  booleanSelectedBg: '#E87424',
 
-  // Form colors
-  inputBg: lightJsTokens.nbBackgroundPrimary,
-  inputBorder: lightJsTokens.nbBackgroundAccent500,
-  inputTextColor: lightJsTokens.nbBackgroundContrastPrimary500,
-  inputBorderRadius: parseInt(
-    lightJsTokens.nbInputBorderRadiusMdLgDefault.slice(0, -2)
-  ),
+  // Form controls
+  inputBg: '#F8F7F3',
+  inputBorder: '#9F988B',
+  inputTextColor: '#222428',
+  inputBorderRadius: 6,
 
-  // Layout grid (matches the token spacing scale)
   gridCellSize: 8,
 
-  brandTitle: 'Nebula Design System',
+  brandTitle: 'Nebula Design System 2.0',
   brandUrl: 'https://nebula-ds-react-library.irongalaxy.space',
   brandImage: '/nebula_logo_type.png',
   brandTarget: '_self',

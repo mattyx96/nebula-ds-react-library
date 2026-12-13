@@ -11,12 +11,16 @@ exports[`Checkbox > renders a label and an unchecked checkbox 1`] = `
 >
   <span
     aria-hidden="true"
-    class="nb-checkbox nb-checkbox--size-m nb-checkbox--rounded-default"
+    class="nb-checkbox nb-checkbox--size-m"
     data-part="control"
     data-scope="checkbox"
     data-state="unchecked"
     id="checkbox:_r_0_:control"
-  />
+  >
+    <span
+      class="nb-checkbox__cap"
+    />
+  </span>
   <span
     class="nb-checkbox__label"
     data-part="label"

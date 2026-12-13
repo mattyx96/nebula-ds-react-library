@@ -86,7 +86,12 @@
 .nb-sheet__description {
   font-family: var(--nb-font-families-roboto-mono);
   font-size: var(--nb-font-size-3);
+  line-height: var(--nb-line-heights-5);
   color: var(--nb-background-contrast-primary-200);
+}
+
+[data-nb-theme='dark'] .nb-sheet__description {
+  color: color-mix(in oklab, var(--nb-background-contrast-primary-500) 78%, var(--nb-background-primary));
 }
 
 /* ---- Items ---- */
@@ -156,20 +161,20 @@
   transform: rotate(180deg);
 }
 
-/* ---- Sizes (items scale with the trigger size) ---- */
+/* ---- Sizes (items scale with the trigger size; keep >= 12px for readability) ---- */
 .nb-sheet--size-s .nb-sheet__item {
   padding: var(--nb-2) var(--nb-3);
-  font-size: var(--nb-font-size-1);
+  font-size: var(--nb-font-size-2);
 }
 
 .nb-sheet--size-m .nb-sheet__item {
   padding: var(--nb-3) var(--nb-4);
-  font-size: var(--nb-font-size-2);
+  font-size: var(--nb-font-size-3);
 }
 
 .nb-sheet--size-l .nb-sheet__item {
   padding: var(--nb-4) var(--nb-5);
-  font-size: var(--nb-font-size-3);
+  font-size: var(--nb-font-size-4);
 }
 
 /* ---- Animations ---- */

@@ -14,7 +14,7 @@ const meta = {
       description: {
         component: [
           'Nebula typography. `variant` picks the type role; `component` picks the HTML tag — they are independent, so a semantic `h2` can carry a `body1` look and vice versa.',
-          'Orbitron roles: `display1`, `display2`, `header1`–`header6`, `button`, `caption`. Roboto Mono roles (all sentences and copy): `body1`–`body5`. `text` is a string shorthand; `children` wins when both are passed.',
+          'Display & header roles (`Orbitron` in Apollo Ceramic/Classic, `Space Grotesk` in Bauhaus \'74, `Exo 2` in Gemini Orbital): `display1`, `display2`, `header1`–`header6`, `button`, `caption`. Monospace body roles (`IBM Plex Mono` default): `body1`–`body5`. `text` is a string shorthand; `children` wins when both are passed.',
           'Never set fonts, sizes or weights by hand — if a role is missing, extend the variants.',
         ].join('\n\n'),
       },

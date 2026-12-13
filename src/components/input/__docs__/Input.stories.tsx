@@ -1,5 +1,7 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {useState} from 'react';
+import {MagnifyingGlassIcon, PaperAirplaneIcon} from '@heroicons/react/24/solid';
+import {Button} from '../../button/Button.tsx';
 import {Input} from '../Input.tsx';
 import {inputRoundedVariants, inputSizeVariants, inputVariantVariants} from '../../../variants/input';
 
@@ -11,9 +13,9 @@ const meta = {
     docs: {
       description: {
         component: [
-          'Labeled text field. `label` renders above, `helperText` a quiet hint below, and `errors` an error list — pass `errors` (or `invalid` on the composite controls) from your form state, never a boolean alone.',
-          'Controlled usage: pass `value` + `onChange`. `isRequired` renders the asterisk; `fullWidth` stretches the field.',
-          'Focus ring and error styling are token-driven (`--nb-input-border-focused`, `--nb-input-border-error`) — do not restyle them.',
+          'Labeled text field. `label` renders above, `helperText` a quiet hint below, and `errors` an error list — pass `errors` from your form state, never a boolean alone.',
+          'For LCARS stacked command/search bars, pass `action` (e.g. `<Button size="M" variant="filled" rounded="R" text="Send" />`) and optionally `clearable` + `onClear`.',
+          'Focus ring and error styling are token-driven — do not restyle them.',
         ].join('\n\n'),
       },
     },
@@ -126,6 +128,50 @@ export const Controlled = {
           placeholder="Type here"
         />
         <span>Value: {value || '(empty)'}</span>
+      </div>
+    );
+  },
+} satisfies StoryObj;
+
+export const StackedWithAction = {
+  render: () => {
+    const [command, setCommand] = useState('SECTOR 001 // SOL');
+    const [query, setQuery] = useState('');
+    return (
+      <div className="nb-demo-col" style={{maxWidth: '480px'}}>
+        <Input
+          label="Command Transceiver"
+          value={command}
+          onChange={(e) => setCommand(e.target.value)}
+          clearable
+          onClear={() => setCommand('')}
+          action={
+            <Button
+              size="M"
+              variant="filled"
+              rounded="R"
+              leftIcon={<PaperAirplaneIcon/>}
+              text="Send"
+            />
+          }
+        />
+        <Input
+          label="Star Chart Lookup"
+          placeholder="Search systems, vessels…"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          clearable
+          onClear={() => setQuery('')}
+          action={
+            <Button
+              size="M"
+              variant="outlined"
+              rounded="R"
+              leftIcon={<MagnifyingGlassIcon/>}
+              text="Find"
+            />
+          }
+        />
       </div>
     );
   },

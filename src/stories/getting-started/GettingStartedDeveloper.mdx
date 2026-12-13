@@ -1,71 +1,95 @@
-import {Meta} from "@storybook/addon-docs/blocks";
-
+import {Meta} from '@storybook/addon-docs/blocks';
 
 <Meta title="Getting started/Developer"/>
 
 # Configuring Your React UI Library
 
-<p>This guide will help you configure and start using the `nebula-ds-react-library` in
-  your <strong>React</strong> project.</p>
+This guide walks through installing and configuring `nebula-ds-react-library` in a **React 19** application.
 
-## Step 1: Install the Library
+## Step 1: Install the Library & Peer Dependencies
 
-First, install the library using your preferred package manager. Select the appropriate tab below for `pnpm`, `npm`, or `yarn`.
+```bash
+pnpm add nebula-ds-react-library @heroicons/react class-variance-authority clsx
+```
 
-**pnpm**
-````bash
-  pnpm add nebula-ds-react-library
-````
+## Step 2: Load Fonts
 
-**npm**
-````bash
-  npm i nebula-ds-react-library
-````
+The default **Apollo Ceramic** preset uses `Michroma` (sci-fi display `display1`–`header3`), `Instrument Sans` (clean readable UI, `header4`–`header6`, `body1`–`body5`, and buttons), and `Fragment Mono` (telemetry captions & badges). Add them to your `index.html` `<head>`:
 
-**yarn**
-````bash
-  yarn add nebula-ds-react-library
-````
-## Step 2: Add Fonts to Your Project
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=Michroma&display=swap"
+  rel="stylesheet"
+/>
+```
 
-Next, add the required fonts (`Orbitron` and `Roboto Mono`) to your `index.html` file. Insert the following lines within the `<head>` tag:
+If you plan to use the optional `bauhaus-74`, `gemini-orbital`, or `classic` presets, also include `Space Grotesk`, `Space Mono`, `Exo 2`, or `Roboto Mono`.
 
-````html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
-````
+## Step 3: Import the Stylesheet Once
 
-## Step 3: Import the Library CSS File
+In your entry file (`src/main.tsx` or `src/index.tsx`):
 
-To use the components with the correct styling, import the library's CSS file into your project. Add the following import statement to your main entry file (e.g., `index.js` or `App.js`):
-
-````javascript
+```ts
 import 'nebula-ds-react-library/style';
-````
+```
 
-## Step 4: Start Using the Library
+## Step 4: Mount Providers in Order
 
-You are now ready to start using the components from `nebula-ds-react-library` in your project. For example, to use a Button component, you can do the following:
+Use `target="document"` on your root `ThemeProvider` so the page background and portalled overlays (`Dialog`, `Toast`, `Sheet`, `Select`) inherit the active theme and style preset:
 
-````javascript
-  import { Button } from 'nebula-ds-react-library';
+```tsx
+import {
+  ThemeProvider,
+  FlashProvider,
+  ToastProvider,
+} from 'nebula-ds-react-library';
 
-  function App() {
-    return (
-      <div>
-        <Button text="Click Me" variant="filled" />
-      </div>
-    );
-  }
+root.render(
+  <ThemeProvider theme="light" stylePreset="apollo-ceramic" target="document">
+    <FlashProvider>
+      <ToastProvider placement="bottom-end">
+        <App />
+      </ToastProvider>
+    </FlashProvider>
+  </ThemeProvider>
+);
+```
 
-  export default App;
-````
+## Step 5: Compose Components
 
+```tsx
+import {
+  Panel,
+  PanelActionGroup,
+  Text,
+} from 'nebula-ds-react-library';
 
-You have successfully configured the `nebula-ds-react-library` in your React project. Happy coding!
+export function ConsoleView() {
+  return (
+    <Panel
+      title="Ship Status"
+      footerActions={
+        <PanelActionGroup
+          items={[
+            {id: 'reset', label: 'Reset'},
+            {id: 'save', label: 'Save', variant: 'filled', onClick: () => {}},
+          ]}
+        />
+      }
+    >
+      <Panel surface="default" outline="200">
+        <Text component="p" variant="body2">
+          All orbital systems nominal.
+        </Text>
+      </Panel>
+    </Panel>
+  );
+}
+```
 
 ---
 
-For more details and to explore the available components, visit the [components documentation](?path=/docs/components-button--docs).
+- Upgrading from `0.3.x`? See the [Migration Guide (v0.3 → 2.0)](?path=/docs/getting-started-migration-v0-3-2-0--docs).
+- Explore components starting with [Panel](?path=/docs/components-panel--docs) and [Button](?path=/docs/components-button--docs).

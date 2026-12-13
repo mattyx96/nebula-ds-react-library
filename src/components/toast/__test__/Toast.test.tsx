@@ -134,6 +134,31 @@ describe('Toast', () => {
     expect(toast).toHaveTextContent('Done.');
   });
 
+  it('renders an inline Nebula action button and invokes its onClick handler', async () => {
+    const store = createToastStore();
+    let clicked = false;
+
+    render(<Toaster store={store} />);
+
+    store.create({
+      type: 'error',
+      title: 'Containment fault',
+      description: 'Warp manifold check failed.',
+      action: {
+        label: 'Retry',
+        onClick: () => {
+          clicked = true;
+        },
+      },
+    });
+
+    const toast = await screen.findByRole('status');
+    expect(toast.querySelector('.nb-toast__corner')).not.toBeNull();
+    const actionBtn = within(toast).getByRole('button', {name: 'Retry'});
+    actionBtn.click();
+    expect(clicked).toBe(true);
+  });
+
   it('useToast can be called with an explicit store (no provider needed)', () => {
     const store = createToastStore();
 

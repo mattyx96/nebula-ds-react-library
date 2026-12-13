@@ -1,7 +1,7 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {useState} from 'react';
 import {RadioGroup} from '../RadioGroup.tsx';
-import {radioOrientationVariants, radioRoundedVariants, radioSizeVariants} from '../../../variants/radioGroup';
+import {radioOrientationVariants, radioSizeVariants} from '../../../variants/radioGroup';
 
 const fruits = [
   {value: 'apple', label: 'Apples'},
@@ -37,11 +37,6 @@ const meta = {
       options: radioSizeVariants,
       table: {defaultValue: {summary: 'M'}},
     },
-    rounded: {
-      control: {type: 'inline-radio'},
-      options: radioRoundedVariants,
-      table: {defaultValue: {summary: 'Default'}},
-    },
     label: {control: {type: 'text'}},
     disabled: {control: {type: 'boolean'}},
     invalid: {control: {type: 'boolean'}},
@@ -51,7 +46,6 @@ const meta = {
     label: 'Pick a fruit',
     items: fruits,
     size: 'M',
-    rounded: 'Default',
     orientation: 'vertical',
   },
 } satisfies Meta<typeof RadioGroup>;
@@ -88,22 +82,6 @@ export const Sizes: Story = {
           label={`Size ${size}`}
           defaultValue="apple"
           items={fruits}
-        />
-      ))}
-    </div>
-  ),
-};
-
-export const RoundedCorners: Story = {
-  render: () => (
-    <div className="nb-demo-col">
-      {radioRoundedVariants.map((rounded) => (
-        <RadioGroup
-          key={rounded}
-          rounded={rounded}
-          label={String(rounded)}
-          defaultValue="apple"
-          items={fruits.slice(0, 2)}
         />
       ))}
     </div>

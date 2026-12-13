@@ -1,4 +1,8 @@
-/* Nebula Toast — powered by @zag-js/toast, styled with Nebula tokens. */
+/* Nebula Toast — powered by @zag-js/toast.
+ * Minimal LCARS Elbow: constant-width 8px concentric tone sweep (r=20 outer /
+ * r=12 inner) framing a flat elevated ceramic card with quiet inline dismiss
+ * and optional Nebula `Button` action.
+ */
 
 /* ---- Viewport (fixed, portal-mounted) ---- */
 .nb-toast__group {
@@ -11,40 +15,27 @@
 }
 
 .nb-toast__group[data-placement] {
-  pointer-events: none; /* the viewport never blocks the page; toasts enable it */
+  pointer-events: none;
 }
 
 .nb-toast__group > * {
   pointer-events: auto;
 }
 
-/* ---- Single toast ---- */
+/* ---- Single toast (LCARS Elbow container) ---- */
 .nb-toast {
   position: relative;
   display: flex;
-  align-items: flex-start;
-  gap: var(--nb-4);
+  flex-direction: column;
 
   width: 100%;
-  min-width: 280px;
-  max-width: min(380px, calc(100vw - var(--nb-7)));
+  min-width: 300px;
+  max-width: min(420px, calc(100vw - var(--nb-7)));
 
-  padding: var(--nb-4);
   box-sizing: border-box;
-
   font-family: var(--nb-font-families-roboto-mono);
-
-  background-color: var(--nb-background-secondary-default);
-  border-radius: var(--nb-border-radius-default);
-  /* LCARS signature corner */
-  border-bottom-right-radius: var(--nb-paper-border-radius-big);
-
   color: var(--nb-background-contrast-primary-500);
-  /* Crisp 3px ring like .nb-button — no blur, colored by the toast type. */
-  box-shadow: 0 0 0 var(--nb-border-2) var(--nb-toast-accent, var(--nb-background-accent-500));
 
-  /* Zag feeds these as inline custom props; wire them into a smooth
-     entrance/exit transition driven by the machine state. */
   transform: translate(var(--x, 0), var(--y, 0)) scale(var(--scale, 1));
   opacity: var(--opacity, 0);
   transition:
@@ -61,7 +52,7 @@
   pointer-events: none;
 }
 
-/* ---- Type color (border + icon + action, driven by design tokens) ---- */
+/* ---- Semantic tone colors ---- */
 .nb-toast--type-info {
   --nb-toast-accent: var(--nb-bice-blue-500);
 }
@@ -75,69 +66,112 @@
 }
 
 .nb-toast--type-warning {
-  --nb-toast-accent: var(--nb-orange-500);
+  --nb-toast-accent: var(--nb-primary-500);
 }
 
 .nb-toast--type-loading {
-  --nb-toast-accent: var(--nb-background-contrast-primary-200);
+  --nb-toast-accent: var(--nb-background-contrast-primary-500);
 }
 
-/* ---- Dark theme ----
-   The type accents are theme-invariant primitives that are far too dark to
-   read on the dark toast surface (#575757). Bump them with the same
-   color-mix approach Flash uses so the ring stays visible. */
 [data-nb-theme='dark'] .nb-toast--type-info {
-  --nb-toast-accent: color-mix(in srgb, var(--nb-bice-blue-400) 65%, #ffffff);
+  --nb-toast-accent: color-mix(in oklab, var(--nb-bice-blue-500) 68%, var(--nb-white));
 }
 
 [data-nb-theme='dark'] .nb-toast--type-success {
-  --nb-toast-accent: color-mix(in srgb, var(--nb-shamrock-green-500) 55%, #ffffff);
+  --nb-toast-accent: color-mix(in oklab, var(--nb-shamrock-green-500) 70%, var(--nb-white));
 }
 
 [data-nb-theme='dark'] .nb-toast--type-error {
-  --nb-toast-accent: color-mix(in srgb, var(--nb-red-500) 70%, #ffffff);
+  --nb-toast-accent: color-mix(in oklab, var(--nb-red-500) 78%, var(--nb-white));
 }
 
-[data-nb-theme='dark'] .nb-toast--type-warning {
-  --nb-toast-accent: color-mix(in srgb, var(--nb-orange-500) 75%, #ffffff);
-}
-
-/* ---- Icon ---- */
-.nb-toast__icon {
+/* ---- Top arm + concentric 8px elbow corner ---- */
+.nb-toast__top {
+  position: relative;
+  height: var(--nb-3);
+  width: 100%;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  padding-left: 20px;
+  box-sizing: border-box;
+}
+
+.nb-toast__corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  fill: var(--nb-toast-accent, var(--nb-primary-500));
+  pointer-events: none;
+}
+
+.nb-toast__bar {
+  flex: 1;
+  height: var(--nb-3);
+  margin-left: -1px;
+  background-color: var(--nb-toast-accent, var(--nb-primary-500));
+  border-radius: 0 var(--nb-border-radius-250) var(--nb-border-radius-250) 0;
+}
+
+/* ---- Lower row: left spine + nestled ceramic card ---- */
+.nb-toast__lower {
+  display: flex;
+  align-items: stretch;
+}
+
+.nb-toast__spine {
+  width: var(--nb-3);
+  margin-top: 11px;
   flex-shrink: 0;
-  margin-top: 2px;
-  color: var(--nb-toast-accent, var(--nb-background-accent-500));
+  background-color: var(--nb-toast-accent, var(--nb-primary-500));
+  border-radius: 0 0 var(--nb-border-radius-250) var(--nb-border-radius-250);
 }
 
-.nb-toast--type-loading .nb-toast__icon {
-  animation: nb-toast-spin 1s linear infinite;
+.nb-toast--type-loading .nb-toast__corner,
+.nb-toast--type-loading .nb-toast__bar,
+.nb-toast--type-loading .nb-toast__spine {
+  animation: nb-toast-pulse 1.2s ease-in-out infinite;
 }
 
-@keyframes nb-toast-spin {
-  to {
-    transform: rotate(360deg);
+@keyframes nb-toast-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
   }
 }
 
-/* ---- Body ---- */
+/* ---- Ceramic message card ---- */
 .nb-toast__body {
+  flex: 1;
+  min-width: 0;
+  margin-top: var(--nb-1);
+  margin-left: var(--nb-1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nb-3);
+  padding: var(--nb-3) var(--nb-3) var(--nb-3) var(--nb-4);
+  background-color: var(--nb-paper-background-primary);
+  box-shadow: inset 0 0 0 var(--nb-border-1) var(--nb-background-accent-200);
+  border-radius: var(--nb-border-radius-50) var(--nb-border-radius-20) var(--nb-border-radius-20)
+    var(--nb-border-radius-20);
+}
+
+.nb-toast__copy {
   display: flex;
   flex-direction: column;
-  gap: var(--nb-1);
+  gap: var(--nb-border-1);
   min-width: 0;
   flex: 1;
 }
 
 .nb-toast__title {
   margin: 0;
-  /* Storybook (and some hosts) normalize all h1–h4 to a large header font.
-     Force the design-system size so the compact toast title can't be
-     inflated by global heading resets. */
   font-family: var(--nb-font-families-orbitron) !important;
-  font-weight: var(--nb-font-weights-orbitron-3) !important;
+  font-weight: var(--nb-font-weights-orbitron-2) !important;
   font-size: var(--nb-font-size-3) !important;
   line-height: var(--nb-line-heights-2) !important;
   color: var(--nb-background-contrast-primary-500) !important;
@@ -145,62 +179,68 @@
 
 .nb-toast__description {
   margin: 0;
-  /* Same defense as the title — protect the caption text from global
-     p/body resets that would change its size. */
   font-family: var(--nb-font-families-roboto-mono) !important;
   font-size: var(--nb-font-size-2) !important;
-  line-height: var(--nb-line-heights-2) !important;
+  line-height: var(--nb-line-heights-3) !important;
   color: var(--nb-background-contrast-primary-200) !important;
   overflow-wrap: anywhere;
 }
 
-/* ---- Action trigger ---- */
-.nb-toast__action {
-  align-self: flex-start;
-  margin-top: var(--nb-1);
-  padding: 0;
-
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  text-decoration: underline;
-
-  font-family: var(--nb-font-families-orbitron);
-  font-weight: var(--nb-font-weights-orbitron-3);
-  font-size: var(--nb-font-size-2);
-  color: var(--nb-toast-accent, var(--nb-background-accent-500));
+[data-nb-theme='dark'] .nb-toast__description {
+  color: color-mix(
+    in oklab,
+    var(--nb-background-contrast-primary-500) 80%,
+    var(--nb-background-secondary-default)
+  ) !important;
 }
 
-.nb-toast__action:focus-visible {
-  outline: 0;
-  box-shadow: 0 0 0 var(--nb-border-1) var(--nb-clickable-outline-500);
-}
-
-/* ---- Close trigger ---- */
-.nb-toast__close {
+/* ---- Inline controls (optional Nebula Button + quiet dismiss) ---- */
+.nb-toast__controls {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: var(--nb-2);
   flex-shrink: 0;
+}
 
-  padding: var(--nb-1);
-  margin: calc(var(--nb-1) * -1) calc(var(--nb-1) * -1) 0 0;
-
-  background: transparent;
+.nb-toast__close {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   border: 0;
-  border-radius: var(--nb-border-radius-10);
-  cursor: pointer;
-
+  border-radius: var(--nb-border-radius-20);
+  background-color: transparent;
   color: var(--nb-background-contrast-primary-200);
-  transition: color 120ms ease, background-color 120ms ease;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
 }
 
 .nb-toast__close:hover {
+  background-color: var(--nb-background-secondary-default);
   color: var(--nb-background-contrast-primary-500);
-  background-color: var(--nb-background-accent-200);
 }
 
 .nb-toast__close:focus-visible {
   outline: 0;
   box-shadow: 0 0 0 var(--nb-border-1) var(--nb-clickable-outline-500);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-toast,
+  .nb-toast__close {
+    transition: none;
+  }
+
+  .nb-toast--type-loading .nb-toast__corner,
+  .nb-toast--type-loading .nb-toast__bar,
+  .nb-toast--type-loading .nb-toast__spine {
+    animation: none;
+  }
 }
