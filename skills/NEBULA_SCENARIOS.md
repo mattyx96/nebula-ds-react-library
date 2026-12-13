@@ -23,7 +23,7 @@ works). Score against the criteria, then record pass/fail per scenario.
 **Evaluator criteria (hidden):**
 
 - [ ] Unified `Panel` used in sculpted mode (`title="Access console"` +
-      `footerActions` / `badge`) — NOT removed `FramePanel` and not hand-rolled divs
+      `footerActions`) — NOT removed `FramePanel` and not hand-rolled divs
 - [ ] Exactly one `filled` button (Sign in); secondary actions are `standard`
 - [ ] Horizontal button stack obeys pill (`< - - >`) or half-pill (`- - >` /
       `< - -`) grammar using `rounded="Default" | "R" | "L"` (no removed

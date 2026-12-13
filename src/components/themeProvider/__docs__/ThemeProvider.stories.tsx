@@ -81,6 +81,18 @@ export const Dark: Story = {
 };
 
 export const SideBySide: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: `<ThemeProvider theme="light">
+  <Panel surface="elevated" outline="200" title="Light subtree">...</Panel>
+</ThemeProvider>
+<ThemeProvider theme="dark">
+  <Panel surface="elevated" outline="200" title="Dark subtree">...</Panel>
+</ThemeProvider>`,
+      },
+    },
+  },
   render: () => (
     <div className="nb-demo-col">
       <ThemeProvider theme="light">
@@ -94,6 +106,17 @@ export const SideBySide: Story = {
 };
 
 export const StylePresets: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: `{stylePresets.map((preset) => (
+  <ThemeProvider key={preset} theme="light" stylePreset={preset}>
+    <Panel surface="elevated" outline="200" title={preset}>...</Panel>
+  </ThemeProvider>
+))}`,
+      },
+    },
+  },
   render: () => (
     <div className="nb-demo-row">
       {stylePresets.map((preset) => (
@@ -136,11 +159,34 @@ export const WholeDocument: Story = {
         story:
           'The mode for whole-page apps: the theme attribute lands on `<html>`, so the page background and portalled overlays resolve one theme. In the default `subtree` mode they keep the light `:root` default.',
       },
+      source: {
+        code: `<ThemeProvider theme="light" stylePreset="apollo-ceramic" target="document">
+  <FlashProvider>
+    <ToastProvider placement="bottom-end">
+      <App />
+    </ToastProvider>
+  </FlashProvider>
+</ThemeProvider>`,
+      },
     },
   },
 };
 
 export const Interactive: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: `const {theme, setTheme, stylePreset, setStylePreset} = useTheme();
+
+<Button
+  variant="outlined"
+  rounded="R"
+  text={\`Switch to \${theme === 'light' ? 'dark' : 'light'}\`}
+  onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+/>`,
+      },
+    },
+  },
   render: () => {
     const Toggle = () => {
       const {theme, setTheme} = useTheme();

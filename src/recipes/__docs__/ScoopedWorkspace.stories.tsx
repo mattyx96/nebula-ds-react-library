@@ -41,25 +41,21 @@ type ScoopedWorkspaceProps = {
   accentBorder?: boolean;
 };
 
-const deckMeta: Record<DeckId, {title: string; badge: string; summary: string}> = {
+const deckMeta: Record<DeckId, {title: string; summary: string}> = {
   telemetry: {
     title: 'Telemetry Console',
-    badge: 'LIVE · DECK 01',
     summary: 'Real-time subspace sensor relay and orbital burn calibration.',
   },
   propulsion: {
     title: 'Propulsion Bay',
-    badge: 'NOMINAL · DECK 02',
     summary: 'Warp core power allocation, impulse trim, and containment locks.',
   },
   navigation: {
     title: 'Astrogation',
-    badge: 'COURSE LOCK · DECK 03',
     summary: 'Waypoint coordinates, deflector sweep, and autopilot heading.',
   },
   config: {
     title: 'Bridge Config',
-    badge: 'STANDBY · DECK 04',
     summary: 'Station alert routing, comms encryption, and operator overrides.',
   },
 };
@@ -117,7 +113,6 @@ const ScoopedWorkspace = ({
         footerAlign={footerAlign}
         accentBorder={accentBorder}
         title={deck.title}
-        badge={deck.badge}
         headerActions={
           <PanelActionGroup
             items={[

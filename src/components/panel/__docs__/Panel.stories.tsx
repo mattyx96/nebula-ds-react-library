@@ -76,7 +76,7 @@ const meta = {
     footerAlign: 'right',
     accentBorder: false,
     dockGap: 12,
-    badge: 'TELEMETRY',
+    bayOutset: 0,
     children: null,
   },
 } satisfies Meta<typeof Panel>;
@@ -202,6 +202,22 @@ export const FlatOutlineMatrix: Story = {
 };
 
 export const AppShellComposition: Story = {
-  parameters: {controls: {disable: true}},
+  parameters: {
+    controls: {disable: true},
+    docs: {
+      source: {
+        code: `<Panel
+  title="Bridge Console"
+  headerActions={<PanelActionGroup items={headerItems} orientation="horizontal" />}
+  leftSideActions={<PanelActionGroup items={navItems} orientation="vertical" />}
+  footerActions={<PanelActionGroup items={footerItems} orientation="horizontal" />}
+>
+  <Panel surface="default" outline="200" title="System Telemetry">
+    <Text component="p" variant="body2">Nested hierarchy card stays flat.</Text>
+  </Panel>
+</Panel>`,
+      },
+    },
+  },
   render: () => <AppShellExample/>,
 };

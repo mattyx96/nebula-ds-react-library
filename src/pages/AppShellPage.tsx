@@ -53,7 +53,6 @@ export const AppShellPage = () => {
   return (
     <Panel
       title="Ship Status"
-      badge={status[0]?.toUpperCase() ?? 'ACTIVE'}
       headerActions={
         <PanelActionGroup
           items={[

@@ -23,12 +23,10 @@ const InteractiveConsoleDemo = () => {
   const [repeats, setRepeats] = useState('2');
   const [duration, setDuration] = useState('100');
   const [pairToast, setPairToast] = useState(true);
-  const [lastSignal, setLastSignal] = useState<'IDLE' | 'ERROR' | 'SUCCESS'>('IDLE');
 
   const trigger = (tone: 'error' | 'success') => {
     const opts = {repeats: Number(repeats), duration: Number(duration)};
     flash(tone, opts);
-    setLastSignal(tone === 'error' ? 'ERROR' : 'SUCCESS');
     if (pairToast) {
       if (tone === 'error') {
         toast.error({
@@ -48,7 +46,6 @@ const InteractiveConsoleDemo = () => {
     <div className="nb-recipe-col">
       <Panel
         title="Bridge Alert Console"
-        badge={lastSignal}
         footerActions={
           <div className="nb-panel__bay-row">
             <Button
@@ -145,7 +142,6 @@ const FormValidationDemo = () => {
     <form className="nb-recipe-form nb-recipe-form--wide" onSubmit={handleSubmit} noValidate>
       <Panel
         title="Launch Authorization"
-        badge={submitted ? (error ? 'DENIED' : 'CLEARED') : 'LOCKED'}
         footerActions={
           <div className="nb-panel__bay-row">
             <Button
@@ -206,7 +202,7 @@ const CadencePresetsDemo = () => {
 
   return (
     <div className="nb-recipe-col">
-      <Panel title="Pulse Cadence Presets" badge="TIMING">
+      <Panel scooped title="Pulse Cadence Presets">
         <Text component="p" variant="body3" className="nb-recipe-list__sub">
           {active}
         </Text>
@@ -273,6 +269,36 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const InteractiveConsole: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: `import {ThemeProvider, FlashProvider, ToastProvider, useFlash, useToast, Button} from 'nebula-ds-react-library';
+
+// 1. Mount providers once at the app root:
+<ThemeProvider theme="light" target="document">
+  <FlashProvider>
+    <ToastProvider placement="bottom-end">
+      <App />
+    </ToastProvider>
+  </FlashProvider>
+</ThemeProvider>
+
+// 2. Trigger paired feedback anywhere inside:
+const {flash} = useFlash();
+const toast = useToast();
+
+const handleSave = (ok: boolean) => {
+  if (!ok) {
+    flash('error');
+    toast.error({title: 'Alert pulse triggered', description: 'Check the highlighted fields.'});
+    return;
+  }
+  flash('success');
+  toast.success({title: 'Signal acknowledged', description: 'Changes persisted.'});
+};`,
+      },
+    },
+  },
   render: () => (
     <FlashProvider>
       <ToastProvider placement="bottom-end">
@@ -296,7 +322,6 @@ export const ToneComparison: Story = {
       <div className="nb-flash nb-flash--error" style={{padding: 'var(--nb-4)'}}>
         <Panel
           title="Error Tone"
-          badge="ALERT"
           footerActions={
             <div className="nb-panel__bay-row">
               <Button size="S" variant="standard" text="Dismiss" />
@@ -316,7 +341,6 @@ export const ToneComparison: Story = {
       <div className="nb-flash nb-flash--success" style={{padding: 'var(--nb-4)'}}>
         <Panel
           title="Success Tone"
-          badge="NOMINAL"
           footerActions={
             <div className="nb-panel__bay-row">
               <Button size="S" variant="standard" text="Details" />
@@ -344,6 +368,39 @@ export const FormValidationPair: Story = {
         story:
           'Recommended submit pattern: pair `flash("error" | "success")` with `toast.error/success(...)` and inline field errors inside a sculpted `Panel` form.',
       },
+      source: {
+        code: `const {flash} = useFlash();
+const toast = useToast();
+const [code, setCode] = useState('');
+const [submitted, setSubmitted] = useState(false);
+
+const error = submitted && code.trim() !== 'OMEGA-7'
+  ? ['Enter authorization code OMEGA-7.']
+  : undefined;
+
+const onSubmit = (e: React.FormEvent) => {
+  e.preventDefault();
+  setSubmitted(true);
+  if (code.trim() !== 'OMEGA-7') {
+    flash('error');
+    toast.error({title: 'Authorization denied', description: 'Invalid code.'});
+    return;
+  }
+  flash('success');
+  toast.success({title: 'Launch authorized', description: 'Code OMEGA-7 accepted.'});
+};
+
+<form onSubmit={onSubmit} noValidate>
+  <Panel
+    title="Launch Authorization"
+    footerActions={
+      <Button type="submit" size="S" variant="filled" rounded="R" text="Verify" />
+    }
+  >
+    <Input label="Command code" isRequired value={code} onChange={(e) => setCode(e.target.value)} errors={error} />
+  </Panel>
+</form>`,
+      },
     },
   },
   render: () => (
@@ -361,6 +418,15 @@ export const CustomCadence: Story = {
       description: {
         story:
           'Compare a single subtle acknowledgment blink (`repeats: 1, duration: 120`) against an urgent triple alert (`repeats: 3, duration: 150`).',
+      },
+      source: {
+        code: `const {flash} = useFlash();
+
+// Subtle single acknowledgment pulse:
+flash('success', {repeats: 1, duration: 120});
+
+// Urgent triple alert pulse:
+flash('error', {repeats: 3, duration: 150});`,
       },
     },
   },

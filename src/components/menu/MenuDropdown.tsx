@@ -1,6 +1,6 @@
 import {useEffect, useId, type ComponentPropsWithRef, type ReactNode} from 'react';
 import * as menu from '@zag-js/menu';
-import {normalizeProps, useMachine} from '@zag-js/react';
+import {normalizeProps, Portal, useMachine} from '@zag-js/react';
 import type {PositioningOptions} from '@zag-js/menu';
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import {restoreNativeFocus} from '../../common/utils/restoreNativeFocus';
@@ -231,21 +231,23 @@ export const MenuDropdown = (props: MenuDropdownProps) => {
           </>
         )}
       </button>
-      <div {...api.getPositionerProps()} className="nb-menu__positioner">
-        <ul
-          {...api.getContentProps()}
-          className={clsxMerge(menuContentVariants({outline}), contentClassName)}
-        >
-          {items.map((item) => (
-            <MenuRow
-              key={item.value}
-              item={item}
-              api={api}
-              className={itemClassName}
-            />
-          ))}
-        </ul>
-      </div>
+      <Portal>
+        <div {...api.getPositionerProps()} className="nb-menu__positioner">
+          <ul
+            {...api.getContentProps()}
+            className={clsxMerge(menuContentVariants({outline}), contentClassName)}
+          >
+            {items.map((item) => (
+              <MenuRow
+                key={item.value}
+                item={item}
+                api={api}
+                className={itemClassName}
+              />
+            ))}
+          </ul>
+        </div>
+      </Portal>
     </div>
   );
 };

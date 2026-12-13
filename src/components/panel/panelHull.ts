@@ -84,12 +84,11 @@ export function buildUnifiedPanelHull(opts: {
   const bodyTop = isInsideStacked || isOutsideStacked ? T + tabH : T;
   const bodyH = B - bodyTop;
 
-  const sharedTopBayH = isOutsideScoopSameRow && hasHdr ? Math.max(tabH, hdrH) : tabH;
   const rawTLW = isOutsideScoopSameRow ? tabW : 0;
-  const rawTLH = isOutsideScoopSameRow ? sharedTopBayH : 0;
+  const rawTLH = isOutsideScoopSameRow ? tabH : 0;
 
   const rawTRW = hasHdr ? hdrW : 0;
-  const rawTRH = hasHdr ? (isOutsideScoopSameRow ? sharedTopBayH : hdrH) : 0;
+  const rawTRH = hasHdr ? hdrH : 0;
 
   const bothTopBays = rawTLW > 12 && rawTRW > 12;
   const maxTopW = Math.max(0, innerW - 48);

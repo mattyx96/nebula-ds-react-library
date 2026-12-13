@@ -257,6 +257,30 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  parameters: {
+    docs: {
+      source: {
+        code: `import {ThemeProvider, FlashProvider, ToastProvider, useToast, Button} from 'nebula-ds-react-library';
+
+// 1. Mount providers once at the root:
+<ThemeProvider theme="light" target="document">
+  <FlashProvider>
+    <ToastProvider placement="bottom-end">
+      <App />
+    </ToastProvider>
+  </FlashProvider>
+</ThemeProvider>
+
+// 2. Fire toasts from any component:
+const toast = useToast();
+
+toast.success({title: 'Docking sealed', description: 'Airlock pressure nominal at 101.3 kPa.'});
+toast.error({title: 'Containment fault', description: 'Warp manifold check failed on Deck 04.'});
+toast.info({title: 'Subspace hail', description: 'Incoming telemetry packet from Relay 09.'});
+toast.warning({title: 'Reserve threshold', description: 'Auxiliary cells dropped to 18% capacity.'});`,
+      },
+    },
+  },
   render: (args) => (
     <ToastProvider {...args}>
       <ToastDemo />
@@ -298,6 +322,20 @@ export const WithAction: Story = {
         story:
           'Demonstrates the `action: { label, onClick }` option — renders a real Nebula `Button` inside the ceramic card beside the quiet dismiss trigger.',
       },
+      source: {
+        code: `const toast = useToast();
+
+toast.create({
+  type: 'error',
+  title: 'Containment fault',
+  description: 'Warp manifold check failed on Deck 04.',
+  closable: true,
+  action: {
+    label: 'Retry',
+    onClick: () => toast.success({title: 'Manifold stabilized', description: 'Deck 04 telemetry nominal.'}),
+  },
+});`,
+      },
     },
   },
 };
@@ -313,6 +351,11 @@ export const OverlapMode: Story = {
     docs: {
       description: {
         story: '`overlap` collapses queued toasts into a compact stack that expands on hover.',
+      },
+      source: {
+        code: `<ToastProvider placement="bottom-end" overlap>
+  <App />
+</ToastProvider>`,
       },
     },
   },
@@ -365,6 +408,19 @@ export const StandaloneToaster: Story = {
       description: {
         story:
           'Provider-free usage: create a store at module scope, mount a single `<Toaster store={store} />`, and fire toasts from anywhere — even outside React.',
+      },
+      source: {
+        code: `import {createToastStore, Toaster, useToast} from 'nebula-ds-react-library';
+
+// Module scope (usable outside React):
+const toastStore = createToastStore({placement: 'bottom-end'});
+toastStore.success({title: 'Standalone toast', description: 'Fired without <ToastProvider>.'});
+
+// Mount once in your root layout:
+<Toaster store={toastStore} />
+
+// Or inside React components:
+const toast = useToast(toastStore);`,
       },
     },
   },

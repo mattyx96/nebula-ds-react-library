@@ -203,16 +203,19 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
             <code>ResizeObserver</code>-measured SVG hull where every outer corner, shoulder, and
             concave fillet shares the exact same compass radius (driven by{' '}
             <code>--nb-scoop-base-r</code> or <code>cornerRadius</code>). Titles dock outside the
-            hull by default (or inside the raised roof with{' '}
-            <code>titlePlacement=&quot;inside&quot;</code>), actions dock independently on left and
-            right flanks, and <code>PanelActionGroup</code> collapses crowded bays into a three-dots
-            overflow menu on mobile widths.
+            hull by default — vertically centered with <code>headerActions</code> and carved to
+            their own height (or inside the raised roof with{' '}
+            <code>titlePlacement=&quot;inside&quot;</code>) — while <code>bayOutset</code> lets
+            docked bays sit pixel-flush (<code>0</code>, default) or step outward with inset button
+            rings. Actions dock independently on left and right flanks, and below <code>sm</code>{' '}
+            (<code>&lt; 768px</code>) <code>Panel</code> automatically folds side actions into the
+            portalled header three-dots menu (<code>collapseSideActions</code> defaults to{' '}
+            <code>true</code>).
           </Text>
         </div>
 
         <Panel
           title="Live Sculpted Panel Specimen"
-          badge="REPLACES FRAMEPANEL"
           headerActions={
             <PanelActionGroup
               items={[
@@ -415,7 +418,6 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
                 rounded="R"
                 text="Open Frosted Dialog"
                 title="Frosted Ceramic Modal"
-                badge="2.0"
                 description="Center-luminous radial frost with 22px backdrop blur keeps focus calm in both Light and Dark themes."
                 footerActions={
                   <Button
@@ -487,6 +489,16 @@ export const EvolutionBlogPage = ({onNavigate}: EvolutionBlogPageProps) => {
               <td>Horizon</td>
               <td>Static monochrome stripes</td>
               <td><code>orbital</code> (default), <code>solar</code>, <code>telemetry</code>, <code>classic</code></td>
+            </tr>
+            <tr>
+              <td>Buttons &amp; Menus</td>
+              <td>Outer ring overhang, inline Menu DOM, corner-split <code>RTop/LBottom</code></td>
+              <td>Inset-ring pixel-flush alignment, <code>Button/IconButton menu</code> prop, portalled dropdowns, streamlined <code>Default | R | L</code></td>
+            </tr>
+            <tr>
+              <td>Accessibility</td>
+              <td>No a11y addon, <code>classic</code> dark contrast gaps</td>
+              <td>WCAG AA contrast across all 4 presets, roving-tabindex controls, <code>prefers-reduced-motion</code>, <code>addon-a11y</code> + <code>vitest-axe</code></td>
             </tr>
           </tbody>
         </table>

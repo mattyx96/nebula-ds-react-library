@@ -98,7 +98,6 @@ const SignUpForm = () => {
     <form className="nb-recipe-form nb-recipe-form--wide" onSubmit={handleSubmit} noValidate>
       <Panel
         title="Create Account"
-        badge="ENROLLMENT"
         footerActions={
           <div className="nb-panel__bay-row">
             <Button

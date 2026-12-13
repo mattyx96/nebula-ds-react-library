@@ -27,7 +27,6 @@ public exports from `'nebula-ds-react-library'`.
 ```jsx
 <Panel
   title="Ship Status"
-  badge="NOMINAL"
   headerActions={
     <PanelActionGroup
       items={[
@@ -61,7 +60,7 @@ public exports from `'nebula-ds-react-library'`.
 - `Panel` is Nebula 2.0's **unified container** (`FramePanel` and
   `FrameConnector` were removed in 2.0). Passing any bay or hull prop
   (`headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`,
-  `badge`, `titlePlacement`, `accentBorder`, `cornerRadius`, or `scooped`)
+  `titlePlacement`, `accentBorder`, `cornerRadius`, `bayOutset`, or `scooped`)
   automatically engages the sculpted SVG hull.
 - `titlePlacement="outside"` (default) carves a clean concave bay for `title`
   symmetric with `headerActions`. Set `titlePlacement="inside"` when the title

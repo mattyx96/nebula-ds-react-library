@@ -13,9 +13,9 @@ export const theme: ReturnType<typeof create> = create({
   colorSecondary: '#C94A29',
 
   // UI surfaces
-  appBg: '#EAE6DC',
+  appBg: '#F4F2EC',
   appContentBg: '#F4F2EC',
-  appHoverBg: '#DFDAD0',
+  appHoverBg: '#EAE6DC',
   appPreviewBg: '#F4F2EC',
   appBorderColor: '#D4CEC2',
   appBorderRadius: 10,

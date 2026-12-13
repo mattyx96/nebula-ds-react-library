@@ -75,8 +75,8 @@
 
 .nb-panel__hull {
   fill: var(--nb-paper-background-primary);
-  stroke: var(--nb-background-accent-500);
-  stroke-width: var(--nb-border-1);
+  stroke: var(--nb-background-accent-200);
+  stroke-width: var(--nb-border-0-5);
   stroke-linejoin: round;
   transition: fill 180ms ease, stroke 180ms ease;
 }
@@ -95,22 +95,27 @@
 
 .nb-panel--hull-outline-700 .nb-panel__hull {
   stroke: var(--nb-background-contrast-primary-200);
+  stroke-width: var(--nb-border-1);
 }
 
 .nb-panel--hull-outline-500 .nb-panel__hull {
   stroke: var(--nb-background-accent-500);
+  stroke-width: var(--nb-border-1);
 }
 
 .nb-panel--hull-outline-200 .nb-panel__hull {
   stroke: var(--nb-background-accent-200);
+  stroke-width: var(--nb-border-0-5);
 }
 
 .nb-panel--hull-outline-50 .nb-panel__hull {
   stroke: var(--nb-background-contrast-primary-50);
+  stroke-width: var(--nb-border-0-5);
 }
 
 .nb-panel--accent .nb-panel__hull {
   stroke: var(--nb-primary-500);
+  stroke-width: var(--nb-border-1);
 }
 
 .nb-panel__tab {
@@ -131,23 +136,6 @@
 .nb-panel__tab--outside {
   left: var(--nb-1);
   padding: 0 var(--nb-1);
-}
-
-.nb-panel__tab-dot {
-  width: var(--nb-3);
-  height: var(--nb-3);
-  border-radius: var(--nb-border-radius-500);
-  background-color: var(--nb-primary-500);
-  flex-shrink: 0;
-}
-
-.nb-panel__tab-badge {
-  font-family: var(--nb-font-families-roboto-mono);
-  font-size: var(--nb-font-size-1);
-  padding: 1px var(--nb-2);
-  border-radius: var(--nb-border-radius-10);
-  background-color: var(--nb-background-secondary-default);
-  color: var(--nb-background-contrast-primary-200);
 }
 
 .nb-panel__body {

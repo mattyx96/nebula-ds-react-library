@@ -87,7 +87,6 @@ import { PlusIcon, TrashIcon } from '@heroicons/react/24/solid';
 {/* Sculpted SVG hull (auto-engaged by any bay prop) */}
 <Panel
   title="Bridge Console"
-  badge="ACTIVE"
   footerActions={
     <PanelActionGroup
       items={[

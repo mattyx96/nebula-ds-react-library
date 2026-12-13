@@ -38,7 +38,6 @@ export const ScoopedDialogShowcase = () => {
           rounded="R"
           text="Launch live modal"
           title="Confirm Orbital Burn"
-          badge="MODAL"
           titlePlacement={titlePlacement}
           description="Thrusters will fire for 14.2 seconds to circularize orbit at 420 km."
           footerActions={
@@ -79,7 +78,6 @@ export const ScoopedDialogShowcase = () => {
         <Panel
           title="Confirm Orbital Burn"
           titlePlacement={titlePlacement}
-          badge="MODAL"
           dockGap={10}
           footerActions={
             <div className="nb-panel__bay-row">
@@ -157,10 +155,7 @@ export const LcarsToastShowcase = () => {
         />
       </div>
 
-      <Panel
-        title="Live LCARS Elbow Toast"
-        badge="PORTAL"
-      >
+      <Panel title="Live LCARS Elbow Toast">
         <Text component="p" variant="body2">
           Click any trigger above to fire a real portalled Nebula <code>Toast</code>. Every toast
           ships as a slim, constant-width <code>8px</code> concentric LCARS elbow framing a flat

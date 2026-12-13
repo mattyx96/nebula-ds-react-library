@@ -78,7 +78,6 @@ const SettingsForm = () => {
     >
       <Panel
         title="Preferences"
-        badge={isDirty ? 'UNSAVED' : saved ? 'SAVED' : 'SYNCED'}
         footerActions={
           <div className="nb-panel__bay-row">
             <Button

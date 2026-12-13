@@ -75,6 +75,8 @@ export const ComponentLabPage = () => {
   const [showHeaderBay, setShowHeaderBay] = useState(true);
   const [showFooterBay, setShowFooterBay] = useState(true);
   const [customRadius, setCustomRadius] = useState<number | null>(null);
+  const [bayOutset, setBayOutset] = useState<number>(0);
+  const [collapseSideActions, setCollapseSideActions] = useState<boolean>(true);
   const [themeAutoRadius, setThemeAutoRadius] = useState<number>(14);
   const [activeDeckId, setActiveDeckId] = useState('telemetry');
 
@@ -338,10 +340,32 @@ export const ComponentLabPage = () => {
             <Button
               size="S"
               variant={narrowPreview ? 'filled' : 'outlined'}
-              rounded="R"
+              rounded="Default"
               text={narrowPreview ? 'Width: Mobile (390px)' : 'Width: Full'}
               onClick={() => setNarrowPreview((v) => !v)}
             />
+            <Button
+              size="S"
+              variant={collapseSideActions ? 'filled' : 'outlined'}
+              rounded="R"
+              text={collapseSideActions ? 'Side <sm: In header' : 'Side <sm: Keep flanks'}
+              onClick={() => setCollapseSideActions((v) => !v)}
+            />
+          </div>
+
+          <div className="nb-lab__control-group">
+            <Text component="span" variant="body4" className="nb-lab__control-label">
+              Bay outset:
+            </Text>
+            {([0, 4, 8, 12] as const).map((outsetVal) => (
+              <Button
+                key={outsetVal}
+                size="S"
+                variant={bayOutset === outsetVal ? 'filled' : 'outlined'}
+                text={`${outsetVal}px`}
+                onClick={() => setBayOutset(outsetVal)}
+              />
+            ))}
           </div>
 
           <div className="nb-lab__control-group">
@@ -377,7 +401,8 @@ export const ComponentLabPage = () => {
             title={showTitle ? 'Nebula Command' : undefined}
             titlePlacement={titlePlacement}
             cornerRadius={customRadius ?? undefined}
-            badge={showTitle ? activeDeck.label.toUpperCase() : undefined}
+            bayOutset={bayOutset}
+            collapseSideActions={collapseSideActions}
             headerActions={
               showHeaderBay ? (
                 <PanelActionGroup
@@ -443,7 +468,6 @@ export const ComponentLabPage = () => {
           <Panel
             title="Quick Eject Bay"
             cornerRadius={customRadius ?? undefined}
-            badge="HEADER DOCK"
             headerActions={
               <div className="nb-panel__bay-row">
                 <IconButton
@@ -474,7 +498,6 @@ export const ComponentLabPage = () => {
           <Panel
             title="Right-Flank Tool Card"
             cornerRadius={customRadius ?? undefined}
-            badge="RIGHT SIDE"
             accentBorder
             rightSideActions={
               <div className="nb-panel__side-stack">

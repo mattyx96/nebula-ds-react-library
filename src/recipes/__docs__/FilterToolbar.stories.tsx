@@ -71,7 +71,6 @@ const FilterToolbar = () => {
     <div className="nb-recipe-col">
       <Panel
         title="Fleet Registry"
-        badge={`${filtered.length} OF ${ships.length} SHIPS`}
         headerActions={
           <Button
             variant="standard"

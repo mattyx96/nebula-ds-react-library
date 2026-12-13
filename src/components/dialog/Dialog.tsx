@@ -28,8 +28,6 @@ export interface DialogProps extends ComponentPropsWithRef<'div'> {
   rightIcon?: ReactNode;
   /** The dialog title (labelled by the dialog). */
   title?: string;
-  /** Optional status badge displayed next to the dialog title. */
-  badge?: string;
   /** Where the dialog title sits relative to the sculpted hull (`'outside'` by default). */
   titlePlacement?: PanelTitlePlacement;
   /** Optional description rendered under the title. */
@@ -75,7 +73,6 @@ export const Dialog = (props: DialogProps) => {
     leftIcon,
     rightIcon,
     title,
-    badge,
     titlePlacement = 'outside',
     description,
     children,
@@ -158,7 +155,6 @@ export const Dialog = (props: DialogProps) => {
                     </h2>
                   ) : undefined
                 }
-                badge={badge}
                 titlePlacement={titlePlacement}
                 accentBorder={accentBorder}
                 cornerRadius={cornerRadius}

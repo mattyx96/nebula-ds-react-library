@@ -141,13 +141,16 @@ Invalid     > > >        repeated caps fight each other
     hierarchy inside sculpted consoles and pages.
   - **Sculpted SVG hull mode (auto-engaged)**: activates automatically when any
     carved bay or hull prop is passed (`headerActions`, `leftSideActions`,
-    `rightSideActions`, `footerActions`, `badge`, `titlePlacement`,
-    `accentBorder`, `cornerRadius`) or `scooped`. Draws a continuous
+    `rightSideActions`, `footerActions`, `titlePlacement`, `accentBorder`,
+    `cornerRadius`, `bayOutset`) or `scooped`. Draws a continuous
     ResizeObserver-driven SVG hull with uniform compass corners
     (`--nb-scoop-base-r` / `cornerRadius`), outside title by default
-    (`titlePlacement="outside" | "inside"`), and independent left/right flanks.
+    (`titlePlacement="outside" | "inside"`), `bayOutset` (`0` flush default),
+    and independent left/right flanks.
     Pair with `PanelActionGroup` for automatic responsive three-dots overflow
-    menus and compliant horizontal button stacking.
+    menus (including folding `leftSideActions` / `rightSideActions` into the
+    header three-dots menu below `sm` / `768px` when `collapseSideActions` is
+    `true`, the default) and compliant horizontal button stacking.
   - **Nesting rule**: scoop the outer shell/console only — keep nested `Panel`
     cards flat (`surface="default"`, `outline="200"`). Do not nest sculpted
     hulls inside sculpted hulls.

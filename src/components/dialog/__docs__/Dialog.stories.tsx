@@ -51,7 +51,6 @@ const meta = {
   args: {
     text: 'Launch Modal',
     title: 'Confirm Orbital Burn',
-    badge: 'MODAL',
     titlePlacement: 'outside',
     accentBorder: true,
     description: 'Thrusters will fire for 14.2 seconds to circularize orbit at 420 km.',
@@ -137,7 +136,6 @@ export const Sizes: Story = {
           size={size}
           rounded="R"
           title="Confirm Orbital Burn"
-          badge="MODAL"
           description={`Opened from a size ${size} trigger.`}
         >
           <Text component="p" variant="body3">
@@ -159,7 +157,6 @@ export const Variants: Story = {
           variant={variant}
           rounded="R"
           title="Confirm Orbital Burn"
-          badge="MODAL"
           description="Consistent sculpted modal over a frosted veil."
         >
           <Text component="p" variant="body3">

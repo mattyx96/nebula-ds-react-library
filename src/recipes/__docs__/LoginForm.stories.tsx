@@ -61,7 +61,6 @@ const LoginForm = () => {
     <form className="nb-recipe-form nb-recipe-form--wide" onSubmit={handleSubmit} noValidate>
       <Panel
         title="Access Console"
-        badge={isSubmitting ? 'VERIFYING' : 'AUTH'}
         footerActions={
           <div className="nb-panel__bay-row">
             <Button

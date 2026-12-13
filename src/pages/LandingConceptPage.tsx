@@ -28,7 +28,6 @@ export const LandingConceptPage = ({onExplore}: LandingConceptPageProps) => {
     <div className="nb-landing">
       <Panel
         title="Welcome"
-        badge="NEBULA 2.0"
         headerActions={
           <PanelActionGroup
             items={[

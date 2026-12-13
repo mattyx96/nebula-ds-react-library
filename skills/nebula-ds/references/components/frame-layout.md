@@ -13,12 +13,11 @@
   inside a sculpted console (`surface="default"`, `outline="200"`).
 - **Sculpted SVG hull mode (auto-engaged)**: activates whenever you pass any of
   `headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`,
-  `badge`, `titlePlacement`, `accentBorder`, `cornerRadius`, or `scooped`.
+  `titlePlacement`, `accentBorder`, `cornerRadius`, `bayOutset`, or `scooped`.
 
 ```jsx
 <Panel
   title="Nebula Command"
-  badge="TELEMETRY"
   titlePlacement="outside"
   headerActions={
     <PanelActionGroup
@@ -75,10 +74,11 @@
 | `renderActions` | — | Optional inline footer action row inside a flat panel. For sculpted panels, use `footerActions`. |
 | `scooped` | auto | Force sculpted SVG hull even when no bay props are passed. |
 | `titlePlacement` | `'outside'` | `'outside'` carves a symmetric concave bay for `title`; `'inside'` keeps the hull roof at full top height across `title` and cuts only around `headerActions`. |
-| `badge` | — | Compact status pill next to `title` (auto-enables sculpted hull). |
+| `bayOutset` | `0` | Outward protrusion in px for docked action bays (`0` = pixel-flush with the hull perimeter). |
 | `headerActions` | — | Top-right action bay (auto-enables sculpted hull). |
 | `leftSideActions` | — | Left vertical flank (navigation decks, `rounded="L"`). |
 | `rightSideActions` | — | Right vertical flank (quick utilities, `rounded="R"`). |
+| `collapseSideActions` | `true` | When `true` and panel width is `sm` or smaller (`< 768px`), removes flank bays and folds their actions into `headerActions`'s three-dots overflow menu. |
 | `footerActions` | — | Bottom action bay (aligned by `footerAlign`). |
 | `footerAlign` | `'right'` | `'right'` or `'left'`. |
 | `accentBorder` | `false` | Emphasizes the continuous SVG hull border in `--nb-primary-500`. |

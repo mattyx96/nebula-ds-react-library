@@ -51,7 +51,6 @@ export const FlashPage = () => {
 
       <Panel
         title="Bridge Alert Console"
-        badge="LIVE DEMO"
         headerActions={
           <Button
             size="S"

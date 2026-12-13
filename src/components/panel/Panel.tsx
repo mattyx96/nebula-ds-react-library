@@ -1,5 +1,7 @@
 import {
+  Children,
   createContext,
+  isValidElement,
   type ComponentPropsWithRef,
   type ReactNode,
   useContext,
@@ -44,6 +46,8 @@ export interface PanelActionItem {
   onClick?: () => void;
 }
 
+const PANEL_SM_BREAKPOINT = 768;
+
 type PanelContextValue = {
   isCompact: boolean;
   width: number;
@@ -52,6 +56,16 @@ type PanelContextValue = {
 const PanelContext = createContext<PanelContextValue>({
   isCompact: false,
   width: 0,
+});
+
+type PanelBayContextValue = {
+  bay: 'header' | 'other';
+  extraOverflowItems: PanelActionItem[];
+};
+
+const PanelBayContext = createContext<PanelBayContextValue>({
+  bay: 'other',
+  extraOverflowItems: [],
 });
 
 export interface PanelActionGroupProps {
@@ -88,8 +102,10 @@ export const PanelActionGroup = (props: PanelActionGroupProps) => {
     overflowTitle = 'More actions',
   } = props;
   const {isCompact} = useContext(PanelContext);
+  const {bay, extraOverflowItems} = useContext(PanelBayContext);
+  const injectedOverflow = bay === 'header' ? extraOverflowItems : [];
 
-  if (items.length === 0) return null;
+  if (items.length === 0 && injectedOverflow.length === 0) return null;
 
   const shouldCollapse = isCompact && items.length > compactMax;
   const collapseToEnd = orientation === 'horizontal' && stackShape === 'half-right';
@@ -98,11 +114,13 @@ export const PanelActionGroup = (props: PanelActionGroupProps) => {
       ? items.slice(items.length - compactMax)
       : items.slice(0, compactMax)
     : items;
-  const overflowItems = shouldCollapse
+  const baseOverflowItems = shouldCollapse
     ? collapseToEnd
       ? items.slice(0, items.length - compactMax)
       : items.slice(compactMax)
     : [];
+  const overflowItems =
+    injectedOverflow.length > 0 ? [...baseOverflowItems, ...injectedOverflow] : baseOverflowItems;
 
   const menuItems: MenuItem[] = overflowItems.map((item) => ({
     value: item.id,
@@ -228,8 +246,8 @@ export interface PanelProps extends PanelPropsBase {
   /**
    * Opt into the sculpted SVG hull explicitly even when no bay props are passed.
    * Automatically enabled whenever `headerActions`, `leftSideActions`,
-   * `rightSideActions`, `footerActions`, `badge`, `titlePlacement`,
-   * `accentBorder`, or `cornerRadius` is provided.
+   * `rightSideActions`, `footerActions`, `titlePlacement`, `accentBorder`,
+   * `cornerRadius`, or `bayOutset` is provided.
    */
   scooped?: boolean;
   /**
@@ -238,14 +256,18 @@ export interface PanelProps extends PanelPropsBase {
    * - `'inside'`: hull roof stays at full top height across the title and cuts only around `headerActions`.
    */
   titlePlacement?: PanelTitlePlacement;
-  /** Optional compact status badge rendered beside `title` in sculpted mode. */
-  badge?: string;
   /** Top-right header actions bay (auto-enables sculpted SVG hull). */
   headerActions?: ReactNode;
   /** Lateral side actions carved into the left vertical flank (auto-enables sculpted SVG hull). */
   leftSideActions?: ReactNode;
   /** Lateral side actions carved into the right vertical flank (auto-enables sculpted SVG hull). */
   rightSideActions?: ReactNode;
+  /**
+   * When `true` (default), `leftSideActions` and `rightSideActions` collapse off
+   * the vertical flanks and are appended into the top-right `headerActions`
+   * three-dots overflow menu whenever the panel width is `sm` or smaller (`< 768px`).
+   */
+  collapseSideActions?: boolean;
   /** Bottom footer actions bay (auto-enables sculpted SVG hull). */
   footerActions?: ReactNode;
   /** Which bottom corner hosts `footerActions` (default `'right'`). */
@@ -254,6 +276,12 @@ export interface PanelProps extends PanelPropsBase {
   accentBorder?: boolean;
   /** Air gap in px between the carved hull walls and docked bays (default `12`). */
   dockGap?: number;
+  /**
+   * Optional outward protrusion in px for docked action bays (`0` = flush with
+   * the hull perimeter, default `0`). Positive values deliberately step action
+   * bays outside the hull edge while preserving a uniform `dockGap`.
+   */
+  bayOutset?: number;
   /**
    * Explicit corner radius in px shared by all outer corners, scoop shoulders,
    * and concave fillets in sculpted mode. Defaults to the active style's `--nb-scoop-base-r` token.
@@ -265,6 +293,60 @@ export interface PanelProps extends PanelPropsBase {
 
 type BoxSize = {width: number; height: number};
 
+const containsPanelActionGroup = (node: ReactNode): boolean => {
+  let found = false;
+  Children.forEach(node, (child) => {
+    if (found || !isValidElement(child)) return;
+    if (child.type === PanelActionGroup) {
+      found = true;
+      return;
+    }
+    const childProps = child.props as {children?: ReactNode};
+    if (childProps?.children) {
+      found = containsPanelActionGroup(childProps.children);
+    }
+  });
+  return found;
+};
+
+const extractSideActionItems = (node: ReactNode): PanelActionItem[] => {
+  const collected: PanelActionItem[] = [];
+  Children.forEach(node, (child, index) => {
+    if (!isValidElement(child)) return;
+    if (child.type === PanelActionGroup) {
+      const groupProps = child.props as PanelActionGroupProps;
+      if (Array.isArray(groupProps.items)) {
+        collected.push(...groupProps.items);
+      }
+      return;
+    }
+    const elProps = child.props as {
+      'aria-label'?: string;
+      text?: string;
+      icon?: ReactNode;
+      leftIcon?: ReactNode;
+      variant?: PanelActionItem['variant'];
+      onClick?: () => void;
+      children?: ReactNode;
+    };
+    const label = elProps['aria-label'] ?? elProps.text;
+    if (label && (elProps.onClick || elProps.icon || elProps.leftIcon)) {
+      collected.push({
+        id: String(child.key ?? `${label}-${collected.length}-${index}`),
+        label,
+        icon: elProps.icon ?? elProps.leftIcon,
+        variant: elProps.variant,
+        onClick: elProps.onClick,
+      });
+      return;
+    }
+    if (elProps?.children) {
+      collected.push(...extractSideActionItems(elProps.children));
+    }
+  });
+  return collected;
+};
+
 const SculptedPanel = (props: PanelProps) => {
   const {
     title,
@@ -272,15 +354,16 @@ const SculptedPanel = (props: PanelProps) => {
     renderActions,
     scooped,
     titlePlacement = 'outside',
-    badge,
     children,
     headerActions,
     leftSideActions,
     rightSideActions,
+    collapseSideActions = true,
     footerActions,
     footerAlign = 'right',
     accentBorder = false,
     dockGap = 12,
+    bayOutset = 0,
     cornerRadius,
     surface = 'elevated',
     outline = '500',
@@ -321,6 +404,20 @@ const SculptedPanel = (props: PanelProps) => {
     return () => mo.disconnect();
   }, []);
 
+  const outset = Math.max(0, bayOutset);
+  const isCompact = rootSize.width > 0 && rootSize.width < 560;
+  const isSideCollapsed =
+    collapseSideActions && rootSize.width > 0 && rootSize.width < PANEL_SM_BREAKPOINT;
+  const sideOverflowItems = isSideCollapsed
+    ? [...extractSideActionItems(leftSideActions), ...extractSideActionItems(rightSideActions)]
+    : [];
+  const showLeftSide = Boolean(leftSideActions) && !isSideCollapsed;
+  const showRightSide = Boolean(rightSideActions) && !isSideCollapsed;
+  const headerHasActionGroup = containsPanelActionGroup(headerActions);
+  const showHeaderBay = Boolean(headerActions) || sideOverflowItems.length > 0;
+  const hasTitle = Boolean(resolvedTitle);
+  const hasHdr = showHeaderBay;
+
   useEffect(() => {
     const observers: ResizeObserver[] = [];
 
@@ -349,11 +446,14 @@ const SculptedPanel = (props: PanelProps) => {
     watch(ftrRef.current, setFtrSize);
 
     return () => observers.forEach((ro) => ro.disconnect());
-  }, [resolvedTitle, titlePlacement, headerActions, leftSideActions, rightSideActions, footerActions]);
-
-  const isCompact = rootSize.width > 0 && rootSize.width < 560;
-  const hasTitle = Boolean(resolvedTitle);
-  const hasHdr = Boolean(headerActions);
+  }, [
+    resolvedTitle,
+    titlePlacement,
+    showHeaderBay,
+    showLeftSide,
+    showRightSide,
+    footerActions,
+  ]);
 
   const effectiveTabW =
     hasTitle && tabSize.width > 0
@@ -362,8 +462,10 @@ const SculptedPanel = (props: PanelProps) => {
         : tabSize.width + dockGap + 8
       : 0;
 
-  const effectiveHdrW = hasHdr && hdrSize.width > 0 ? hdrSize.width + dockGap : 0;
-  const effectiveHdrH = hasHdr && hdrSize.height > 0 ? hdrSize.height + dockGap : 0;
+  const effectiveHdrW =
+    hasHdr && hdrSize.width > 0 ? Math.max(0, hdrSize.width - outset) + dockGap : 0;
+  const effectiveHdrH =
+    hasHdr && hdrSize.height > 0 ? Math.max(0, hdrSize.height - outset) + dockGap : 0;
 
   const minHorizontalGap = titlePlacement === 'outside' ? 56 : 36;
   const sameRowHeader =
@@ -372,16 +474,22 @@ const SculptedPanel = (props: PanelProps) => {
     rootSize.width === 0 ||
     effectiveTabW + effectiveHdrW + minHorizontalGap <= rootSize.width;
 
-  const naturalTabH = hasTitle && tabSize.height > 0 ? tabSize.height + 10 : 0;
-  const effectiveTabH =
-    hasTitle && hasHdr && sameRowHeader
-      ? Math.max(naturalTabH, effectiveHdrH)
-      : naturalTabH;
+  const tabTopOffset =
+    titlePlacement === 'outside' && hasTitle && hasHdr && sameRowHeader && hdrSize.height > 0
+      ? Math.max(0, Math.round((hdrSize.height - tabSize.height) / 2) - outset)
+      : 0;
+  const naturalTabH =
+    hasTitle && tabSize.height > 0
+      ? tabTopOffset + tabSize.height + (tabTopOffset > 0 ? Math.min(8, tabTopOffset + 2) : 10)
+      : 0;
+  const effectiveTabH = naturalTabH;
 
   const bodyTop = hasTitle && hasHdr && !sameRowHeader ? effectiveTabH + 1 : 1;
 
-  const effectiveFtrW = footerActions && ftrSize.width > 0 ? ftrSize.width + dockGap : 0;
-  const effectiveFtrH = footerActions && ftrSize.height > 0 ? ftrSize.height + dockGap : 0;
+  const effectiveFtrW =
+    footerActions && ftrSize.width > 0 ? Math.max(0, ftrSize.width - outset) + dockGap : 0;
+  const effectiveFtrH =
+    footerActions && ftrSize.height > 0 ? Math.max(0, ftrSize.height - outset) + dockGap : 0;
 
   const topRailClearance =
     hasTitle && hasHdr && !sameRowHeader
@@ -402,21 +510,26 @@ const SculptedPanel = (props: PanelProps) => {
   );
 
   const effectiveLeftSideW =
-    leftSideActions && leftSideSize.width > 0 ? leftSideSize.width + dockGap : 0;
+    showLeftSide && leftSideSize.width > 0
+      ? Math.max(0, leftSideSize.width - outset) + dockGap
+      : 0;
   const effectiveLeftSideH =
-    leftSideActions && leftSideSize.height > 0 ? leftSideSize.height + sidePadY * 2 : 0;
+    showLeftSide && leftSideSize.height > 0 ? leftSideSize.height + sidePadY * 2 : 0;
 
   const effectiveRightSideW =
-    rightSideActions && rightSideSize.width > 0 ? rightSideSize.width + dockGap : 0;
+    showRightSide && rightSideSize.width > 0
+      ? Math.max(0, rightSideSize.width - outset) + dockGap
+      : 0;
   const effectiveRightSideH =
-    rightSideActions && rightSideSize.height > 0 ? rightSideSize.height + sidePadY * 2 : 0;
+    showRightSide && rightSideSize.height > 0 ? rightSideSize.height + sidePadY * 2 : 0;
 
   const effectiveRadius = cornerRadius ?? radius;
+  const strokeWidth = accentBorder || outline === '500' || outline === '700' ? 2 : 1;
 
   const hullPath = buildUnifiedPanelHull({
     width: rootSize.width,
     height: rootSize.height,
-    strokeWidth: 2,
+    strokeWidth,
     radius: effectiveRadius,
     titlePlacement,
     sameRowHeader,
@@ -454,9 +567,6 @@ const SculptedPanel = (props: PanelProps) => {
         (footerAlign === 'right' && effectiveFtrH > 0 ? effectiveFtrH + 34 : 36)
       : 0;
   const minHeight = Math.max(leftNeedH, rightNeedH) || undefined;
-
-  const titleAlignHeight =
-    hasHdr && sameRowHeader && hdrSize.height > 0 ? hdrSize.height : undefined;
 
   return (
     <PanelContext.Provider value={{isCompact, width: rootSize.width}}>
@@ -498,9 +608,8 @@ const SculptedPanel = (props: PanelProps) => {
           <div
             ref={tabRef}
             className={`nb-panel__tab nb-panel__tab--${titlePlacement}`}
-            style={titleAlignHeight ? {minHeight: `${titleAlignHeight}px`} : undefined}
+            style={tabTopOffset > 0 ? {top: `${tabTopOffset}px`} : undefined}
           >
-            <span className="nb-panel__tab-dot" aria-hidden="true" />
             {typeof resolvedTitle === 'string' ? (
               <Text component="span" variant="header5">
                 {resolvedTitle}
@@ -508,35 +617,54 @@ const SculptedPanel = (props: PanelProps) => {
             ) : (
               resolvedTitle
             )}
-            {badge && <span className="nb-panel__tab-badge">{badge}</span>}
           </div>
         )}
 
-        {headerActions && (
-          <div
-            ref={hdrRef}
-            className="nb-panel__bay nb-panel__bay--top-right"
-            style={{top: `${bodyTop - 1}px`}}
+        {showHeaderBay && (
+          <PanelBayContext.Provider
+            value={{bay: 'header', extraOverflowItems: sideOverflowItems}}
           >
-            {headerActions}
-          </div>
+            <div
+              ref={hdrRef}
+              className="nb-panel__bay nb-panel__bay--top-right"
+              style={{
+                top: `${bodyTop - 1 - outset}px`,
+                right: outset > 0 ? `${-outset}px` : undefined,
+              }}
+            >
+              {headerActions}
+              {sideOverflowItems.length > 0 && !headerHasActionGroup && (
+                <PanelActionGroup
+                  items={[]}
+                  overflowLabel="More actions"
+                  overflowTitle="Actions"
+                />
+              )}
+            </div>
+          </PanelBayContext.Provider>
         )}
 
-        {leftSideActions && (
+        {showLeftSide && (
           <div
             ref={leftSideRef}
             className="nb-panel__side nb-panel__side--left"
-            style={{top: `${leftSideTopY + sidePadY}px`}}
+            style={{
+              top: `${leftSideTopY + sidePadY}px`,
+              left: outset > 0 ? `${-outset}px` : undefined,
+            }}
           >
             {leftSideActions}
           </div>
         )}
 
-        {rightSideActions && (
+        {showRightSide && (
           <div
             ref={rightSideRef}
             className="nb-panel__side nb-panel__side--right"
-            style={{top: `${rightSideTopY + sidePadY}px`}}
+            style={{
+              top: `${rightSideTopY + sidePadY}px`,
+              right: outset > 0 ? `${-outset}px` : undefined,
+            }}
           >
             {rightSideActions}
           </div>
@@ -549,6 +677,16 @@ const SculptedPanel = (props: PanelProps) => {
               footerAlign === 'left'
                 ? 'nb-panel__bay nb-panel__bay--bottom-left'
                 : 'nb-panel__bay nb-panel__bay--bottom-right'
+            }
+            style={
+              outset > 0
+                ? {
+                    bottom: `${-outset}px`,
+                    ...(footerAlign === 'left'
+                      ? {left: `${-outset}px`}
+                      : {right: `${-outset}px`}),
+                  }
+                : undefined
             }
           >
             {footerActions}
@@ -589,10 +727,10 @@ export const Panel = (props: PanelProps) => {
       props.leftSideActions ||
       props.rightSideActions ||
       props.footerActions ||
-      props.badge ||
       props.titlePlacement !== undefined ||
       props.accentBorder ||
-      props.cornerRadius !== undefined
+      props.cornerRadius !== undefined ||
+      props.bayOutset !== undefined
   );
 
   if (isSculpted) {
@@ -611,28 +749,30 @@ export const Panel = (props: PanelProps) => {
     onClick,
     scooped,
     titlePlacement,
-    badge,
     headerActions,
     leftSideActions,
     rightSideActions,
+    collapseSideActions,
     footerActions,
     footerAlign,
     accentBorder,
     dockGap,
+    bayOutset,
     cornerRadius,
     ...rest
   } = props;
   void [
     scooped,
     titlePlacement,
-    badge,
     headerActions,
     leftSideActions,
     rightSideActions,
+    collapseSideActions,
     footerActions,
     footerAlign,
     accentBorder,
     dockGap,
+    bayOutset,
     cornerRadius,
   ];
 

@@ -21,7 +21,6 @@ describe('Accessibility (axe-core & WAI-ARIA)', () => {
       <main>
         <Panel
           title="Flight Deck"
-          badge="ONLINE"
           footerActions={
             <PanelActionGroup
               items={[

@@ -47,7 +47,6 @@ const ConfirmDeleteDialog = (props: ConfirmDeleteDialogProps) => {
       variant="outlined"
       rounded="R"
       title={title}
-      badge="CONFIRM"
       description={description}
       role="alertdialog"
       open={open}
@@ -89,7 +88,6 @@ const CrewManifest = () => {
     <div className="nb-recipe-col">
       <Panel
         title="Crew Manifest"
-        badge={`${crew.length} ON DUTY`}
         headerActions={
           <Button
             variant="standard"

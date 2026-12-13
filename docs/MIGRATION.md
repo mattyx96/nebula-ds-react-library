@@ -60,19 +60,19 @@ in favor of the unified **`Panel`** and **`PanelActionGroup`**.
   are passed (`surface="default | subtle | elevated"`, `outline="50 | 200 | 500 | 700"`).
 - **Sculpted SVG hull (auto-engaged)**: activates automatically when you pass
   `headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`,
-  `badge`, `titlePlacement`, `accentBorder`, `cornerRadius`, or `scooped`.
+  `titlePlacement`, `accentBorder`, `cornerRadius`, `bayOutset`, or `scooped`.
 
 ### Prop mapping
 
 | v0.3 `FramePanel` prop | v2.0 `Panel` prop | Notes |
 | --- | --- | --- |
-| `title` / `renderTitle` | `title` (+ optional `badge`, `titlePlacement`) | `titlePlacement` defaults to `'outside'`; pass `'inside'` to keep the title under the raised roof |
+| `title` / `renderTitle` | `title` (+ optional `titlePlacement`) | `titlePlacement` defaults to `'outside'`; pass `'inside'` to keep the title under the raised roof |
 | `renderHeader` | `headerActions` | Docked top-right on the same row as `title` |
-| `renderSide` | `leftSideActions` and/or `rightSideActions` | Independent left & right flank coves — can be used simultaneously |
+| `renderSide` | `leftSideActions` / `rightSideActions` (+ `collapseSideActions`) | Independent left & right flank coves; below `sm` (`< 768px`) side actions fold into the header three-dots menu (`collapseSideActions` defaults to `true`) |
 | `inverse` | *(removed)* | Put actions directly in `rightSideActions` / `footerAlign="left"` instead |
 | `renderFooter` | `footerActions` (+ `footerAlign`) | Bottom-right by default |
 | `renderSideHeader` | *(removed)* | Place compact utility controls in `headerActions` |
-| *(none)* | `cornerRadius` / `dockGap` / `accentBorder` | Single uniform compass radius across all outer corners and concave fillets |
+| *(none)* | `cornerRadius` / `dockGap` / `bayOutset` / `accentBorder` | Single uniform compass radius across all outer corners and concave fillets; optional `bayOutset` (`0` flush default) steps docked bays outside the hull edge |
 
 ### Before (v0.3)
 
@@ -104,7 +104,6 @@ import {
 
 <Panel
   title="Ship status"
-  badge="LIVE"
   headerActions={
     <PanelActionGroup
       items={[{id: 'export', label: 'Export', variant: 'outlined', onClick: onExport}]}
@@ -157,11 +156,17 @@ import {
   inside a horizontal stack), replace `LTop` / `LBottom` with `'L'`, and drop
   any `rounded` prop from `<Checkbox>` / `<RadioGroup>`.
 
-### `Button` & `IconButton` `menu` option
+### `Button` & `IconButton` `menu` option + inset focus/hover rings
 - Both `<Button menu={{ items, onSelect }} />` and
   `<IconButton menu={{ items, onSelect }} />` now accept a `menu` config so any
   button variant, size, rounded cap, icon, or disabled state can act directly
   as a responsive dropdown / mobile-sheet trigger.
+- Resting, hover, active, and `:focus-visible` rings now render as `inset`
+  `box-shadow`s so button layout boxes match their perceived dimensions
+  pixel-for-pixel inside sculpted `Panel` bays and align cleanly beside
+  `Input` and `Select`.
+- `Menu` dropdowns now portal via `<Portal>` to `document.body`, escaping
+  parent `Panel` bay stacking contexts cleanly.
 
 ---
 
@@ -171,7 +176,7 @@ import {
 - Now renders inside a sculpted `Panel` hull over a **center-luminous frosted
   backdrop** (`blur(22px)`) that matches both Light and Dark themes.
 - Close trigger is now a real Nebula `<IconButton size="S" variant="standard" rounded="R" />`.
-- **New optional props**: `titlePlacement` (`'outside' | 'inside'`), `badge`,
+- **New optional props**: `titlePlacement` (`'outside' | 'inside'`),
   `footerActions`, `accentBorder` (default `true`), `cornerRadius`.
 - Existing `open`, `defaultOpen`, `onOpenChange`, `title`, `description`,
   `trigger`, `text`, and `children` props continue to work. Move modal action
@@ -252,7 +257,38 @@ the full specification.
 
 ---
 
-## 7. Upgrade Checklist
+## 7. Accessibility Pass (WCAG 2.1 / 2.2 AA)
+
+Nebula 2.0 includes a full WCAG 2.1 / 2.2 AA compliance pass across tokens,
+keyboard navigation, screen-reader semantics, and motion safety:
+
+- **Contrast across all 4 presets (Light & Dark)**:
+  - Fixed invisible `classic` dark placeholders (`1.00:1` → `≥ 4.5:1`) and
+    muted text (`2.07:1` → `≥ 4.5:1`).
+  - Updated `bauhaus-74` light `filled` button ink to dark contrast
+    (`#141517`, `4.98:1`).
+  - Raised placeholder tokens across every preset above `4.5:1` and added
+    `--nb-primary-accessible` for orange text/eyebrows on light ceramic.
+- **Keyboard & ARIA**:
+  - `SegmentedControl`: added roving `tabIndex` (`0` / `-1`) and
+    `ArrowLeft` / `ArrowRight` / `ArrowUp` / `ArrowDown` / `Home` / `End`
+    navigation (skipping disabled options).
+  - `Input`: wired `aria-describedby` to `helperText` and `errors`,
+    `role="alert"` + `aria-live="polite"` on errors, `aria-hidden="true"` on the
+    required `*`, and `:focus-visible` ring on the `24×24px` clear trigger.
+  - `Switch`: associated `<label htmlFor>` so clicking the label toggles the
+    switch, and hid decorative `ON`/`OFF` track text from assistive tech.
+- **Reduced motion (`prefers-reduced-motion: reduce`)**:
+  - `FlashProvider` collapses rapid multi-blinks into a single calm `320ms+`
+    highlight when `prefers-reduced-motion: reduce` is enabled.
+  - `Toast`, `Switch`, `SegmentedControl`, `Button`, and `Horizon` disable
+    transitions/animations under reduced motion.
+- **Automated gates**: `@storybook/addon-a11y` in Storybook and `vitest-axe`
+  assertions in the Vitest suite.
+
+---
+
+## 8. Upgrade Checklist
 
 - [ ] Add `Michroma`, `Instrument Sans`, and `Fragment Mono` to your HTML font `<link>` (and preset fonts if used)
 - [ ] Replace `<FramePanel>` / `<FrameConnector>` imports with unified `<Panel>` / `<PanelActionGroup>`

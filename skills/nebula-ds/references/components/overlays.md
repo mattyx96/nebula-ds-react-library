@@ -72,7 +72,6 @@ const [open, setOpen] = useState(false);
   variant="outlined"
   rounded="R"
   title="Remove James T. Kirk?"
-  badge="CONFIRM"
   description="This action cannot be undone."
   role="alertdialog"
   open={open}
@@ -92,8 +91,7 @@ const [open, setOpen] = useState(false);
   so the sculpted hull carves a dedicated bottom-right footer bay for them,
   using compliant half-pill (`- - >`) stacking (`standard` Cancel + `filled`
   `rounded="R"` primary confirm).
-- `titlePlacement`: `'outside'` (default) or `'inside'`. `badge?`: compact
-  status pill beside the title. `accentBorder`: defaults to `true`.
+- `titlePlacement`: `'outside'` (default) or `'inside'`. `accentBorder`: defaults to `true`.
 - Pass `role="alertdialog"` for destructive confirms (disables casual
   dismissal semantics for screen readers).
 - `open` / `onOpenChange` for controlled close (required whenever a footer

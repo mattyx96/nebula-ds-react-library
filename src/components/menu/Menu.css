@@ -26,7 +26,7 @@
 
   font-family: var(--nb-font-families-orbitron);
 
-  background-color: var(--nb-background-secondary-default);
+  background-color: var(--nb-paper-background-primary);
   border: var(--nb-border-1) solid var(--nb-background-accent-500);
   border-radius: var(--nb-border-radius-default);
 }
