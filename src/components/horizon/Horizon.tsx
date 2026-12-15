@@ -141,31 +141,69 @@ export const Horizon = ({
   }
 
   const viewW = width ?? 900;
-  const viewH = height ?? 210;
   const count = Math.max(2, numLines);
+  const safeCurvature = mode === 'orbital' ? curvature : 0;
+  const minGap = Math.max(3, Math.round(distance * 0.25));
 
-  const lines = Array.from({length: count}, (_, index) => {
+  const rawEntries = Array.from({length: count}, (_, index) => {
     const rawT = index / (count - 1);
     const t = inverse ? 1 - rawT : rawT;
-    const y = 14 + Math.pow(t, 1.38) * (viewH - 28);
     const strokeWidth = Math.max(1.2, lineThickness * Math.pow(thicknessDecayFactor, index));
-    const arcLift = mode === 'orbital' ? curvature * (1 - t * 0.45) : 0;
+    const arcLift = safeCurvature * (1 - t * 0.45);
+    return {index, t, strokeWidth, arcLift};
+  });
 
+  // Order top-to-bottom visually so every adjacent pair has a guaranteed clear gap
+  const ordered = inverse ? [...rawEntries].reverse() : rawEntries;
+  const yPositions: number[] = [0];
+  for (let i = 0; i < ordered.length - 1; i++) {
+    const curr = ordered[i];
+    const next = ordered[i + 1];
+    const arcDelta = Math.abs(curr.arcLift - next.arcLift);
+    const gap = minGap * Math.pow(distanceGrowthFactor, i * 0.3);
+    const step = (curr.strokeWidth + next.strokeWidth) / 2 + gap + arcDelta * 0.5;
+    yPositions.push(yPositions[i] + step);
+  }
+
+  let minBoundsY = Infinity;
+  let maxBoundsY = -Infinity;
+  ordered.forEach((entry, i) => {
+    const y = yPositions[i];
+    const halfStroke = entry.strokeWidth / 2;
+    const topExt = Math.min(y - entry.arcLift, y + entry.arcLift * 0.5) - halfStroke;
+    const botExt = Math.max(y - entry.arcLift, y + entry.arcLift * 0.5) + halfStroke;
+    minBoundsY = Math.min(minBoundsY, topExt);
+    maxBoundsY = Math.max(maxBoundsY, botExt);
+  });
+
+  const padY = 6;
+  const yShift = padY - minBoundsY;
+  const naturalH = Math.ceil(maxBoundsY - minBoundsY + padY * 2);
+  const viewH = height ? Math.max(height, naturalH) : naturalH;
+
+  const lines = ordered.map((entry, i) => {
+    const y = yPositions[i] + yShift;
     const stroke =
       color
         ? color
         : mode === 'solar'
-          ? SOLAR_RAMP[Math.min(SOLAR_RAMP.length - 1, Math.floor(t * SOLAR_RAMP.length))]
-          : mode === 'telemetry' && index === 2
+          ? SOLAR_RAMP[Math.min(SOLAR_RAMP.length - 1, Math.floor(entry.t * SOLAR_RAMP.length))]
+          : mode === 'telemetry' && entry.index === 2
             ? 'var(--nb-primary-500)'
             : resolvedColor;
 
     const d =
       mode === 'orbital'
-        ? `M 0 ${y + arcLift * 0.5} Q ${viewW / 2} ${y - arcLift} ${viewW} ${y + arcLift * 0.5}`
+        ? `M 0 ${y + entry.arcLift * 0.5} Q ${viewW / 2} ${y - entry.arcLift} ${viewW} ${y + entry.arcLift * 0.5}`
         : `M 0 ${y} H ${viewW}`;
 
-    return {index, d, strokeWidth, stroke, delay: `${index * 90}ms`};
+    return {
+      index: entry.index,
+      d,
+      strokeWidth: entry.strokeWidth,
+      stroke,
+      delay: `${entry.index * 90}ms`,
+    };
   });
 
   return (
@@ -174,7 +212,7 @@ export const Horizon = ({
       width={width}
       height={height}
       viewBox={`0 0 ${viewW} ${viewH}`}
-      preserveAspectRatio="none"
+      preserveAspectRatio={height ? 'none' : 'xMidYMid meet'}
       className={clsxMerge(
         'nb-horizon',
         `nb-horizon--${mode}`,

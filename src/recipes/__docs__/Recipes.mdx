@@ -19,7 +19,7 @@ Every recipe is a self-contained example with working state, validation, and fee
 
 ## Conventions
 
-- **One container (`Panel`): scoop the outer shell, keep nested cards flat**: pass bays (`headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`) to the outer `Panel` to carve a sculpted SVG hull, and nest flat `Panel` (`surface="default"`, `outline="200"`) cards inside it for grouping. Do not nest sculpted panels inside sculpted panels.
+- **Outer shell & nested modules (`Panel`)**: pass bays (`headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`) with neutral `outline="500"` and `titlePlacement="outside"` for the outer shell (reserve `accentBorder` sparingly for modals/alerts). Inside a page shell, use sculpted inner `Panel`s (`surface="default"`, `outline="200"`) for titled/actioned modules and flat `Panel`s (`surface="default"`, `outline="200"`) for passive field groups.
 - **Horizontal button stacking**: adjacent horizontal buttons must form a full pill (`< - - >`) or half-pill (`- - >` / `< - -`) using `rounded="Default" | "R" | "L"`. Never place an inward-pointing rounded cap (`> - -`, `- > -`, `> > >`). `PanelActionGroup` enforces this automatically.
 - **Form emphasis discipline**: keep `variant="filled"` for the primary submit CTA (one per form or bay). Pass `variant="standard"` on `Select` inside forms and toolbars so dropdown triggers do not compete visually with the primary button.
 - **Dialog actions go in `footerActions`**: place modal Cancel/Confirm buttons in `Dialog`'s `footerActions` slot so the sculpted hull carves a dedicated footer cove for them.

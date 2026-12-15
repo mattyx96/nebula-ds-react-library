@@ -18,13 +18,24 @@ describe('Horizon', () => {
     }));
   });
 
-  it('renders orbital mode by default with quadratic curved paths', () => {
+  it('renders orbital mode by default with quadratic curved paths and clear shade gaps', () => {
     const {container} = render(<Horizon/>);
     const svg = container.querySelector('svg');
-    const paths = container.querySelectorAll('path');
+    const paths = Array.from(container.querySelectorAll('path'));
     expect(svg).toHaveClass('nb-horizon--orbital');
     expect(paths).toHaveLength(15);
     expect(paths[0].getAttribute('d')).toContain('Q ');
+
+    // Every adjacent pair of orbital shades must have a positive air gap at edges & crest
+    for (let i = 0; i < paths.length - 1; i++) {
+      const mCurr = paths[i].getAttribute('d')!.match(/M 0 ([0-9.-]+) Q [0-9.-]+ ([0-9.-]+)/)!;
+      const mNext = paths[i + 1].getAttribute('d')!.match(/M 0 ([0-9.-]+) Q [0-9.-]+ ([0-9.-]+)/)!;
+      const wCurr = Number(paths[i].getAttribute('stroke-width'));
+      const wNext = Number(paths[i + 1].getAttribute('stroke-width'));
+      const minCenterDist = (wCurr + wNext) / 2;
+      expect(Number(mNext[1]) - Number(mCurr[1])).toBeGreaterThan(minCenterDist);
+      expect(Number(mNext[2]) - Number(mCurr[2])).toBeGreaterThan(minCenterDist);
+    }
   });
 
   it('renders solar chromatic mode', () => {

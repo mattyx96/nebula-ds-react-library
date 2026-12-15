@@ -60,9 +60,10 @@
 </Panel>
 ```
 
-> **Nesting rule**: scoop only the outer shell/console; keep nested `Panel`
-> cards flat (`surface="default"`, `outline="200"`). Do not nest sculpted hulls
-> inside sculpted hulls.
+> **Outline, Title & Nesting rules**:
+> - Prefer the default neutral `outline="500"` (and `outline="200"` on nested panels); reserve `accentBorder` sparingly for focused `Dialog` modals or a single hero/alert panel.
+> - Prefer `titlePlacement="outside"` (default); use `'inside'` only for compact cards.
+> - Inside an outer sculpted page shell, use sculpted inner `Panel`s (`surface="default"`, `outline="200"`) for distinct titled/actioned modules, and keep `Panel` flat (`surface="default"`, `outline="200"`, no bays) for passive field groups or readouts.
 
 ### Panel props
 
@@ -103,6 +104,7 @@
 ```
 
 - Decorative receding-line SVG band. Always pass `aria-hidden="true"` when purely decorative.
+- **Full-width / full-screen usage**: place `Horizon` (`mode="orbital"`) only in full-width / full-bleed hero backdrops or page-spanning divider bands — never inside narrow cards. Works out of the box (`width: 100%; height: auto`) with no `height` prop required, and enforces clear gaps between every horizon shade.
 - `mode`:
   - `'orbital'` *(default)* — planetary horizon curvature driven by `curvature` (default `42`).
   - `'solar'` — 1970s chromatic warm-palette decay across receding bands.

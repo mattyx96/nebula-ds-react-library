@@ -63,12 +63,20 @@ public exports from `'nebula-ds-react-library'`.
   `titlePlacement`, `accentBorder`, `cornerRadius`, `bayOutset`, or `scooped`)
   automatically engages the sculpted SVG hull.
 - `titlePlacement="outside"` (default) carves a clean concave bay for `title`
-  symmetric with `headerActions`. Set `titlePlacement="inside"` when the title
-  should live inside a full-height hull roof.
+  symmetric with `headerActions` — prefer `'outside'` by default, and use
+  `'inside'` only when a compact card cannot afford the outside step.
+- Prefer the default neutral `outline="500"` (or `outline="200"` on nested
+  modules); reserve `accentBorder` sparingly for focused modal `Dialog`s or a
+  single highlighted hero/alert panel.
+- Inside a sculpted page shell, use sculpted inner `Panel`s (`surface="default"`,
+  `outline="200"`) for distinct titled/actioned modules, and flat `Panel`s for
+  passive field groups or readouts.
 - Use `leftSideActions` (navigation) and/or `rightSideActions` (quick utilities)
   independently. Wrap bay items in `PanelActionGroup` so compact widths
   (`< 560px`) automatically collapse extra items into a three-dots overflow
-  `Menu` / mobile `Sheet` while preserving pill / half-pill stacking.
+  `Menu` / mobile `Sheet` while preserving pill / half-pill stacking. Below `sm`
+  (`< 768px`), `collapseSideActions` (`true` by default) automatically folds
+  flank actions into the header three-dots menu.
 - Full working reference: `examples/app-shell/AppShellExample.tsx` and
   Storybook **Recipes / Scooped Workspace**.
 
