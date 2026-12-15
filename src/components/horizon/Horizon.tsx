@@ -41,9 +41,9 @@ export interface HorizonProps {
 const SOLAR_RAMP = [
   'var(--nb-background-contrast-primary-500)',
   'var(--nb-background-contrast-primary-200)',
-  'var(--nb-secondary-500)',
+  'var(--nb-background-accent-500)',
+  'var(--nb-background-accent-200)',
   'var(--nb-primary-500)',
-  'var(--nb-primary-300)',
 ];
 
 /**
