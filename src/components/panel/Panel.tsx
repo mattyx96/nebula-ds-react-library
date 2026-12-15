@@ -369,6 +369,7 @@ const SculptedPanel = (props: PanelProps) => {
     outline = '500',
     panelClassName,
     className,
+    style,
     onClick,
     ...rest
   } = props;
@@ -572,7 +573,6 @@ const SculptedPanel = (props: PanelProps) => {
     <PanelContext.Provider value={{isCompact, width: rootSize.width}}>
       <div
         ref={rootRef}
-        style={minHeight ? {minHeight: `${minHeight}px`} : undefined}
         className={clsxMerge(
           'nb-panel',
           'nb-panel--scooped',
@@ -591,6 +591,14 @@ const SculptedPanel = (props: PanelProps) => {
             : undefined
         }
         {...rest}
+        style={{
+          ...(minHeight ? {minHeight: `${minHeight}px`} : undefined),
+          paddingTop: `${padTop}px`,
+          paddingBottom: `${padBottom}px`,
+          paddingLeft: `${padLeft}px`,
+          paddingRight: `${padRight}px`,
+          ...style,
+        }}
       >
         {hullPath && (
           <svg
@@ -693,15 +701,7 @@ const SculptedPanel = (props: PanelProps) => {
           </div>
         )}
 
-        <div
-          className={clsxMerge('nb-panel__body', panelClassName)}
-          style={{
-            paddingTop: `${padTop}px`,
-            paddingBottom: `${padBottom}px`,
-            paddingLeft: `${padLeft}px`,
-            paddingRight: `${padRight}px`,
-          }}
-        >
+        <div className={clsxMerge('nb-panel__body', panelClassName)}>
           {children}
         </div>
       </div>

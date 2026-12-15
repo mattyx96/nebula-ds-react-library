@@ -163,6 +163,13 @@ Invalid     > > >        repeated caps fight each other
     calmer `outline="200"`) for distinct titled/actioned modules so they carry
     Nebula's tactile bumps too. Keep `Panel` flat (`surface="default"`,
     `outline="200"`, no bays) only for passive field groups or simple readouts.
+  - **Viewport App Shell + Background `Horizon`**: for full-page app shells,
+    size the outer sculpted `Panel` to the viewport (`height: calc(100dvh - …)`)
+    so `title`, `headerActions`, flank bays, and `footerActions` stay pinned
+    while `.nb-panel__body` scrolls internally. Place `<Horizon mode="orbital"
+    aria-hidden="true" />` full-viewport-width (`position: fixed; inset-inline: 0;
+    bottom: 0; z-index: 0; pointer-events: none;`) behind the shell — never
+    crammed inside a narrow card.
 - **Tactile controls**: `Switch` (detent rocker), `SegmentedControl` (gliding
   rail), `Slider` (vernier fader with detent stops), and `Input` with optional
   LCARS stacked `action` end-cap.

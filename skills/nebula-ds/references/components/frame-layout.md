@@ -104,7 +104,13 @@
 ```
 
 - Decorative receding-line SVG band. Always pass `aria-hidden="true"` when purely decorative.
-- **Full-width / full-screen usage**: place `Horizon` (`mode="orbital"`) only in full-width / full-bleed hero backdrops or page-spanning divider bands — never inside narrow cards. Works out of the box (`width: 100%; height: auto`) with no `height` prop required, and enforces clear gaps between every horizon shade.
+- **Full-width / full-screen usage**: place `Horizon` (`mode="orbital"`) in the
+  background of full-page app shells (`position: fixed; inset-inline: 0; bottom: 0;
+  z-index: 0; pointer-events: none; opacity: 0.16;`) behind a viewport-bounded
+  `Panel` (`z-index: 1`, `height: calc(100dvh - …)` whose `.nb-panel__body`
+  scrolls internally) — never inside narrow cards. Works out of the box
+  (`width: 100%; height: auto`) with no `height` prop required, and enforces
+  clear gaps between every horizon shade.
 - `mode`:
   - `'orbital'` *(default)* — planetary horizon curvature driven by `curvature` (default `42`).
   - `'solar'` — 1970s chromatic warm-palette decay across receding bands.

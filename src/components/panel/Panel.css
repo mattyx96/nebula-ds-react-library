@@ -59,7 +59,9 @@
 /* ---- Sculpted SVG hull mode ---- */
 .nb-panel--scooped {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
   width: 100%;
   min-height: 150px;
 }
@@ -143,6 +145,9 @@
   z-index: 1;
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   gap: var(--nb-4);
 }
 
