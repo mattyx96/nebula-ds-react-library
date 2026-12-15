@@ -7,6 +7,7 @@ import {
   MagnifyingGlassIcon,
   QuestionMarkCircleIcon,
 } from '@heroicons/react/24/solid';
+import {Horizon} from '../components/horizon/Horizon.tsx';
 import {Panel, PanelActionGroup} from '../components/panel/Panel.tsx';
 import {Button} from '../components/button/Button.tsx';
 import {Input} from '../components/input/Input.tsx';
@@ -51,7 +52,23 @@ export const AppShellPage = () => {
   };
 
   return (
-    <Panel
+    <div style={{position: 'relative', paddingBottom: 'var(--nb-10)'}}>
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          insetInline: 0,
+          bottom: 0,
+          zIndex: 0,
+          pointerEvents: 'none',
+          opacity: 0.18,
+          overflow: 'hidden',
+        }}
+      >
+        <Horizon mode="orbital" aria-hidden="true"/>
+      </div>
+      <div style={{position: 'relative', zIndex: 1}}>
+        <Panel
       title="Ship Status"
       headerActions={
         <PanelActionGroup
@@ -169,5 +186,7 @@ export const AppShellPage = () => {
         </Panel>
       </div>
     </Panel>
+      </div>
+    </div>
   );
 };

@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {
   Button,
   FlashProvider,
+  Horizon,
   Input,
   Panel,
   PanelActionGroup,
@@ -53,7 +54,23 @@ const AppShell = () => {
   };
 
   return (
-    <Panel
+    <div style={{position: 'relative', paddingBottom: 'var(--nb-10)'}}>
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          insetInline: 0,
+          bottom: 0,
+          zIndex: 0,
+          pointerEvents: 'none',
+          opacity: 0.18,
+          overflow: 'hidden',
+        }}
+      >
+        <Horizon mode="orbital" aria-hidden="true"/>
+      </div>
+      <div style={{position: 'relative', zIndex: 1}}>
+        <Panel
       title="Ship Status"
       headerActions={
         <PanelActionGroup
@@ -160,6 +177,8 @@ const AppShell = () => {
         </Panel>
       </div>
     </Panel>
+      </div>
+    </div>
   );
 };
 
