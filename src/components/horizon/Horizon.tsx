@@ -43,7 +43,7 @@ const SOLAR_RAMP = [
   'var(--nb-background-contrast-primary-200)',
   'var(--nb-background-accent-500)',
   'var(--nb-background-accent-200)',
-  'var(--nb-primary-500)',
+  'var(--nb-background-contrast-primary-50)',
 ];
 
 /**
@@ -188,9 +188,7 @@ export const Horizon = ({
         ? color
         : mode === 'solar'
           ? SOLAR_RAMP[Math.min(SOLAR_RAMP.length - 1, Math.floor(entry.t * SOLAR_RAMP.length))]
-          : mode === 'telemetry' && entry.index === 2
-            ? 'var(--nb-primary-500)'
-            : resolvedColor;
+          : resolvedColor;
 
     const d =
       mode === 'orbital'
