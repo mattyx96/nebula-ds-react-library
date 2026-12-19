@@ -28,7 +28,7 @@ const meta = {
           'The **unified container** of Nebula 2.0 (replacing legacy `FramePanel`, `FrameConnector`, and separate card wrappers).',
           '- **Flat hierarchy mode (zero-overhead CSS fast-path)**: pass `surface` (`default | subtle | elevated`) and `outline` (`50 | 200 | 500 | 700`) for clean, uniform-radius nested module cards.',
           '- **Sculpted SVG hull mode (auto-engaged)**: pass any carved bay or hull prop (`headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`, `titlePlacement`, `accentBorder`, `cornerRadius`, `bayOutset`) or `scooped` to carve continuous negative-space coves around titles and action bays — all sharing a single compass radius.',
-          'Pair sculpted panels with `PanelActionGroup` for automatic three-dots overflow menus on compact widths and guaranteed LCARS pill / half-pill horizontal button stacking. Rule of thumb: scoop the outer shell/console, keep nested `Panel` cards flat (`surface="default"`).',
+          'Pair sculpted panels with `PanelActionGroup` for automatic three-dots overflow menus on compact widths (`collapseSideActions` folds side bays into the header menu below `sm`) and guaranteed LCARS pill / half-pill horizontal button stacking. Prefer neutral `outline="500"` (and `outline="200"` on nested sculpted modules), `titlePlacement="outside"`, and reserve `accentBorder` sparingly for focused modals or alert panels.',
         ].join('\n\n'),
       },
     },

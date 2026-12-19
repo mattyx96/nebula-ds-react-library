@@ -52,9 +52,12 @@ the system intact while you compose them.
   never by targeting `nb-*` classes in app CSS.
 - **Structure is composed, never drawn**: page/workspace/console → sculpted
   `Panel` + `PanelActionGroup` (`FramePanel` and `FrameConnector` were
-  removed in 2.0), nested hierarchy card → flat `Panel` (`surface="default |
-  subtle | elevated"`, no bay props; never nest sculpted hulls), decorative
-  band → `Horizon`.
+  removed in 2.0), using default neutral `outline="500"` and
+  `titlePlacement="outside"` (reserve `accentBorder` sparingly for modals or
+  one hero/alert panel). Inside a page shell, use sculpted `Panel`s
+  (`surface="default"`, `outline="200"`) for titled/actioned sub-modules and flat
+  `Panel`s for passive field groups. Use `Horizon` (`mode="orbital"`) only in
+  full-width / full-bleed bands or hero backdrops.
 - **Provider order is fixed**: `ThemeProvider > FlashProvider > ToastProvider
   > content`. Whole-page apps must pass `target="document"` on `ThemeProvider`.
   `useFlash` throws outside its provider on purpose.

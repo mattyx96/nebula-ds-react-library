@@ -151,9 +151,25 @@ Invalid     > > >        repeated caps fight each other
     menus (including folding `leftSideActions` / `rightSideActions` into the
     header three-dots menu below `sm` / `768px` when `collapseSideActions` is
     `true`, the default) and compliant horizontal button stacking.
-  - **Nesting rule**: scoop the outer shell/console only — keep nested `Panel`
-    cards flat (`surface="default"`, `outline="200"`). Do not nest sculpted
-    hulls inside sculpted hulls.
+  - **Outline & accent discipline**: prefer the default neutral hull (`outline="500"`
+    on outer shells, `outline="200"` on inner panels). Reserve `accentBorder`
+    (orange `--nb-primary-500` hull) sparingly for focused modal `Dialog`s or a
+    single high-priority alert/hero panel — never on every panel.
+  - **Title placement**: prefer `titlePlacement="outside"` (the default) so the
+    title sits in its own carved cove vertically centered with `headerActions`.
+    Use `'inside'` only when a compact card cannot afford the outside title step.
+  - **Nesting rule**: inside an outer sculpted page shell, use sculpted inner
+    `Panel`s (`scooped` or with `headerActions`/`footerActions`, `surface="default"`,
+    calmer `outline="200"`) for distinct titled/actioned modules so they carry
+    Nebula's tactile bumps too. Keep `Panel` flat (`surface="default"`,
+    `outline="200"`, no bays) only for passive field groups or simple readouts.
+  - **Viewport App Shell + Background `Horizon`**: for full-page app shells,
+    size the outer sculpted `Panel` to the viewport (`height: calc(100dvh - …)`)
+    so `title`, `headerActions`, flank bays, and `footerActions` stay pinned
+    while `.nb-panel__body` scrolls internally. Place `<Horizon mode="orbital"
+    aria-hidden="true" />` full-viewport-width (`position: fixed; inset-inline: 0;
+    bottom: 0; z-index: 0; pointer-events: none;`) behind the shell — never
+    crammed inside a narrow card.
 - **Tactile controls**: `Switch` (detent rocker), `SegmentedControl` (gliding
   rail), `Slider` (vernier fader with detent stops), and `Input` with optional
   LCARS stacked `action` end-cap.

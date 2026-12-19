@@ -10,7 +10,7 @@ const meta = {
       description: {
         component: [
           'Kinetic & Orbital Horizon: decorative SVG band of receding lines in four space-age modes (`orbital`, `solar`, `telemetry`, and `classic`). Pass `aria-hidden="true"` when purely decorative.',
-          'Defaults to `mode="orbital"` using theme-aware contrast and primary tokens.',
+          'Intended for **full-width / full-screen hero backdrops and page-spanning bands** (not narrow cards). Works out of the box with no `height` prop required (`width: 100%; height: auto`) and enforces clear gaps between every horizon shade.',
         ].join('\n\n'),
       },
     },

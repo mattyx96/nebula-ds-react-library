@@ -7,10 +7,15 @@ import {
   MagnifyingGlassIcon,
   QuestionMarkCircleIcon,
 } from '@heroicons/react/24/solid';
+import {Checkbox} from '../components/checkbox/Checkbox.tsx';
+import {Horizon} from '../components/horizon/Horizon.tsx';
 import {Panel, PanelActionGroup} from '../components/panel/Panel.tsx';
 import {Button} from '../components/button/Button.tsx';
+import {IconButton} from '../components/button/IconButton.tsx';
 import {Input} from '../components/input/Input.tsx';
+import {RadioGroup} from '../components/radioGroup/RadioGroup.tsx';
 import {Select} from '../components/select/Select.tsx';
+import {Slider} from '../components/slider/Slider.tsx';
 import {Switch} from '../components/switch/Switch.tsx';
 import {SegmentedControl} from '../components/segmentedControl/SegmentedControl.tsx';
 import {Text} from '../components/typography/Typography.tsx';
@@ -31,6 +36,10 @@ export const AppShellPage = () => {
   const [status, setStatus] = useState<string[]>(['active']);
   const [driveMode, setDriveMode] = useState('warp');
   const [shields, setShields] = useState(true);
+  const [reactorOutput, setReactorOutput] = useState(74);
+  const [autoTrim, setAutoTrim] = useState(true);
+  const [sectorHeading, setSectorHeading] = useState('SECTOR 001 // SOL');
+  const [trajectory, setTrajectory] = useState<string | null>('orbital');
   const [submitted, setSubmitted] = useState(false);
 
   const nameError =
@@ -51,8 +60,25 @@ export const AppShellPage = () => {
   };
 
   return (
-    <Panel
-      title="Ship Status"
+    <div style={{position: 'relative'}}>
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'fixed',
+          insetInline: 0,
+          bottom: 0,
+          zIndex: 0,
+          pointerEvents: 'none',
+          opacity: 0.16,
+          overflow: 'hidden',
+        }}
+      >
+        <Horizon mode="orbital" aria-hidden="true"/>
+      </div>
+      <div style={{position: 'relative', zIndex: 1}}>
+        <Panel
+          title="Ship Status"
+          style={{height: 'calc(100dvh - 180px)'}}
       headerActions={
         <PanelActionGroup
           items={[
@@ -167,7 +193,84 @@ export const AppShellPage = () => {
             validation feedback.
           </Text>
         </Panel>
+
+        <Panel
+          title="Power & Reactor Bus"
+          surface="default"
+          outline="200"
+          headerActions={
+            <IconButton
+              size="S"
+              variant="outlined"
+              rounded="R"
+              icon={<Cog6ToothIcon/>}
+              aria-label="Calibrate reactor"
+              onClick={() => toast.info({title: 'Reactor bus calibrated'})}
+            />
+          }
+        >
+          <Slider
+            label="Warp core output"
+            value={reactorOutput}
+            onValueChange={setReactorOutput}
+            min={0}
+            max={100}
+            step={5}
+            unit="%"
+          />
+          <Checkbox
+            label="Automatic plasma manifold trim"
+            checked={autoTrim}
+            onCheckedChange={(v) => setAutoTrim(v === true)}
+          />
+        </Panel>
+
+        <Panel surface="default" outline="200">
+          <Text component="span" variant="caption" className="nb-lab__eyebrow">
+            ASTROGATION · VECTOR
+          </Text>
+          <Text component="h2" variant="header4">
+            Navigation &amp; Waypoints
+          </Text>
+          <Input
+            label="Sector heading"
+            fullWidth
+            value={sectorHeading}
+            onChange={(event) => setSectorHeading(event.target.value)}
+          />
+          <RadioGroup
+            label="Approach profile"
+            orientation="horizontal"
+            value={trajectory}
+            onValueChange={setTrajectory}
+            items={[
+              {value: 'orbital', label: 'Orbital'},
+              {value: 'direct', label: 'Direct'},
+              {value: 'drift', label: 'Ballistic'},
+            ]}
+          />
+        </Panel>
+
+        <Panel surface="default" outline="200">
+          <Text component="span" variant="caption" className="nb-lab__eyebrow">
+            TELEMETRY · RECENT EVENTS
+          </Text>
+          <Text component="h2" variant="header4">
+            Bridge Log
+          </Text>
+          <Text component="p" variant="body3">
+            04:12 UTC — Subspace relay synchronized across Relay 09 and Deep Space Buoy 4.
+          </Text>
+          <Text component="p" variant="body3">
+            04:08 UTC — Deflector perimeter verified nominal at 101.3 kPa airlock seal.
+          </Text>
+          <Text component="p" variant="body3">
+            03:55 UTC — Orbital burn circularized at 420 km apogee without drift variance.
+          </Text>
+        </Panel>
       </div>
     </Panel>
+      </div>
+    </div>
   );
 };
