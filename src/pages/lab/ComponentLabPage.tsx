@@ -6,6 +6,7 @@ import {
   BookmarkIcon,
   Cog6ToothIcon,
   CpuChipIcon,
+  EllipsisHorizontalIcon,
   GlobeAltIcon,
   MagnifyingGlassIcon,
   PaperAirplaneIcon,
@@ -19,6 +20,7 @@ import {
 import {Button} from '../../components/button/Button.tsx';
 import {IconButton} from '../../components/button/IconButton.tsx';
 import {Checkbox} from '../../components/checkbox/Checkbox.tsx';
+import {Grid} from '../../components/grid/Grid.tsx';
 import {Horizon, type HorizonMode} from '../../components/horizon/Horizon.tsx';
 import {Input} from '../../components/input/Input.tsx';
 import {
@@ -79,6 +81,8 @@ export const ComponentLabPage = () => {
   const [collapseSideActions, setCollapseSideActions] = useState<boolean>(true);
   const [themeAutoRadius, setThemeAutoRadius] = useState<number>(14);
   const [activeDeckId, setActiveDeckId] = useState('telemetry');
+  const [hierarchyScooped, setHierarchyScooped] = useState(true);
+  const [showInnerOptions, setShowInnerOptions] = useState(true);
 
   // Tactile hardware controls state
   const [rockerShields, setRockerShields] = useState(true);
@@ -397,7 +401,7 @@ export const ComponentLabPage = () => {
 
         <div className={`nb-lab-scoop-stage ${narrowPreview ? 'nb-lab-scoop-stage--narrow' : ''}`}>
           <Panel
-            scooped
+            surface="elevated"
             title={showTitle ? 'Nebula Command' : undefined}
             titlePlacement={titlePlacement}
             cornerRadius={customRadius ?? undefined}
@@ -464,7 +468,7 @@ export const ComponentLabPage = () => {
           </Panel>
         </div>
 
-        <div className="nb-lab__grid-2">
+        <Grid columns="auto-fit" minColumn="M" gap={6} align="start">
           <Panel
             title="Quick Eject Bay"
             cornerRadius={customRadius ?? undefined}
@@ -532,7 +536,271 @@ export const ComponentLabPage = () => {
               on the right edge.
             </Text>
           </Panel>
+        </Grid>
+      </section>
+
+      {/* 01B · PANEL SURFACE HIERARCHY & NESTING STANDARD */}
+      <section className="nb-lab__section">
+        <div className="nb-lab__section-head">
+          <div>
+            <Text component="span" variant="caption" className="nb-lab__eyebrow">
+              01B · PANEL SURFACE HIERARCHY &amp; NESTING
+            </Text>
+            <Text component="h2" variant="header2">
+              3-Tier Surface Ladder (Decoupled from Scooped Geometry)
+            </Text>
+            <Text component="p" variant="body2" className="nb-demo-page-header__sub">
+              <code>surface</code> is the single hierarchy prop — <code>elevated</code>,{' '}
+              <code>default</code> (no prop needed), and <code>subtle</code> automatically drive
+              background, outline, title scale, concentric roundness, action closeness, and button
+              size. <code>scooped</code> only controls geometry.
+            </Text>
+          </div>
+          <div className="nb-demo-row">
+            <Switch
+              label="Scooped hull geometry"
+              checked={hierarchyScooped}
+              onCheckedChange={setHierarchyScooped}
+            />
+            <Switch
+              label="Inner panel options (⋯)"
+              checked={showInnerOptions}
+              onCheckedChange={setShowInnerOptions}
+            />
+          </div>
         </div>
+
+        <Panel
+          surface="elevated"
+          title="Level 0 · Outer Shell"
+          scooped={hierarchyScooped}
+          headerActions={
+            <PanelActionGroup
+              items={[
+                {
+                  id: 'lvl0-ping',
+                  label: 'Ping',
+                  icon: <SparklesIcon/>,
+                  onClick: () => toast.info({title: 'Level 0 · elevated / outline 500'}),
+                },
+              ]}
+            />
+          }
+        >
+          <Text component="p" variant="body3">
+            <strong>Depth 0 (default):</strong> <code>surface=&quot;elevated&quot;</code> (
+            <code>--nb-paper-background-primary</code>) + <code>outline=&quot;500&quot;</code>.
+            Lifts cleanly off the page canvas.
+          </Text>
+
+          <Grid columns="auto-fit" minColumn="M" gap={4} align="start">
+            <Panel
+              title="Level 1 · Scooped Inner"
+              scooped={hierarchyScooped}
+              headerActions={
+                showInnerOptions ? (
+                  <IconButton
+                    size="S"
+                    variant="standard"
+                    rounded="R"
+                    icon={<EllipsisHorizontalIcon aria-hidden="true"/>}
+                    aria-label="Level 1 options"
+                    menu={{
+                      align: 'end',
+                      title: 'Level 1 options',
+                      ariaLabel: 'Level 1 options',
+                      items: [
+                        {value: 'inspect', text: 'Inspect module', onSelect: () => toast.info({title: 'Inspecting Level 1'})},
+                        {value: 'reset', text: 'Reset defaults', onSelect: () => toast.info({title: 'Level 1 reset'})},
+                      ],
+                    }}
+                  />
+                ) : undefined
+              }
+            >
+              <Text component="p" variant="body3">
+                <strong>Depth 1 (auto):</strong> <code>surface=&quot;default&quot;</code> (
+                <code>--nb-background-primary</code>) + <code>outline=&quot;200&quot;</code>. No
+                surface prop needed.
+              </Text>
+
+              <Panel
+                scooped={hierarchyScooped}
+                title="Level 2 · Recessed Well"
+                headerActions={
+                  showInnerOptions ? (
+                    <IconButton
+                      size="S"
+                      variant="standard"
+                      rounded="R"
+                      icon={<EllipsisHorizontalIcon aria-hidden="true"/>}
+                      aria-label="Level 2 options"
+                      menu={{
+                        align: 'end',
+                        title: 'Level 2 options',
+                        ariaLabel: 'Level 2 options',
+                        items: [
+                          {value: 'copy', text: 'Copy telemetry', onSelect: () => toast.info({title: 'Telemetry copied'})},
+                          {value: 'mute', text: 'Mute well', onSelect: () => toast.info({title: 'Well muted'})},
+                        ],
+                      }}
+                    />
+                  ) : undefined
+                }
+              >
+                <Text component="p" variant="body3">
+                  <strong>Depth 2+ (auto):</strong> <code>surface=&quot;subtle&quot;</code> (
+                  <code>--nb-background-secondary-default</code>) +{' '}
+                  <code>outline=&quot;200&quot;</code>.
+                </Text>
+              </Panel>
+            </Panel>
+
+            <Panel scooped={false} title="Level 1 · Flat Inner (scooped={false})">
+              <Text component="p" variant="body3">
+                <strong>Same Depth 1 surface:</strong> <code>surface=&quot;default&quot;</code> +{' '}
+                <code>outline=&quot;200&quot;</code>. Exact same background and border as the
+                scooped sibling on the left.
+              </Text>
+
+              <Panel flat>
+                <Text component="span" variant="caption" className="nb-lab__eyebrow">
+                  LEVEL 2 · FLAT SUB-WELL (flat)
+                </Text>
+                <Text component="p" variant="body3">
+                  <strong>Depth 2+ (auto):</strong> <code>surface=&quot;subtle&quot;</code> +{' '}
+                  <code>outline=&quot;200&quot;</code> for passive readouts or secondary callouts.
+                </Text>
+              </Panel>
+            </Panel>
+          </Grid>
+        </Panel>
+
+        <Grid columns="auto-fit" minColumn="S" gap={4} align="stretch">
+          <Panel surface="elevated" scooped={hierarchyScooped} title='surface="elevated"'>
+            <Text component="span" variant="caption" className="nb-lab__eyebrow">
+              LEVEL 0 · OUTER SHELLS
+            </Text>
+            <Text component="p" variant="body3">
+              <code>--nb-paper-background-primary</code> · <code>outline=&quot;500&quot;</code> ·{' '}
+              <code>size=&quot;L&quot;</code> · <code>header4</code> · <code>M</code> actions.
+            </Text>
+          </Panel>
+
+          <Panel scooped={hierarchyScooped} title='surface="default" (default)'>
+            <Text component="span" variant="caption" className="nb-lab__eyebrow">
+              LEVEL 1 · INNER MODULES (NO PROP NEEDED)
+            </Text>
+            <Text component="p" variant="body3">
+              <code>--nb-background-primary</code> · <code>outline=&quot;200&quot;</code> ·{' '}
+              <code>size=&quot;M&quot;</code> · <code>header5</code> · <code>S</code> actions.
+            </Text>
+          </Panel>
+
+          <Panel surface="subtle" scooped={hierarchyScooped} title='surface="subtle"'>
+            <Text component="span" variant="caption" className="nb-lab__eyebrow">
+              LEVEL 2+ · RECESSED WELLS
+            </Text>
+            <Text component="p" variant="body3">
+              <code>--nb-background-secondary-default</code> · <code>outline=&quot;200&quot;</code>{' '}
+              · <code>size=&quot;S&quot;</code> · <code>header6</code> · <code>S</code> actions.
+            </Text>
+          </Panel>
+        </Grid>
+
+        <Grid columns="auto-fit" minColumn="S" gap={4} align="start">
+          <Panel
+            surface="elevated"
+            scooped={hierarchyScooped}
+            title='surface="elevated"'
+            headerActions={
+              <PanelActionGroup
+                items={[
+                  {
+                    id: 'size-l-sync',
+                    label: 'Sync',
+                    variant: 'outlined',
+                    onClick: () => toast.info({title: 'elevated · L · M buttons · dockGap 12px'}),
+                  },
+                  {
+                    id: 'size-l-spark',
+                    label: 'Boost',
+                    icon: <SparklesIcon/>,
+                    iconOnly: true,
+                    variant: 'filled',
+                    onClick: () => toast.info({title: 'elevated · 100% radius'}),
+                  },
+                ]}
+              />
+            }
+          >
+            <Text component="p" variant="body3">
+              <strong>Auto preset:</strong> <code>M</code> action buttons, <code>dockGap=12</code>,{' '}
+              <code>100%</code> scoop radius, <code>header4</code> title.
+            </Text>
+          </Panel>
+
+          <Panel
+            scooped={hierarchyScooped}
+            title="default (no prop)"
+            headerActions={
+              <PanelActionGroup
+                items={[
+                  {
+                    id: 'size-m-sync',
+                    label: 'Sync',
+                    variant: 'outlined',
+                    onClick: () => toast.info({title: 'default · M · S buttons · dockGap 8px'}),
+                  },
+                  {
+                    id: 'size-m-spark',
+                    label: 'Boost',
+                    icon: <SparklesIcon/>,
+                    iconOnly: true,
+                    variant: 'filled',
+                    onClick: () => toast.info({title: 'default · 72% radius'}),
+                  },
+                ]}
+              />
+            }
+          >
+            <Text component="p" variant="body3">
+              <strong>Auto preset:</strong> <code>S</code> action buttons, <code>dockGap=8</code>,{' '}
+              <code>72%</code> concentric radius, <code>header5</code> title.
+            </Text>
+          </Panel>
+
+          <Panel
+            surface="subtle"
+            scooped={hierarchyScooped}
+            title='surface="subtle"'
+            headerActions={
+              <PanelActionGroup
+                items={[
+                  {
+                    id: 'size-s-sync',
+                    label: 'Sync',
+                    variant: 'outlined',
+                    onClick: () => toast.info({title: 'subtle · S · S buttons · dockGap 6px'}),
+                  },
+                  {
+                    id: 'size-s-spark',
+                    label: 'Boost',
+                    icon: <SparklesIcon/>,
+                    iconOnly: true,
+                    variant: 'filled',
+                    onClick: () => toast.info({title: 'subtle · 55% radius'}),
+                  },
+                ]}
+              />
+            }
+          >
+            <Text component="p" variant="body3">
+              <strong>Auto preset:</strong> <code>S</code> action buttons, <code>dockGap=6</code>,{' '}
+              <code>55%</code> concentric radius, <code>header6</code> title.
+            </Text>
+          </Panel>
+        </Grid>
       </section>
 
       {/* 02 · SCULPTED OVERLAYS */}
@@ -552,10 +820,10 @@ export const ComponentLabPage = () => {
           </div>
         </div>
 
-        <div className="nb-lab__grid-2">
+        <Grid columns="auto-fit" minColumn="M" gap={6} align="start">
           <ScoopedDialogShowcase/>
           <LcarsToastShowcase/>
-        </div>
+        </Grid>
       </section>
 
       {/* 03 · TACTILE HARDWARE CONTROLS */}
@@ -576,7 +844,7 @@ export const ComponentLabPage = () => {
           </div>
         </div>
 
-        <div className="nb-lab__grid-2">
+        <Grid columns="auto-fit" minColumn="M" gap={6} align="start">
           <Panel
             scooped
             title="Switch & SegmentedControl"
@@ -695,7 +963,7 @@ export const ComponentLabPage = () => {
               />
             </form>
           </Panel>
-        </div>
+        </Grid>
       </section>
 
       {/* 04 · KINETIC ORBITAL HORIZON */}

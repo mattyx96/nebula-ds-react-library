@@ -12,6 +12,7 @@ import {
 } from '@heroicons/react/24/solid';
 import {Button} from '../components/button/Button.tsx';
 import {IconButton} from '../components/button/IconButton.tsx';
+import {Grid} from '../components/grid/Grid.tsx';
 import {Panel} from '../components/panel/Panel.tsx';
 import {Text} from '../components/typography/Typography.tsx';
 import {Input} from '../components/input/Input.tsx';
@@ -187,7 +188,7 @@ export const StyleStudioPage = (props: StyleStudioPageProps) => {
         </Text>
       </div>
 
-      <section className="nb-studio__intro">
+      <Grid as="section" columns="auto-fit" minColumn="M" gap={5}>
         <Panel
           surface="elevated"
           outline="200"
@@ -241,7 +242,7 @@ export const StyleStudioPage = (props: StyleStudioPageProps) => {
             </li>
           </ul>
         </Panel>
-      </section>
+      </Grid>
 
       <section className="nb-demo-col">
         <Text component="h2" variant="header2">
@@ -253,7 +254,7 @@ export const StyleStudioPage = (props: StyleStudioPageProps) => {
           <strong>Bauhaus &apos;74</strong>, and <strong>Gemini Orbital</strong> side by side, or
           click <strong>Use style</strong> to apply globally across every page and the Component Lab.
         </Text>
-        <div className="nb-studio__cards">
+        <Grid columns="auto-fit" minColumn="L" gap={6}>
           {STYLE_PROPOSITIONS.map((proposition) => (
             <StylePreviewCard
               key={proposition.id}
@@ -268,14 +269,14 @@ export const StyleStudioPage = (props: StyleStudioPageProps) => {
               }}
             />
           ))}
-        </div>
+        </Grid>
       </section>
 
       <section className="nb-demo-col">
         <Text component="h2" variant="header2">
           All Components — Active Style Overview
         </Text>
-        <div className="nb-studio__sampler">
+        <Grid columns="auto-fit" minColumn="M" gap={5}>
           <Panel
             surface="elevated"
             outline="200"
@@ -411,7 +412,7 @@ export const StyleStudioPage = (props: StyleStudioPageProps) => {
               </div>
             </ThemeProvider>
           </Panel>
-        </div>
+        </Grid>
 
         <Horizon numLines={9} lineThickness={8} distance={6} distanceGrowthFactor={1} thicknessDecayFactor={0.88} aria-hidden="true"/>
       </section>

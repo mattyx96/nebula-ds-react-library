@@ -75,4 +75,17 @@ describe('Horizon', () => {
     expect(paths[0]).toHaveAttribute('stroke', 'red');
     expect(paths[0]).toHaveAttribute('stroke-width', '20');
   });
+
+  it('renders backdrop mode inside an aria-hidden full-bleed wrapper with progressive thickness', () => {
+    const {container} = render(<Horizon mode="orbital" backdrop/>);
+    const wrapper = container.querySelector('.nb-horizon-backdrop');
+    const svg = wrapper?.querySelector('svg');
+    const paths = Array.from(container.querySelectorAll('path'));
+
+    expect(wrapper).toHaveAttribute('aria-hidden', 'true');
+    expect(svg).toHaveAttribute('preserveAspectRatio', 'none');
+    expect(Number(paths[0].getAttribute('stroke-width'))).toBeGreaterThan(
+      Number(paths[paths.length - 1].getAttribute('stroke-width'))
+    );
+  });
 });

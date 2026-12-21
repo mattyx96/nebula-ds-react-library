@@ -15,6 +15,7 @@ import {
 import {Button} from '../../components/button/Button';
 import {FlashProvider} from '../../components/flash/FlashProvider';
 import {useFlash} from '../../components/flash/flashContext';
+import {Grid} from '../../components/grid/Grid';
 import {Input} from '../../components/input/Input';
 import {
   Panel,
@@ -109,6 +110,7 @@ const ScoopedWorkspace = ({
   return (
     <div className="nb-recipe-workspace">
       <Panel
+        surface="elevated"
         titlePlacement={titlePlacement}
         footerAlign={footerAlign}
         accentBorder={accentBorder}
@@ -256,7 +258,7 @@ const ScoopedWorkspace = ({
             {deck.summary}
           </Text>
 
-          <div className="nb-recipe-grid">
+          <Grid columns="auto-fit" minColumn="S" gap={5}>
             <Panel
               surface="default"
               outline="200"
@@ -328,7 +330,7 @@ const ScoopedWorkspace = ({
                 />
               </div>
             </Panel>
-          </div>
+          </Grid>
         </div>
       </Panel>
     </div>

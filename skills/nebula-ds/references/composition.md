@@ -58,10 +58,13 @@ public exports from `'nebula-ds-react-library'`.
 ```
 
 - `Panel` is Nebula 2.0's **unified container** (`FramePanel` and
-  `FrameConnector` were removed in 2.0). Passing any bay or hull prop
-  (`headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`,
-  `titlePlacement`, `accentBorder`, `cornerRadius`, `bayOutset`, or `scooped`)
-  automatically engages the sculpted SVG hull.
+  `FrameConnector` were removed in 2.0). Use the **Panel Hierarchy Ladder**:
+  `<Panel surface="elevated">` for outer page shells (`outline="500"`, `size="L"`,
+  `header4`, `M` actions), bare `<Panel>` for inner modules (`default`,
+  `outline="200"`, `size="M"`, `header5`, `S` actions), and `<Panel surface="subtle">`
+  (or auto-stepped inside a `default` panel) for recessed wells (`outline="200"`,
+  `size="S"`, `header6`). Pass `flat` (or `scooped={false}`) when you want a
+  flat rectangle without changing background, outline, size, or title scale.
 - `titlePlacement="outside"` (default) carves a clean concave bay for `title`
   symmetric with `headerActions` — prefer `'outside'` by default, and use
   `'inside'` only when a compact card cannot afford the outside step.
@@ -71,20 +74,53 @@ public exports from `'nebula-ds-react-library'`.
 - Inside a sculpted page shell, use sculpted inner `Panel`s (`surface="default"`,
   `outline="200"`) for distinct titled/actioned modules, and flat `Panel`s for
   passive field groups or readouts.
+- **Form Panels**: when a `Panel` hosts a form, use `<Panel as="form" onSubmit={handleSubmit} footerActions={<PanelActionGroup items={[{id: 'submit', type: 'submit', variant: 'filled', label: 'Save'}]} />}>` so the primary submit action docks into the sculpted footer bay instead of floating inside the form body.
+- **Clickable Cards**: for selectable list items (e.g. a notes directory), pass `interactive` + `onClick` on `<Panel flat interactive onClick={...}>` and render `<Text>` inside — never make only a text `Button` clickable inside a static panel.
 - **Viewport-sized App Shell + Background `Horizon`**: give full-page app
   shells a viewport-bounded height (`style={{height: 'calc(100dvh - …)'}}`) so
   bays stay pinned to the hull while `.nb-panel__body` scrolls internally. Render
-  `<Horizon mode="orbital" aria-hidden="true" />` full-viewport-width in the
-  background (`position: fixed; inset-inline: 0; bottom: 0; z-index: 0;
-  pointer-events: none;`) behind the shell (`z-index: 1`).
+  `<Horizon mode="orbital" backdrop />` behind the shell (`z-index: 1`) — `backdrop`
+  handles fixed positioning, `50dvh` height, horizontal bleed, and progressive
+  line thickness automatically.
 - Use `leftSideActions` (navigation) and/or `rightSideActions` (quick utilities)
-  independently. Wrap bay items in `PanelActionGroup` so compact widths
-  (`< 560px`) automatically collapse extra items into a three-dots overflow
-  `Menu` / mobile `Sheet` while preserving pill / half-pill stacking. Below `sm`
-  (`< 768px`), `collapseSideActions` (`true` by default) automatically folds
-  flank actions into the header three-dots menu.
-- Full working reference: `examples/app-shell/AppShellExample.tsx` and
-  Storybook **Recipes / Scooped Workspace**.
+  independently. Always wrap bay actions in `PanelActionGroup` (using
+  `overflowItems` for secondary actions that always sit in `⋯`) — never place a
+  standalone `<Menu iconOnly>` inside a bay. On compact widths (`< 640px`),
+  `PanelActionGroup` defaults to `compactMax={1}` (showing 1 visible action +
+  one `⋯` bottom `Sheet` trigger; do not override `compactMax={2}` on mobile
+  footers). Below `sm` (`< 768px`), `collapseSideActions` (`true` by default)
+  automatically folds flank actions into the header's single `⋯` bottom `Sheet`.
+- Full working references: `examples/app-shell/AppShellExample.tsx`,
+  `examples/todo-app/TodoAppExample.tsx`,
+  `examples/expense-tracker/ExpenseTrackerExample.tsx`,
+  `examples/notes-app/NotesAppExample.tsx`, and Storybook **Recipes / Scooped
+  Workspace**.
+
+## Grid layout (`Grid` & `GridItem`)
+
+Use `Grid` + `GridItem` instead of ad-hoc CSS grids so gaps and breakpoints stay
+locked to Nebula's spacing tokens (`0`–`10` → `--nb-0`…`--nb-10`) and adapt to
+enclosing `Panel` widths via CSS container queries:
+
+```jsx
+{/* Fluid panel grid (auto-fit, 320px min track, 24px gap) */}
+<Grid columns="auto-fit" minColumn="M" gap={6}>
+  <Panel surface="default" outline="200">...</Panel>
+  <Panel surface="default" outline="200">...</Panel>
+</Grid>
+
+{/* 12-column container-responsive console */}
+<Grid columns={{base: 1, md: 12}} gap={5}>
+  <GridItem colSpan={{base: 1, md: 8}}>...</GridItem>
+  <GridItem colSpan={{base: 1, md: 4}}>...</GridItem>
+</Grid>
+```
+
+- `minColumn`: `'S'` (224 px), `'M'` (320 px, default), `'L'` (416 px).
+- `responsive`: `'container'` (default, `@container` at `640 / 768 / 1024 / 1280px`)
+  or `'viewport'` (`@media`).
+- `GridItem` supports responsive `colSpan` (`1`–`12` | `'full'`), `rowSpan`,
+  `colStart`, and `subgrid="rows" | "columns" | "both"`.
 
 ## Horizontal button stacking
 

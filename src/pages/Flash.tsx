@@ -7,6 +7,7 @@ import {
 import {useFlash} from '../components/flash/flashContext.ts';
 import {useToast} from '../components/toast/toastContext.ts';
 import {Button} from '../components/button/Button.tsx';
+import {Grid} from '../components/grid/Grid.tsx';
 import {Panel} from '../components/panel/Panel.tsx';
 import {SegmentedControl} from '../components/segmentedControl/SegmentedControl.tsx';
 import {Switch} from '../components/switch/Switch.tsx';
@@ -104,7 +105,7 @@ export const FlashPage = () => {
         }
       >
         <Panel surface="default" outline="200" title="Pulse Parameters">
-          <div className="nb-recipe-grid">
+          <Grid columns="auto-fit" minColumn="S" gap={5}>
             <SegmentedControl
               label="Repeats"
               value={repeats}
@@ -125,7 +126,7 @@ export const FlashPage = () => {
                 {value: '180', label: '180ms'},
               ]}
             />
-          </div>
+          </Grid>
           <div className="nb-recipe-divider">
             <Switch
               label="Pair with LCARS Toast"

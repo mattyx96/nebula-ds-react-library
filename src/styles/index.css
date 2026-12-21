@@ -8,6 +8,7 @@
 @import './presets.css';
 
 @import '../components/icon/Icon.css';
+@import '../components/grid/Grid.css';
 @import '../components/button/Button.css';
 @import '../components/button/IconButton.css';
 @import '../components/panel/Panel.css';

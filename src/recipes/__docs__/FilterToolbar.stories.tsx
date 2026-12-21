@@ -70,6 +70,7 @@ const FilterToolbar = () => {
   return (
     <div className="nb-recipe-col">
       <Panel
+        surface="elevated"
         title="Fleet Registry"
         headerActions={
           <Button
@@ -84,7 +85,7 @@ const FilterToolbar = () => {
         }
       >
         <div className="nb-recipe-fields">
-          <Panel surface="default" outline="200">
+          <Panel flat>
             <div className="nb-recipe-fields">
               <Input
                 label="Search"

@@ -97,6 +97,7 @@ const SignUpForm = () => {
   return (
     <form className="nb-recipe-form nb-recipe-form--wide" onSubmit={handleSubmit} noValidate>
       <Panel
+        surface="elevated"
         title="Create Account"
         footerActions={
           <div className="nb-panel__bay-row">
@@ -118,7 +119,7 @@ const SignUpForm = () => {
           </div>
         }
       >
-        <Panel surface="default" outline="200">
+        <Panel flat>
           <div className="nb-recipe-fields">
             <Input
               label="Full name"

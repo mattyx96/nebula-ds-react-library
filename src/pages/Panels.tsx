@@ -1,13 +1,18 @@
 import {Button} from '../components/button/Button.tsx';
+import {Grid, GridItem} from '../components/grid/Grid.tsx';
 import {Panel} from '../components/panel/Panel.tsx';
 import {Text} from '../components/typography/Typography.tsx';
 import {panelOutlineVariants, panelSurfaceVariants} from '../variants/panel';
 
 const cardActions = (
-  <div className="nb-demo-actions">
-    <Button className="nb-demo-w-full nb-demo-span-3" size="S" variant="standard" text="Cancel"/>
-    <Button className="nb-demo-w-full nb-demo-span-2" rounded="R" size="S" variant="filled" text="Confirm"/>
-  </div>
+  <Grid columns={5} gap={4} align="center">
+    <GridItem colSpan={3}>
+      <Button className="nb-demo-w-full" size="S" variant="standard" text="Cancel"/>
+    </GridItem>
+    <GridItem colSpan={2}>
+      <Button className="nb-demo-w-full" rounded="R" size="S" variant="filled" text="Confirm"/>
+    </GridItem>
+  </Grid>
 );
 
 export const Panels = () => {

@@ -23,7 +23,7 @@ export type ThemeProviderProps = {
   /** Active color theme (defaults to `'light'`). Controlled prop; also seeds internal state. */
   theme?: Theme;
   /**
-   * Active Nebula style preset (defaults to `'apollo-ceramic'`).
+   * Active Nebula style preset (defaults to `'gemini-orbital'`).
    * Built-in presets: `'apollo-ceramic'`, `'bauhaus-74'`, `'gemini-orbital'`, `'classic'`.
    */
   stylePreset?: StylePreset;
@@ -43,7 +43,7 @@ export type ThemeProviderProps = {
 export const ThemeProvider = (props: ThemeProviderProps) => {
   const {
     theme = 'light',
-    stylePreset = 'apollo-ceramic',
+    stylePreset = 'gemini-orbital',
     target = 'subtree',
     className,
     children,

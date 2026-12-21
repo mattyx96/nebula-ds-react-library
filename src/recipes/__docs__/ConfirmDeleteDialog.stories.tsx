@@ -87,6 +87,7 @@ const CrewManifest = () => {
   return (
     <div className="nb-recipe-col">
       <Panel
+        surface="elevated"
         title="Crew Manifest"
         headerActions={
           <Button

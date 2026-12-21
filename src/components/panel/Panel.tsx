@@ -3,11 +3,16 @@ import {
   createContext,
   isValidElement,
   type ComponentPropsWithRef,
+  type FormEventHandler,
+  type KeyboardEvent,
   type ReactNode,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
+  type Dispatch,
+  type SetStateAction,
 } from 'react';
 import {type VariantProps} from 'class-variance-authority';
 import {EllipsisHorizontalIcon, EllipsisVerticalIcon} from '@heroicons/react/24/solid';
@@ -34,14 +39,20 @@ export interface PanelActionItem {
   id: string;
   /** Accessible and visible label for the action. */
   label: string;
-  /** Optional `@heroicons/react` icon element. */
+  /** Optional `@heroicons/react` icon element (rendered on the left side of the button, or as the icon when `iconOnly` is set). */
   icon?: ReactNode;
+  /** Optional `@heroicons/react` icon element rendered on the right side of the button. */
+  rightIcon?: ReactNode;
   /** Nebula button emphasis variant. */
   variant?: 'filled' | 'outlined' | 'standard' | 'text';
   /** Explicit rounded corner override (used on vertical stacks; horizontal stacks enforce pill/half-pill rules). */
   rounded?: 'Default' | 'R' | 'L';
   /** Render as an `IconButton` when an icon is provided. */
   iconOnly?: boolean;
+  /** Native button type (e.g. `'submit'` inside `<Panel as="form">`). Defaults to `'button'`. */
+  type?: 'button' | 'submit' | 'reset';
+  /** Disables the action button or menu entry. */
+  disabled?: boolean;
   /** Click handler invoked directly or via the responsive overflow menu. */
   onClick?: () => void;
 }
@@ -51,12 +62,53 @@ const PANEL_SM_BREAKPOINT = 768;
 type PanelContextValue = {
   isCompact: boolean;
   width: number;
+  parentSurface: NonNullable<PanelProps['surface']> | null;
+  panelSize: NonNullable<PanelProps['size']>;
 };
 
 const PanelContext = createContext<PanelContextValue>({
   isCompact: false,
   width: 0,
+  parentSurface: null,
+  panelSize: 'M',
 });
+
+const PANEL_SIZE_PRESETS: Record<
+  NonNullable<PanelProps['size']>,
+  {
+    dockGap: number;
+    radiusScale: number;
+    bodyPad: number;
+    bodyPadX: number;
+    compactBodyPadX: number;
+    railPad: number;
+    titleVariant: 'header4' | 'header5' | 'header6';
+  }
+> = {
+  L: {dockGap: 12, radiusScale: 1, bodyPad: 24, bodyPadX: 16, compactBodyPadX: 12, railPad: 20, titleVariant: 'header4'},
+  M: {dockGap: 8, radiusScale: 0.72, bodyPad: 16, bodyPadX: 16, compactBodyPadX: 16, railPad: 16, titleVariant: 'header5'},
+  S: {dockGap: 6, radiusScale: 0.55, bodyPad: 14, bodyPadX: 14, compactBodyPadX: 14, railPad: 14, titleVariant: 'header6'},
+};
+
+const PANEL_SURFACE_PRESETS: Record<
+  NonNullable<PanelProps['surface']>,
+  {
+    outline: NonNullable<PanelProps['outline']>;
+    size: NonNullable<PanelProps['size']>;
+  }
+> = {
+  elevated: {outline: '500', size: 'L'},
+  default: {outline: '200', size: 'M'},
+  subtle: {outline: '200', size: 'S'},
+};
+
+const resolveDefaultSurface = (
+  parentSurface: NonNullable<PanelProps['surface']> | null
+): NonNullable<PanelProps['surface']> => {
+  if (parentSurface === 'elevated') return 'default';
+  if (parentSurface === 'default' || parentSurface === 'subtle') return 'subtle';
+  return 'default';
+};
 
 type PanelBayContextValue = {
   bay: 'header' | 'other';
@@ -71,10 +123,18 @@ const PanelBayContext = createContext<PanelBayContextValue>({
 export interface PanelActionGroupProps {
   /** Action definitions rendered inside a sculpted `Panel` bay. */
   items: PanelActionItem[];
+  /**
+   * Secondary actions that always live inside the three-dots overflow menu/sheet.
+   * Merged with any compact-collapsed `items` and folded side actions so there is
+   * never more than one three-dots trigger in a bay.
+   */
+  overflowItems?: PanelActionItem[];
   /** Layout direction: `'horizontal'` for header/footer bays, `'vertical'` for left/right flanks. */
   orientation?: 'horizontal' | 'vertical';
   /** Horizontal LCARS stacking silhouette (`- - >`, `< - -`, or `< - - >`). */
   stackShape?: PanelStackShape;
+  /** Optional button size override (`'L' | 'M' | 'S'`). Defaults to `'M'` inside `size="L"` panels and `'S'` inside `size="M"` / `"S"` panels. */
+  size?: 'S' | 'M' | 'L';
   /** Maximum visible actions before collapsing extras into the three-dots overflow menu on compact widths. */
   compactMax?: number;
   /** Accessible label for the overflow menu trigger button. */
@@ -95,17 +155,22 @@ export interface PanelActionGroupProps {
 export const PanelActionGroup = (props: PanelActionGroupProps) => {
   const {
     items,
+    overflowItems: alwaysOverflowItems = [],
     orientation = 'horizontal',
     stackShape = 'half-right',
+    size,
     compactMax = orientation === 'vertical' ? 2 : 1,
     overflowLabel = 'More actions',
     overflowTitle = 'More actions',
   } = props;
-  const {isCompact} = useContext(PanelContext);
+  const {isCompact, panelSize} = useContext(PanelContext);
+  const resolvedButtonSize = size ?? (panelSize === 'L' ? 'M' : 'S');
   const {bay, extraOverflowItems} = useContext(PanelBayContext);
   const injectedOverflow = bay === 'header' ? extraOverflowItems : [];
 
-  if (items.length === 0 && injectedOverflow.length === 0) return null;
+  if (items.length === 0 && alwaysOverflowItems.length === 0 && injectedOverflow.length === 0) {
+    return null;
+  }
 
   const shouldCollapse = isCompact && items.length > compactMax;
   const collapseToEnd = orientation === 'horizontal' && stackShape === 'half-right';
@@ -119,17 +184,24 @@ export const PanelActionGroup = (props: PanelActionGroupProps) => {
       ? items.slice(0, items.length - compactMax)
       : items.slice(compactMax)
     : [];
-  const overflowItems =
-    injectedOverflow.length > 0 ? [...baseOverflowItems, ...injectedOverflow] : baseOverflowItems;
+  const overflowItems = [
+    ...baseOverflowItems,
+    ...alwaysOverflowItems,
+    ...injectedOverflow,
+  ];
 
-  const menuItems: MenuItem[] = overflowItems.map((item) => ({
-    value: item.id,
-    text: item.label,
-    leftIcon: item.icon ? (
-      <span className="nb-panel-action-group__menu-icon">{item.icon}</span>
-    ) : undefined,
-    onSelect: () => item.onClick?.(),
-  }));
+  const menuItems: MenuItem[] = overflowItems.map((item) => {
+    const menuIcon = item.icon ?? item.rightIcon;
+    return {
+      value: item.id,
+      text: item.label,
+      disabled: item.disabled,
+      leftIcon: menuIcon ? (
+        <span className="nb-panel-action-group__menu-icon">{menuIcon}</span>
+      ) : undefined,
+      onSelect: () => item.onClick?.(),
+    };
+  });
 
   const hasOverflow = overflowItems.length > 0;
   const overflowBefore = hasOverflow && collapseToEnd;
@@ -157,7 +229,7 @@ export const PanelActionGroup = (props: PanelActionGroupProps) => {
 
   const overflowMenu = hasOverflow ? (
     <IconButton
-      size="S"
+      size={resolvedButtonSize}
       variant="standard"
       rounded={overflowRounded}
       icon={
@@ -198,7 +270,9 @@ export const PanelActionGroup = (props: PanelActionGroupProps) => {
           return (
             <IconButton
               key={item.id}
-              size="S"
+              type={item.type ?? 'button'}
+              disabled={item.disabled}
+              size={resolvedButtonSize}
               variant={item.variant ?? 'standard'}
               rounded={resolvedRounded}
               icon={item.icon}
@@ -211,10 +285,13 @@ export const PanelActionGroup = (props: PanelActionGroupProps) => {
         return (
           <Button
             key={item.id}
-            size="S"
+            type={item.type ?? 'button'}
+            disabled={item.disabled}
+            size={resolvedButtonSize}
             variant={item.variant ?? 'standard'}
             rounded={resolvedRounded}
             leftIcon={item.icon}
+            rightIcon={item.rightIcon}
             text={item.label}
             onClick={item.onClick}
           />
@@ -226,7 +303,7 @@ export const PanelActionGroup = (props: PanelActionGroupProps) => {
   );
 };
 
-type DivElementProps = Omit<ComponentPropsWithRef<'div'>, 'title'>;
+type DivElementProps = Omit<ComponentPropsWithRef<'div'>, 'title' | 'onSubmit'>;
 
 interface PanelPropsBase
   extends DivElementProps,
@@ -234,9 +311,23 @@ interface PanelPropsBase
 
 export interface PanelProps extends PanelPropsBase {
   /**
+   * Semantic root element (`'div' | 'section' | 'article' | 'form'`).
+   * Passing `as="form"` (or `onSubmit`) wraps both body content and `footerActions`
+   * in a native `<form>` so footer submit buttons submit the panel natively.
+   */
+  as?: 'div' | 'section' | 'article' | 'form';
+  /** Form submit handler (auto-renders the panel root as `<form>` when provided). */
+  onSubmit?: FormEventHandler<HTMLFormElement>;
+  /**
+   * Makes the entire panel a clickable, keyboard-accessible interactive surface
+   * (`role="button"`, `tabIndex={0}`, hover/focus ring). Use for selectable cards
+   * instead of putting a text `Button` inside a static panel.
+   */
+  interactive?: boolean;
+  /**
    * Optional title for the panel.
-   * - In flat mode, renders above the card (`string` renders as `<Text component="h6" variant="header6">`).
-   * - In sculpted mode, renders on the top-left hull rail (`string` renders as `<Text component="span" variant="header5">`).
+   * String titles automatically follow the `size` preset (`header4` for `L`,
+   * `header5` for `M`, `header6` for `S`), identically in both scooped and flat modes.
    */
   title?: ReactNode;
   /** @deprecated Prefer `title`. Optional title node rendered above a flat panel body. */
@@ -244,12 +335,14 @@ export interface PanelProps extends PanelPropsBase {
   /** Optional inline action row rendered below `children` inside a flat panel. For sculpted panels, use `footerActions`. */
   renderActions?: ReactNode;
   /**
-   * Opt into the sculpted SVG hull explicitly even when no bay props are passed.
-   * Automatically enabled whenever `headerActions`, `leftSideActions`,
-   * `rightSideActions`, `footerActions`, `titlePlacement`, `accentBorder`,
-   * `cornerRadius`, or `bayOutset` is provided.
+   * Render using the sculpted SVG hull (default `true`).
+   * Pass `scooped={false}` (or `flat`) to opt into the zero-overhead flat CSS hierarchy card.
    */
   scooped?: boolean;
+  /**
+   * Opt into the zero-overhead flat CSS hierarchy card (alias for `scooped={false}`).
+   */
+  flat?: boolean;
   /**
    * How `title` shapes the top-left of a sculpted hull:
    * - `'outside'` (default): title sits outside the hull in a carved concave bay, symmetric with `headerActions`.
@@ -274,7 +367,7 @@ export interface PanelProps extends PanelPropsBase {
   footerAlign?: PanelFooterAlign;
   /** Emphasize the continuous SVG hull border in `--nb-primary-500` (auto-enables sculpted SVG hull). */
   accentBorder?: boolean;
-  /** Air gap in px between the carved hull walls and docked bays (default `12`). */
+  /** Air gap in px between the carved hull walls and docked bays (defaults to the active `size` preset: `12` for `L`, `8` for `M`, `6` for `S`). */
   dockGap?: number;
   /**
    * Optional outward protrusion in px for docked action bays (`0` = flush with
@@ -292,6 +385,36 @@ export interface PanelProps extends PanelPropsBase {
 }
 
 type BoxSize = {width: number; height: number};
+
+/**
+ * Measure layout border-box size immune to ancestor CSS transforms/scales
+ * (e.g. Dialog zoom-in animation), falling back to getBoundingClientRect()
+ * for test environments like jsdom where offsetWidth/offsetHeight are 0.
+ */
+const measureElement = (el: HTMLElement): BoxSize => {
+  if (el.offsetWidth > 0 || el.offsetHeight > 0) {
+    return {width: el.offsetWidth, height: el.offsetHeight};
+  }
+  const rect = el.getBoundingClientRect();
+  return {width: Math.round(rect.width), height: Math.round(rect.height)};
+};
+
+const setBoxSizeIfChanged = (
+  setter: Dispatch<SetStateAction<BoxSize>>,
+  next: BoxSize
+) => {
+  setter((prev) =>
+    prev.width === next.width && prev.height === next.height ? prev : next
+  );
+};
+
+const observeBorderBox = (ro: ResizeObserver, el: HTMLElement) => {
+  try {
+    ro.observe(el, {box: 'border-box'});
+  } catch {
+    ro.observe(el);
+  }
+};
 
 const containsPanelActionGroup = (node: ReactNode): boolean => {
   let found = false;
@@ -349,10 +472,14 @@ const extractSideActionItems = (node: ReactNode): PanelActionItem[] => {
 
 const SculptedPanel = (props: PanelProps) => {
   const {
+    as,
+    onSubmit,
+    interactive = false,
     title,
     renderTitle,
     renderActions,
     scooped,
+    flat,
     titlePlacement = 'outside',
     children,
     headerActions,
@@ -362,20 +489,29 @@ const SculptedPanel = (props: PanelProps) => {
     footerActions,
     footerAlign = 'right',
     accentBorder = false,
-    dockGap = 12,
+    dockGap,
     bayOutset = 0,
     cornerRadius,
-    surface = 'elevated',
-    outline = '500',
+    surface = 'default',
+    outline = '200',
+    size = 'M',
     panelClassName,
     className,
     style,
     onClick,
+    onKeyDown,
     ...rest
   } = props;
   void renderActions;
   void scooped;
+  void flat;
 
+  const isForm = as === 'form' || Boolean(onSubmit);
+  const RootTag = (isForm ? 'form' : (as ?? 'div')) as 'div';
+
+  const sizePreset = PANEL_SIZE_PRESETS[size ?? 'M'];
+  const titleVariant = sizePreset.titleVariant;
+  const resolvedDockGap = dockGap ?? sizePreset.dockGap;
   const resolvedTitle = title ?? renderTitle;
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -396,17 +532,23 @@ const SculptedPanel = (props: PanelProps) => {
   useEffect(() => {
     const syncRadius = () => setRadius(readPanelScoopRadius(rootRef.current));
     syncRadius();
-    if (typeof MutationObserver === 'undefined') return;
+    window.addEventListener('nb-custom-theme-change', syncRadius);
+    if (typeof MutationObserver === 'undefined') {
+      return () => window.removeEventListener('nb-custom-theme-change', syncRadius);
+    }
     const mo = new MutationObserver(syncRadius);
     mo.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-nb-style', 'data-nb-theme'],
     });
-    return () => mo.disconnect();
+    return () => {
+      window.removeEventListener('nb-custom-theme-change', syncRadius);
+      mo.disconnect();
+    };
   }, []);
 
   const outset = Math.max(0, bayOutset);
-  const isCompact = rootSize.width > 0 && rootSize.width < 560;
+  const isCompact = rootSize.width > 0 && rootSize.width < 640;
   const isSideCollapsed =
     collapseSideActions && rootSize.width > 0 && rootSize.width < PANEL_SM_BREAKPOINT;
   const sideOverflowItems = isSideCollapsed
@@ -420,26 +562,36 @@ const SculptedPanel = (props: PanelProps) => {
   const hasHdr = showHeaderBay;
 
   useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const update = () => setBoxSizeIfChanged(setRootSize, measureElement(el));
+    update();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(update);
+    observeBorderBox(ro, el);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
     const observers: ResizeObserver[] = [];
 
-    const watch = (el: HTMLElement | null, setter: (size: BoxSize) => void) => {
+    const watch = (
+      el: HTMLElement | null,
+      setter: Dispatch<SetStateAction<BoxSize>>
+    ) => {
       if (!el) {
-        setter({width: 0, height: 0});
+        setBoxSizeIfChanged(setter, {width: 0, height: 0});
         return;
       }
-      const update = () => {
-        const rect = el.getBoundingClientRect();
-        setter({width: Math.round(rect.width), height: Math.round(rect.height)});
-      };
+      const update = () => setBoxSizeIfChanged(setter, measureElement(el));
       update();
       if (typeof ResizeObserver !== 'undefined') {
         const ro = new ResizeObserver(update);
-        ro.observe(el);
+        observeBorderBox(ro, el);
         observers.push(ro);
       }
     };
 
-    watch(rootRef.current, setRootSize);
     watch(tabRef.current, setTabSize);
     watch(hdrRef.current, setHdrSize);
     watch(leftSideRef.current, setLeftSideSize);
@@ -460,13 +612,13 @@ const SculptedPanel = (props: PanelProps) => {
     hasTitle && tabSize.width > 0
       ? titlePlacement === 'inside'
         ? tabSize.width + 28
-        : tabSize.width + dockGap + 8
+        : tabSize.width + resolvedDockGap + 8
       : 0;
 
   const effectiveHdrW =
-    hasHdr && hdrSize.width > 0 ? Math.max(0, hdrSize.width - outset) + dockGap : 0;
+    hasHdr && hdrSize.width > 0 ? Math.max(0, hdrSize.width - outset) + resolvedDockGap : 0;
   const effectiveHdrH =
-    hasHdr && hdrSize.height > 0 ? Math.max(0, hdrSize.height - outset) + dockGap : 0;
+    hasHdr && hdrSize.height > 0 ? Math.max(0, hdrSize.height - outset) + resolvedDockGap : 0;
 
   const minHorizontalGap = titlePlacement === 'outside' ? 56 : 36;
   const sameRowHeader =
@@ -476,28 +628,33 @@ const SculptedPanel = (props: PanelProps) => {
     effectiveTabW + effectiveHdrW + minHorizontalGap <= rootSize.width;
 
   const tabTopOffset =
-    titlePlacement === 'outside' && hasTitle && hasHdr && sameRowHeader && hdrSize.height > 0
-      ? Math.max(0, Math.round((hdrSize.height - tabSize.height) / 2) - outset)
+    titlePlacement === 'outside' && hasTitle
+      ? hasHdr && sameRowHeader && hdrSize.height > 0
+        ? Math.max(0, Math.round((hdrSize.height - tabSize.height) / 2) - outset)
+        : 6
       : 0;
   const naturalTabH =
     hasTitle && tabSize.height > 0
       ? tabTopOffset + tabSize.height + (tabTopOffset > 0 ? Math.min(8, tabTopOffset + 2) : 10)
       : 0;
-  const effectiveTabH = naturalTabH;
+  const effectiveTabH =
+    titlePlacement === 'outside' && hasHdr && sameRowHeader && effectiveHdrH > 0
+      ? Math.max(naturalTabH, effectiveHdrH)
+      : naturalTabH;
 
   const bodyTop = hasTitle && hasHdr && !sameRowHeader ? effectiveTabH + 1 : 1;
 
   const effectiveFtrW =
-    footerActions && ftrSize.width > 0 ? Math.max(0, ftrSize.width - outset) + dockGap : 0;
+    footerActions && ftrSize.width > 0 ? Math.max(0, ftrSize.width - outset) + resolvedDockGap : 0;
   const effectiveFtrH =
-    footerActions && ftrSize.height > 0 ? Math.max(0, ftrSize.height - outset) + dockGap : 0;
+    footerActions && ftrSize.height > 0 ? Math.max(0, ftrSize.height - outset) + resolvedDockGap : 0;
 
   const topRailClearance =
     hasTitle && hasHdr && !sameRowHeader
       ? effectiveTabH + effectiveHdrH
       : Math.max(effectiveTabH, effectiveHdrH);
 
-  const sidePadY = dockGap;
+  const sidePadY = resolvedDockGap;
   const hasTopLeftBay = titlePlacement === 'outside' && hasTitle && sameRowHeader;
   const hasTopRightBay = hasHdr;
 
@@ -512,19 +669,19 @@ const SculptedPanel = (props: PanelProps) => {
 
   const effectiveLeftSideW =
     showLeftSide && leftSideSize.width > 0
-      ? Math.max(0, leftSideSize.width - outset) + dockGap
+      ? Math.max(0, leftSideSize.width - outset) + resolvedDockGap
       : 0;
   const effectiveLeftSideH =
     showLeftSide && leftSideSize.height > 0 ? leftSideSize.height + sidePadY * 2 : 0;
 
   const effectiveRightSideW =
     showRightSide && rightSideSize.width > 0
-      ? Math.max(0, rightSideSize.width - outset) + dockGap
+      ? Math.max(0, rightSideSize.width - outset) + resolvedDockGap
       : 0;
   const effectiveRightSideH =
     showRightSide && rightSideSize.height > 0 ? rightSideSize.height + sidePadY * 2 : 0;
 
-  const effectiveRadius = cornerRadius ?? radius;
+  const effectiveRadius = cornerRadius ?? Math.round(radius * sizePreset.radiusScale);
   const strokeWidth = accentBorder || outline === '500' || outline === '700' ? 2 : 1;
 
   const hullPath = buildUnifiedPanelHull({
@@ -550,10 +707,11 @@ const SculptedPanel = (props: PanelProps) => {
     footerAlign,
   });
 
-  const padTop = topRailClearance > 0 ? topRailClearance + 20 : 24;
-  const padBottom = effectiveFtrH > 0 ? effectiveFtrH + 22 : 24;
-  const padLeft = effectiveLeftSideW > 0 ? effectiveLeftSideW + 22 : 24;
-  const padRight = effectiveRightSideW > 0 ? effectiveRightSideW + 22 : 24;
+  const horizontalPad = isCompact ? sizePreset.compactBodyPadX : sizePreset.bodyPadX;
+  const padTop = topRailClearance > 0 ? topRailClearance + sizePreset.railPad : sizePreset.bodyPad;
+  const padBottom = effectiveFtrH > 0 ? effectiveFtrH + sizePreset.railPad + 8 : sizePreset.bodyPad;
+  const padLeft = effectiveLeftSideW > 0 ? effectiveLeftSideW + sizePreset.railPad + 2 : horizontalPad;
+  const padRight = effectiveRightSideW > 0 ? effectiveRightSideW + sizePreset.railPad + 2 : horizontalPad;
 
   const leftNeedH =
     effectiveLeftSideH > 0
@@ -567,11 +725,30 @@ const SculptedPanel = (props: PanelProps) => {
         effectiveRightSideH +
         (footerAlign === 'right' && effectiveFtrH > 0 ? effectiveFtrH + 34 : 36)
       : 0;
-  const minHeight = Math.max(leftNeedH, rightNeedH) || undefined;
+  const topNeedH =
+    topRailClearance > 0
+      ? topRailClearance + effectiveFtrH + Math.max(36, effectiveRadius * 2)
+      : 0;
+  const minHeight = Math.max(leftNeedH, rightNeedH, topNeedH) || undefined;
+
+  // Keep rootSize synced to the true border-box whenever bay measurements
+  // change computed padding/minHeight (padding changes do not alter content-box).
+  useLayoutEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    setBoxSizeIfChanged(setRootSize, measureElement(el));
+  }, [padTop, padBottom, padLeft, padRight, minHeight]);
 
   return (
-    <PanelContext.Provider value={{isCompact, width: rootSize.width}}>
-      <div
+    <PanelContext.Provider
+      value={{
+        isCompact,
+        width: rootSize.width,
+        parentSurface: surface ?? 'default',
+        panelSize: size ?? 'M',
+      }}
+    >
+      <RootTag
         ref={rootRef}
         className={clsxMerge(
           'nb-panel',
@@ -579,9 +756,14 @@ const SculptedPanel = (props: PanelProps) => {
           `nb-panel--title-${titlePlacement}`,
           `nb-panel--hull-surface-${surface}`,
           `nb-panel--hull-outline-${outline}`,
+          `nb-panel--hull-size-${size ?? 'M'}`,
           accentBorder && 'nb-panel--accent',
+          interactive && !isForm && 'nb-panel--interactive',
           className
         )}
+        role={interactive && !isForm ? 'button' : rest.role}
+        tabIndex={interactive && !isForm ? (rest.tabIndex ?? 0) : rest.tabIndex}
+        onSubmit={isForm ? (onSubmit as unknown as FormEventHandler<HTMLDivElement>) : undefined}
         onClick={
           onClick
             ? (event) => {
@@ -589,6 +771,18 @@ const SculptedPanel = (props: PanelProps) => {
                 onClick(event);
               }
             : undefined
+        }
+        onKeyDown={
+          interactive && !isForm
+            ? (event: KeyboardEvent<HTMLDivElement>) => {
+                onKeyDown?.(event);
+                if (event.defaultPrevented) return;
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  onClick?.(event as unknown as Parameters<NonNullable<typeof onClick>>[0]);
+                }
+              }
+            : onKeyDown
         }
         {...rest}
         style={{
@@ -606,6 +800,7 @@ const SculptedPanel = (props: PanelProps) => {
             width={rootSize.width}
             height={rootSize.height}
             viewBox={`0 0 ${rootSize.width} ${rootSize.height}`}
+            preserveAspectRatio="none"
             aria-hidden="true"
           >
             <path className="nb-panel__hull" d={hullPath} />
@@ -619,7 +814,7 @@ const SculptedPanel = (props: PanelProps) => {
             style={tabTopOffset > 0 ? {top: `${tabTopOffset}px`} : undefined}
           >
             {typeof resolvedTitle === 'string' ? (
-              <Text component="span" variant="header5">
+              <Text component="span" variant={titleVariant}>
                 {resolvedTitle}
               </Text>
             ) : (
@@ -704,7 +899,7 @@ const SculptedPanel = (props: PanelProps) => {
         <div className={clsxMerge('nb-panel__body', panelClassName)}>
           {children}
         </div>
-      </div>
+      </RootTag>
     </PanelContext.Provider>
   );
 };
@@ -712,32 +907,44 @@ const SculptedPanel = (props: PanelProps) => {
 /**
  * Nebula Panel — the unified container of Nebula 2.0.
  *
- * - **Flat hierarchy mode (zero-overhead CSS fast-path)**: default for nested
- *   module cards (`surface="default | subtle | elevated"`, `outline="50 | 200 | 500 | 700"`).
- * - **Sculpted SVG hull mode (auto-engaged)**: activates automatically when any
- *   carved bay or hull prop is passed (`headerActions`, `leftSideActions`,
- *   `rightSideActions`, `footerActions`, `badge`, `titlePlacement`, `accentBorder`,
- *   `cornerRadius`) or when `scooped` is set. Pair with `PanelActionGroup` for
- *   responsive overflow menus and compliant pill/half-pill button stacking.
+ * `surface` is the single hierarchy tier prop; outline, concentric size
+ * (`dockGap`, scoop/corner radius, body padding), title scale, and
+ * `PanelActionGroup` button size all follow automatically (and any individual
+ * prop can still be overridden):
+ * - **`surface="elevated"`** (outer shell / focal container): `outline="500"`,
+ *   `size="L"`, `header4` title, `M` action buttons, `100%` scoop radius.
+ * - **`surface="default"`** (default — no prop needed): `outline="200"`,
+ *   `size="M"`, `header5` title, `S` action buttons, `72%` concentric radius.
+ * - **`surface="subtle"`** (recessed well / callout): `outline="200"`,
+ *   `size="S"`, `header6` title, `S` action buttons, `55%` concentric radius.
+ *
+ * Nesting automatically steps down (`elevated → default → subtle`) whenever a
+ * child `Panel` omits `surface`. Geometry (`scooped={true}` default vs
+ * `scooped={false}` / `flat`) is decoupled from surface hierarchy.
  */
 export const Panel = (props: PanelProps) => {
-  const isSculpted = Boolean(
-    props.scooped ||
-      props.headerActions ||
-      props.leftSideActions ||
-      props.rightSideActions ||
-      props.footerActions ||
-      props.titlePlacement !== undefined ||
-      props.accentBorder ||
-      props.cornerRadius !== undefined ||
-      props.bayOutset !== undefined
-  );
+  const {parentSurface} = useContext(PanelContext);
+  const resolvedSurface = props.surface ?? resolveDefaultSurface(parentSurface);
+  const surfacePreset = PANEL_SURFACE_PRESETS[resolvedSurface];
+  const resolvedOutline = props.outline ?? surfacePreset.outline;
+  const resolvedSize = props.size ?? surfacePreset.size;
+  const isSculpted = !props.flat && props.scooped !== false;
 
   if (isSculpted) {
-    return <SculptedPanel {...props} />;
+    return (
+      <SculptedPanel
+        {...props}
+        surface={resolvedSurface}
+        outline={resolvedOutline}
+        size={resolvedSize}
+      />
+    );
   }
 
   const {
+    as,
+    onSubmit,
+    interactive = false,
     children,
     title,
     renderTitle,
@@ -746,8 +953,11 @@ export const Panel = (props: PanelProps) => {
     className,
     surface,
     outline,
+    size,
     onClick,
+    onKeyDown,
     scooped,
+    flat,
     titlePlacement,
     headerActions,
     leftSideActions,
@@ -762,7 +972,11 @@ export const Panel = (props: PanelProps) => {
     ...rest
   } = props;
   void [
+    surface,
+    outline,
+    size,
     scooped,
+    flat,
     titlePlacement,
     headerActions,
     leftSideActions,
@@ -777,38 +991,72 @@ export const Panel = (props: PanelProps) => {
   ];
 
   const resolvedTitle = title ?? renderTitle;
+  const isForm = as === 'form' || Boolean(onSubmit);
+  const OuterTag = (isForm ? 'form' : (as ?? 'div')) as 'div';
 
   return (
-    <div className={clsxMerge('nb-panel', className)}>
-      {Boolean(resolvedTitle) && (
-        <div className="nb-panel__title">
-          {typeof resolvedTitle === 'string' ? (
-            <Text component="h6" variant="header6">
-              {resolvedTitle}
-            </Text>
-          ) : (
-            resolvedTitle
-          )}
-        </div>
-      )}
-      <div
-        className={clsxMerge(
-          panelVariants({
-            surface,
-            outline,
-          }),
-          panelClassName
-        )}
-        onClick={(event) => {
-          event.stopPropagation();
-          onClick?.(event);
-        }}
-        {...rest}
+    <PanelContext.Provider
+      value={{
+        isCompact: false,
+        width: 0,
+        parentSurface: resolvedSurface,
+        panelSize: resolvedSize,
+      }}
+    >
+      <OuterTag
+        className={clsxMerge('nb-panel', className)}
+        onSubmit={isForm ? (onSubmit as unknown as FormEventHandler<HTMLDivElement>) : undefined}
       >
-        {Boolean(children) && children}
-        {Boolean(renderActions) && renderActions}
-      </div>
-    </div>
+        {Boolean(resolvedTitle) && (
+          <div className="nb-panel__title">
+            {typeof resolvedTitle === 'string' ? (
+              <Text component="span" variant={PANEL_SIZE_PRESETS[resolvedSize].titleVariant}>
+                {resolvedTitle}
+              </Text>
+            ) : (
+              resolvedTitle
+            )}
+          </div>
+        )}
+        <div
+          className={clsxMerge(
+            panelVariants({
+              surface: resolvedSurface,
+              outline: resolvedOutline,
+              size: resolvedSize,
+            }),
+            interactive && !isForm && 'nb-panel--interactive',
+            panelClassName
+          )}
+          role={interactive && !isForm ? 'button' : rest.role}
+          tabIndex={interactive && !isForm ? (rest.tabIndex ?? 0) : rest.tabIndex}
+          onClick={
+            onClick
+              ? (event) => {
+                  event.stopPropagation();
+                  onClick(event);
+                }
+              : undefined
+          }
+          onKeyDown={
+            interactive && !isForm
+              ? (event: KeyboardEvent<HTMLDivElement>) => {
+                  onKeyDown?.(event);
+                  if (event.defaultPrevented) return;
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    onClick?.(event as unknown as Parameters<NonNullable<typeof onClick>>[0]);
+                  }
+                }
+              : onKeyDown
+          }
+          {...rest}
+        >
+          {Boolean(children) && children}
+          {Boolean(renderActions) && renderActions}
+        </div>
+      </OuterTag>
+    </PanelContext.Provider>
   );
 };
 

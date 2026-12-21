@@ -135,14 +135,7 @@ Invalid     > > >        repeated caps fight each other
 
 - **Unified `Panel`** (replaces legacy `FramePanel`, `FrameConnector`, and separate
   hull wrappers):
-  - **Flat hierarchy mode (default, zero-overhead CSS)**: uniform-radius card
-    with `surface` (`default | subtle | elevated`) and `outline`
-    (`50 | 200 | 500 | 700`, default `'200'`) for clear nested background
-    hierarchy inside sculpted consoles and pages.
-  - **Sculpted SVG hull mode (auto-engaged)**: activates automatically when any
-    carved bay or hull prop is passed (`headerActions`, `leftSideActions`,
-    `rightSideActions`, `footerActions`, `titlePlacement`, `accentBorder`,
-    `cornerRadius`, `bayOutset`) or `scooped`. Draws a continuous
+  - **Sculpted SVG hull mode (default, `scooped={true}`)**: draws a continuous
     ResizeObserver-driven SVG hull with uniform compass corners
     (`--nb-scoop-base-r` / `cornerRadius`), outside title by default
     (`titlePlacement="outside" | "inside"`), `bayOutset` (`0` flush default),
@@ -151,6 +144,10 @@ Invalid     > > >        repeated caps fight each other
     menus (including folding `leftSideActions` / `rightSideActions` into the
     header three-dots menu below `sm` / `768px` when `collapseSideActions` is
     `true`, the default) and compliant horizontal button stacking.
+  - **Flat hierarchy mode (`scooped={false}` or `flat`, zero-overhead CSS)**:
+    uniform-radius card with `surface` (`default | subtle | elevated`) and
+    `outline` (`50 | 200 | 500 | 700`, default `'200'`) for passive nested
+    background hierarchy inside sculpted consoles and pages.
   - **Outline & accent discipline**: prefer the default neutral hull (`outline="500"`
     on outer shells, `outline="200"` on inner panels). Reserve `accentBorder`
     (orange `--nb-primary-500` hull) sparingly for focused modal `Dialog`s or a
@@ -158,21 +155,106 @@ Invalid     > > >        repeated caps fight each other
   - **Title placement**: prefer `titlePlacement="outside"` (the default) so the
     title sits in its own carved cove vertically centered with `headerActions`.
     Use `'inside'` only when a compact card cannot afford the outside title step.
-  - **Nesting rule**: inside an outer sculpted page shell, use sculpted inner
-    `Panel`s (`scooped` or with `headerActions`/`footerActions`, `surface="default"`,
-    calmer `outline="200"`) for distinct titled/actioned modules so they carry
-    Nebula's tactile bumps too. Keep `Panel` flat (`surface="default"`,
-    `outline="200"`, no bays) only for passive field groups or simple readouts.
+  - **Panel Hierarchy Ladder (`surface` drives the whole tier)**: `surface` is
+    the single semantic hierarchy prop on `Panel`. Setting `surface` (or letting
+    nested panels auto-step down `elevated → default → subtle`) automatically
+    sets background, outline weight, concentric size (`dockGap`, scoop/corner
+    radius, body padding), string title scale, and `PanelActionGroup` button
+    size. `scooped` (`true` default vs `false` / `flat`) only controls hull
+    geometry — it never alters surface, outline, size, or title scale.
+
+    | Tier | Prop | Background token | Auto `outline` | Auto `size` | Auto title | Auto `PanelActionGroup` buttons |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | **Outer shell** | `surface="elevated"` | `--nb-paper-background-primary` | `500` | `L` (`dockGap: 12`, `100%` radius, `24px` pad) | `header4` | `M` |
+    | **Standard / inner module** | *(omit `surface`)* or `surface="default"` | `--nb-background-primary` | `200` | `M` (`dockGap: 8`, `72%` radius, `16px` pad) | `header5` | `S` (`--nb-2` gap) |
+    | **Recessed well / callout** | `surface="subtle"` *(or auto inside `default`)* | `--nb-background-secondary-default` | `200` | `S` (`dockGap: 6`, `55%` radius, `14px` pad) | `header6` | `S` (`--nb-2` gap) |
+
+    Any individual prop (`outline`, `size`, `dockGap`, `cornerRadius`, `flat`)
+    still overrides its own dimension without breaking the rest of the tier.
+  - **Form Panels (`as="form"` / `onSubmit`)**: whenever a `Panel` contains a
+    form, pass `as="form"` and `onSubmit` directly on `<Panel>` and place the
+    primary submit button in `footerActions` via `PanelActionGroup`
+    (`type: 'submit'`, `variant: 'filled'`) — never render a floating submit
+    button inside the form body or an `Input` `action` slot.
+  - **Clickable / Selectable Cards (`interactive`)**: when a `Panel` acts as a
+    selectable list item or clickable card, pass `interactive` and `onClick` on
+    `<Panel>` so the entire card surface is clickable and keyboard-accessible
+    (`role="button"`, `Enter`/`Space`) — never put a text `Button` inside a
+    static panel as the only hit target.
+  - **Single Overflow & Mobile Bottom Sheets**: always use `PanelActionGroup`
+    for `headerActions` and `footerActions` (pass `overflowItems` for secondary
+    actions that should always sit in `⋯`) — never hand-roll a standalone
+    `<Menu iconOnly>` inside a bay, which causes duplicate `⋯` buttons when
+    side actions fold on mobile. Keep `footerActions` at the default
+    `compactMax={1}` so mobile (`xs`, `< 640px`) displays one primary action
+    plus a `⋯` trigger that opens a bottom `Sheet`. **On mobile (`xs`/`sm`),
+    action menus must always open as a bottom `Sheet`, never a floating
+    dropdown `Menu`** (never pass `mode="menu"` for mobile UIs).
   - **Viewport App Shell + Background `Horizon`**: for full-page app shells,
     size the outer sculpted `Panel` to the viewport (`height: calc(100dvh - …)`)
     so `title`, `headerActions`, flank bays, and `footerActions` stay pinned
-    while `.nb-panel__body` scrolls internally. Place `<Horizon mode="orbital"
-    aria-hidden="true" />` full-viewport-width (`position: fixed; inset-inline: 0;
-    bottom: 0; z-index: 0; pointer-events: none;`) behind the shell — never
-    crammed inside a narrow card.
+    while `.nb-panel__body` scrolls internally. Place
+    `<Horizon mode="orbital" backdrop />` behind the shell — it handles fixed
+    positioning, mid-screen height (`50dvh`), horizontal bleed on mobile and
+    desktop, and progressive bottom-to-center line thickness automatically.
+    Never hand-roll fixed positioning divs around `Horizon` or cram it inside
+    a narrow card.
 - **Tactile controls**: `Switch` (detent rocker), `SegmentedControl` (gliding
   rail), `Slider` (vernier fader with detent stops), and `Input` with optional
   LCARS stacked `action` end-cap.
+
+### Layout — `Grid` & `GridItem`
+
+Nebula ships a token-locked CSS Grid layout primitive (`Grid` + `GridItem`) so
+page shells, consoles, card galleries, and form sections share one spatial
+grammar instead of ad-hoc `display: grid` CSS.
+
+- **Token-locked spacing rhythm**: `gap`, `rowGap`, `columnGap`, and `padding`
+  accept only Nebula's spacing scale (`0`–`10` → `--nb-0`…`--nb-10`).
+
+| Prop value | Token | Size | Typical use |
+| --- | --- | --- | --- |
+| `3` | `--nb-3` | `8px` | Tight switch/telemetry stacks |
+| `4` | `--nb-4` | `12px` | Form field pairs, compact action bars |
+| `5` *(default)* | `--nb-5` | `16px` | Standard panel & card grids |
+| `6` | `--nb-6` | `24px` | Primary console modules inside an outer shell |
+| `7`–`8` | `--nb-7`/`--nb-8` | `32px`/`40px` | Page-level section cadence |
+
+- **Fluid intrinsic tracks (`auto-fit` / `auto-fill`)**: use
+  `columns="auto-fit"` *(default)* when cards should stretch to fill the row,
+  or `columns="auto-fill"` to preserve empty ghost slots. Minimum track widths
+  come strictly from `--nb-10` (`64px`) multiples via `minColumn`:
+  - `'S'` (`224px`, `3.5 × --nb-10`) — compact telemetry tiles, stat cards, segmented control pairs.
+  - `'M'` (`320px`, `5 × --nb-10`, *default*) — standard nested `Panel`s and form cards.
+  - `'L'` (`416px`, `6.5 × --nb-10`) — wide side-by-side console modules and comparison cards.
+- **Container-aware breakpoints (`responsive="container"`, default)**:
+  explicit and responsive column maps (`columns={{ base: 1, sm: 2, md: 4, lg: 12 }}`)
+  and `GridItem` spans (`colSpan={{ base: 1, md: 8 }}` or `colSpan="full"`)
+  evaluate against the grid's enclosing container width via CSS `@container`
+  queries using Nebula's breakpoint scale (`base < 640px`, `sm ≥ 640px`,
+  `md ≥ 768px`, `lg ≥ 1024px`, `xl ≥ 1280px` — matching `useBreakpoint` and
+  `Panel`'s `768px` flank-collapse threshold). Because grids live inside
+  `Panel`s, they collapse cleanly whenever the enclosing panel narrows, not
+  only when the viewport shrinks. Opt into viewport `@media` queries with
+  `responsive="viewport"` only when page-window breakpoints are explicitly
+  required.
+- **Asymmetric 12-column consoles & spans**: combine `columns={{ base: 1, md: 12 }}`
+  with `GridItem` `colSpan` (`1`–`12` or `'full'` for `1 / -1`), `colStart`,
+  and `rowSpan`. Always pair responsive `columns` with responsive `colSpan` so
+  items collapse cleanly to 1 column on narrow containers.
+- **Subgrid baseline alignment**: pass `rowSpan` + `subgrid="rows"` on
+  `GridItem` (progressive `grid-template-rows: subgrid` with a same-cascade
+  fallback) so sibling cards with uneven titles or descriptions align their
+  headers, bodies, and footer actions across the row.
+- **Adaptive full-height grids (`fullHeight`)**: pass `fullHeight` on `Grid`
+  inside viewport-sized `Panel`s or fixed-height shells so the grid and its rows
+  stretch to fill available vertical space (`align-content: stretch`,
+  `min-block-size: 100%`, `flex: 1 0 auto`) while still allowing the parent to
+  scroll cleanly whenever wrapped content exceeds that height.
+- **Overflow & accessibility discipline**: `GridItem` enforces
+  `min-inline-size: 0` so wide inputs and code blocks never blow out a track.
+  Never reorder interactive items visually with `grid-auto-flow: dense` or CSS
+  `order` — keep visual order aligned with DOM tab order.
 
 ### Typography — `Text` variants
 
@@ -234,3 +316,23 @@ hand-edit them.
 
 **Don't** — `<h3 style={{fontFamily: 'Orbitron', fontSize: 30}}>` headings.
 **Do** — `<Text component="h3" variant="header3">`.
+
+**Don't** — ad-hoc CSS grids with drifting pixel thresholds:
+
+```tsx
+// ❌ arbitrary minmax px, un-tokenized gap, viewport-only layout
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 20}}>
+  <Panel surface="default" outline="200">…</Panel>
+  <Panel surface="default" outline="200">…</Panel>
+</div>
+```
+
+**Do**:
+
+```tsx
+// ✅ token-locked Nebula Grid with fluid tracks or container-responsive spans
+<Grid columns="auto-fit" minColumn="M" gap={6} align="start">
+  <Panel surface="default" outline="200">…</Panel>
+  <Panel surface="default" outline="200">…</Panel>
+</Grid>
+```

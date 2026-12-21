@@ -36,6 +36,12 @@ export interface HorizonProps {
   width?: number;
   /** Draw the lines from the bottom up instead of the top down. */
   inverse?: boolean;
+  /**
+   * Render as a fixed, full-bleed decorative background behind a viewport app shell.
+   * Reaches ~50% viewport height with horizontal bleed on mobile and desktop,
+   * and progressive line thickness (thinner at the bottom, thicker toward screen center).
+   */
+  backdrop?: boolean;
 }
 
 const SOLAR_RAMP = [
@@ -53,19 +59,23 @@ const SOLAR_RAMP = [
  */
 export const Horizon = ({
   mode = 'orbital',
-  curvature = 42,
+  curvature,
   scanning = true,
   color,
   numLines = 15,
-  lineThickness = 13,
+  lineThickness,
   distance = 15,
   distanceGrowthFactor = 1.2,
-  thicknessDecayFactor = 0.9,
+  thicknessDecayFactor,
   height,
   width,
   inverse,
+  backdrop = false,
   className,
 }: HorizonProps) => {
+  const resolvedCurvature = curvature ?? (backdrop ? 56 : 42);
+  const resolvedLineThickness = lineThickness ?? (backdrop ? 18 : 13);
+  const resolvedThicknessDecay = thicknessDecayFactor ?? (backdrop ? 0.84 : 0.9);
   const svgRef = useRef<SVGSVGElement>(null);
   const [svgWidth, setSvgWidth] = useState(width ?? 1200);
   const resolvedColor = color ?? 'var(--nb-background-contrast-primary-500)';
@@ -108,12 +118,12 @@ export const Horizon = ({
 
   useEffect(() => {
     fitSvgPathElements();
-  }, [mode, color, numLines, lineThickness, distance, distanceGrowthFactor, thicknessDecayFactor, height, width]);
+  }, [mode, color, numLines, resolvedLineThickness, distance, distanceGrowthFactor, resolvedThicknessDecay, height, width]);
 
   if (mode === 'classic') {
     const paths = [];
     let yOffset = inverse ? (distance + distanceGrowthFactor) * (numLines - 1) : 0;
-    let currentThickness = lineThickness;
+    let currentThickness = resolvedLineThickness;
 
     for (let i = 0; i < numLines; i++) {
       paths.push(
@@ -125,30 +135,40 @@ export const Horizon = ({
         />
       );
       yOffset += inverse ? -(distance + distanceGrowthFactor) : distance + distanceGrowthFactor;
-      currentThickness *= thicknessDecayFactor;
+      currentThickness *= resolvedThicknessDecay;
     }
 
-    return (
+    const classicSvg = (
       <svg
         ref={svgRef}
-        className={clsxMerge('nb-horizon', 'nb-horizon--classic', className)}
+        className={clsxMerge('nb-horizon', 'nb-horizon--classic', !backdrop && className)}
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         {paths}
       </svg>
     );
+
+    if (backdrop) {
+      return (
+        <div className={clsxMerge('nb-horizon-backdrop', className)} aria-hidden="true">
+          {classicSvg}
+        </div>
+      );
+    }
+
+    return classicSvg;
   }
 
   const viewW = width ?? 900;
   const count = Math.max(2, numLines);
-  const safeCurvature = mode === 'orbital' ? curvature : 0;
+  const safeCurvature = mode === 'orbital' ? resolvedCurvature : 0;
   const minGap = Math.max(3, Math.round(distance * 0.25));
 
   const rawEntries = Array.from({length: count}, (_, index) => {
     const rawT = index / (count - 1);
     const t = inverse ? 1 - rawT : rawT;
-    const strokeWidth = Math.max(1.2, lineThickness * Math.pow(thicknessDecayFactor, index));
+    const strokeWidth = Math.max(1.2, resolvedLineThickness * Math.pow(resolvedThicknessDecay, index));
     const arcLift = safeCurvature * (1 - t * 0.45);
     return {index, t, strokeWidth, arcLift};
   });
@@ -204,18 +224,18 @@ export const Horizon = ({
     };
   });
 
-  return (
+  const svg = (
     <svg
       ref={svgRef}
       width={width}
       height={height}
       viewBox={`0 0 ${viewW} ${viewH}`}
-      preserveAspectRatio={height ? 'none' : 'xMidYMid meet'}
+      preserveAspectRatio={backdrop || height ? 'none' : 'xMidYMid meet'}
       className={clsxMerge(
         'nb-horizon',
         `nb-horizon--${mode}`,
         mode === 'telemetry' && scanning && 'nb-horizon--scanning',
-        className
+        !backdrop && className
       )}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -233,4 +253,14 @@ export const Horizon = ({
       ))}
     </svg>
   );
+
+  if (backdrop) {
+    return (
+      <div className={clsxMerge('nb-horizon-backdrop', className)} aria-hidden="true">
+        {svg}
+      </div>
+    );
+  }
+
+  return svg;
 };

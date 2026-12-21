@@ -7,6 +7,7 @@ describe('Panel', () => {
   it('renders flat mode with body, optional title, and optional actions without sculpted hull overhead', () => {
     const {container} = render(
       <Panel
+        scooped={false}
         title="Panel Title"
         renderActions={<button type="button">Action</button>}
       >
@@ -25,7 +26,7 @@ describe('Panel', () => {
     panelSurfaceVariants.forEach((surface) => {
       panelOutlineVariants.forEach((outline) => {
         const {container, unmount} = render(
-          <Panel surface={surface} outline={outline}>
+          <Panel scooped={false} surface={surface} outline={outline}>
             <span>Specimen</span>
           </Panel>
         );
@@ -42,7 +43,7 @@ describe('Panel', () => {
     const panelClick = vi.fn();
     render(
       <div onClick={parentClick}>
-        <Panel onClick={panelClick}>
+        <Panel scooped={false} onClick={panelClick}>
           <span>Clickable</span>
         </Panel>
       </div>
@@ -53,9 +54,72 @@ describe('Panel', () => {
     expect(parentClick).not.toHaveBeenCalled();
   });
 
-  it('auto-engages sculpted hull mode with outside title and 500 default outline', () => {
+  it('supports flat prop as an alias for scooped={false}', () => {
     const {container} = render(
-      <Panel scooped title="Nebula Command">
+      <Panel flat title="Flat Alias">
+        <p>Flat body</p>
+      </Panel>
+    );
+
+    expect(screen.getByText('Flat Alias')).toBeInTheDocument();
+    expect(container.querySelector('.nb-panel--scooped')).toBeNull();
+    expect(container.querySelector('.nb-panel__inner')).toBeTruthy();
+  });
+
+  it('drives outline, size, title hierarchy, and nesting step-down from surface', () => {
+    const {container} = render(
+      <Panel surface="elevated" title="Outer">
+        <Panel title="Inner Scooped">
+          <Panel title="Well Scooped">
+            <span>Deep</span>
+          </Panel>
+        </Panel>
+        <Panel scooped={false} title="Inner Flat">
+          <Panel flat>
+            <span>Deep Flat</span>
+          </Panel>
+        </Panel>
+      </Panel>
+    );
+
+    const scoopedPanels = container.querySelectorAll('.nb-panel--scooped');
+    expect(scoopedPanels[0]).toHaveClass(
+      'nb-panel--hull-surface-elevated',
+      'nb-panel--hull-outline-500',
+      'nb-panel--hull-size-L'
+    );
+    expect(scoopedPanels[1]).toHaveClass(
+      'nb-panel--hull-surface-default',
+      'nb-panel--hull-outline-200',
+      'nb-panel--hull-size-M'
+    );
+    expect(scoopedPanels[2]).toHaveClass(
+      'nb-panel--hull-surface-subtle',
+      'nb-panel--hull-outline-200',
+      'nb-panel--hull-size-S'
+    );
+
+    const flatPanels = container.querySelectorAll('.nb-panel__inner');
+    expect(flatPanels[0]).toHaveClass(
+      'nb-panel--surface-default',
+      'nb-panel--outline-200',
+      'nb-panel--size-M'
+    );
+    expect(flatPanels[1]).toHaveClass(
+      'nb-panel--surface-subtle',
+      'nb-panel--outline-200',
+      'nb-panel--size-S'
+    );
+
+    expect(screen.getByText('Outer')).toHaveClass('nb-text--header4');
+    expect(screen.getByText('Inner Scooped')).toHaveClass('nb-text--header5');
+    expect(screen.getByText('Inner Flat')).toHaveClass('nb-text--header5');
+    expect(screen.getByText('Well Scooped')).toHaveClass('nb-text--header6');
+  });
+
+  it('defaults to sculpted default tier (surface=default, outline=200, size=M) with outside title', () => {
+    const {container} = render(
+      <Panel title="Nebula Command">
         <p>Telemetry online</p>
       </Panel>
     );
@@ -64,7 +128,9 @@ describe('Panel', () => {
     expect(screen.getByText('Telemetry online')).toBeInTheDocument();
     expect(container.querySelector('.nb-panel--scooped')).toBeTruthy();
     expect(container.querySelector('.nb-panel--title-outside')).toBeTruthy();
-    expect(container.querySelector('.nb-panel--hull-outline-500')).toBeTruthy();
+    expect(container.querySelector('.nb-panel--hull-surface-default')).toBeTruthy();
+    expect(container.querySelector('.nb-panel--hull-outline-200')).toBeTruthy();
+    expect(container.querySelector('.nb-panel--hull-size-M')).toBeTruthy();
     expect(container.querySelector('.nb-panel__tab-dot')).toBeNull();
     expect(container.querySelector('.nb-panel__tab-badge')).toBeNull();
   });
@@ -248,6 +314,156 @@ describe('Panel', () => {
       expect(screen.getByRole('button', {name: 'Telemetry'})).toBeInTheDocument();
     } finally {
       rectSpy.mockRestore();
+    }
+  });
+
+  it('supports as="form" with onSubmit and type="submit" in footerActions', () => {
+    const onSubmit = vi.fn((event) => event.preventDefault());
+    const {container} = render(
+      <Panel
+        as="form"
+        onSubmit={onSubmit}
+        title="Form Panel"
+        footerActions={
+          <PanelActionGroup
+            items={[{id: 'submit', type: 'submit', variant: 'filled', label: 'Submit'}]}
+          />
+        }
+      >
+        <input aria-label="Name" defaultValue="Enterprise"/>
+      </Panel>
+    );
+
+    const form = container.querySelector('form');
+    expect(form).toBeTruthy();
+    const submitBtn = screen.getByRole('button', {name: 'Submit'});
+    expect(submitBtn).toHaveAttribute('type', 'submit');
+    fireEvent.click(submitBtn);
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+
+  it('supports interactive clickable flat panels with keyboard activation', () => {
+    const onSelect = vi.fn();
+    render(
+      <Panel flat interactive onClick={onSelect}>
+        <span>Clickable note</span>
+      </Panel>
+    );
+
+    const card = screen.getByRole('button');
+    expect(card).toHaveClass('nb-panel--interactive');
+    fireEvent.click(card);
+    fireEvent.keyDown(card, {key: 'Enter'});
+    expect(onSelect).toHaveBeenCalledTimes(2);
+  });
+
+  it('merges overflowItems into a single three-dots overflow trigger in PanelActionGroup', () => {
+    render(
+      <Panel
+        title="Workspace"
+        headerActions={
+          <PanelActionGroup
+            overflowLabel="Workspace actions"
+            items={[{id: 'new', label: 'New'}]}
+            overflowItems={[{id: 'dup', label: 'Duplicate'}]}
+          />
+        }
+      >
+        <p>Body</p>
+      </Panel>
+    );
+
+    expect(screen.getByRole('button', {name: 'New'})).toBeInTheDocument();
+    expect(screen.getAllByRole('button', {name: 'Workspace actions'})).toHaveLength(1);
+  });
+
+  it('observes border-box size and resyncs SVG viewBox when bay padding expands height', () => {
+    const observedOptions: Array<ResizeObserverOptions | undefined> = [];
+    const OriginalResizeObserver = globalThis.ResizeObserver;
+
+    class RecordingResizeObserver {
+      observe(_target: Element, options?: ResizeObserverOptions) {
+        observedOptions.push(options);
+      }
+      unobserve() {}
+      disconnect() {}
+    }
+
+    globalThis.ResizeObserver = RecordingResizeObserver as unknown as typeof ResizeObserver;
+
+    const rectSpy = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(function (this: HTMLElement) {
+        if (this.classList.contains('nb-panel--scooped')) {
+          const padTop = parseFloat(this.style.paddingTop || '0');
+          const padBottom = parseFloat(this.style.paddingBottom || '0');
+          const height = 120 + padTop + padBottom;
+          return {
+            width: 520,
+            height,
+            top: 0,
+            left: 0,
+            bottom: height,
+            right: 520,
+            x: 0,
+            y: 0,
+            toJSON: () => ({}),
+          };
+        }
+        if (this.classList.contains('nb-panel__bay')) {
+          return {
+            width: 120,
+            height: 36,
+            top: 0,
+            left: 0,
+            bottom: 36,
+            right: 120,
+            x: 0,
+            y: 0,
+            toJSON: () => ({}),
+          };
+        }
+        return {
+          width: 0,
+          height: 0,
+          top: 0,
+          left: 0,
+          bottom: 0,
+          right: 0,
+          x: 0,
+          y: 0,
+          toJSON: () => ({}),
+        };
+      });
+
+    try {
+      const {container} = render(
+        <Panel
+          surface="elevated"
+          size="M"
+          titlePlacement="inside"
+          title="Dialog Hull"
+          headerActions={<button type="button">Close</button>}
+          footerActions={<button type="button">Confirm</button>}
+        >
+          <p>Body</p>
+        </Panel>
+      );
+
+      expect(observedOptions.length).toBeGreaterThan(0);
+      expect(observedOptions.every((opt) => opt?.box === 'border-box')).toBe(true);
+
+      const root = container.querySelector('.nb-panel--scooped') as HTMLElement;
+      const svg = container.querySelector('.nb-panel__svg') as SVGSVGElement;
+      const expectedHeight =
+        120 +
+        parseFloat(root.style.paddingTop || '0') +
+        parseFloat(root.style.paddingBottom || '0');
+
+      expect(svg.getAttribute('viewBox')).toBe(`0 0 520 ${expectedHeight}`);
+    } finally {
+      rectSpy.mockRestore();
+      globalThis.ResizeObserver = OriginalResizeObserver;
     }
   });
 });

@@ -2,7 +2,6 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {EvolutionBlogPage} from '../pages/EvolutionBlogPage.tsx';
 import {FlashProvider} from '../components/flash/FlashProvider.tsx';
 import {ToastProvider} from '../components/toast/Toast.tsx';
-import '../pages/lab/component-lab.css';
 
 const meta = {
   title: 'Foundations/2.0 Evolution Story',

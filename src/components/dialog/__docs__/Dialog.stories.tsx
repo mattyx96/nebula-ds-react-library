@@ -15,7 +15,7 @@ const meta = {
       description: {
         component: [
           'Sculpted modal dialog built on `@zag-js/dialog` and a sculpted `Panel` hull, floating over a center-luminous frosted backdrop (`blur(22px)`).',
-          'Pass action buttons to `footerActions` so they dock cleanly into the bottom-right cutout with half-pill (`- >`) LCARS stacking. `titlePlacement` defaults to `"outside"` and can be toggled to `"inside"`.',
+          'Pass action buttons to `footerActions` so they dock cleanly into the bottom-right cutout with half-pill (`- >`) LCARS stacking. `titlePlacement` defaults to `"inside"` and can be toggled to `"outside"`.',
           'For destructive confirmations pass `role="alertdialog"`, keep the confirm button `filled` (`rounded="R"`), and pair with `Flash` + `Toast`.',
         ].join('\n\n'),
       },
@@ -39,8 +39,8 @@ const meta = {
     },
     titlePlacement: {
       control: {type: 'inline-radio'},
-      options: ['outside', 'inside'],
-      table: {defaultValue: {summary: 'outside'}},
+      options: ['inside', 'outside'],
+      table: {defaultValue: {summary: 'inside'}},
     },
     accentBorder: {control: 'boolean'},
     cornerRadius: {control: {type: 'range', min: 0, max: 24, step: 1}},
@@ -51,8 +51,8 @@ const meta = {
   args: {
     text: 'Launch Modal',
     title: 'Confirm Orbital Burn',
-    titlePlacement: 'outside',
-    accentBorder: true,
+    titlePlacement: 'inside',
+    accentBorder: false,
     description: 'Thrusters will fire for 14.2 seconds to circularize orbit at 420 km.',
     size: 'M',
     variant: 'filled',
@@ -99,15 +99,15 @@ export const Default: Story = {
   },
 };
 
-export const InsideTitle: Story = {
+export const OutsideTitle: Story = {
   render: (args) => {
     const [open, setOpen] = useState(false);
     return (
       <Dialog
         {...args}
-        titlePlacement="inside"
+        titlePlacement="outside"
         variant="outlined"
-        text="Open Inside-Title Modal"
+        text="Open Outside-Title Modal"
         open={open}
         onOpenChange={setOpen}
         footerActions={
@@ -118,8 +118,8 @@ export const InsideTitle: Story = {
         }
       >
         <Text component="p" variant="body3">
-          With <code>titlePlacement=&quot;inside&quot;</code>, the hull roof stays raised across the
-          title and cuts only around the close trigger.
+          With <code>titlePlacement=&quot;outside&quot;</code>, the title sits outside the hull in
+          its own carved top-left cove beside the close trigger.
         </Text>
       </Dialog>
     );

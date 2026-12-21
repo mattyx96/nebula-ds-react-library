@@ -61,5 +61,8 @@ and header sizes use fluid `clamp()` scaling automatically.
 - outer pages/consoles use sculpted `Panel` + `PanelActionGroup`, nested cards
   stay flat `Panel` (`surface="default"`, `outline="200"`) — never nest
   sculpted hulls and never hand-roll LCARS shapes;
+- multi-column layouts use `Grid` + `GridItem` (token-locked `gap={0..10}`,
+  `minColumn="S" | "M" | "L"`, container-query breakpoints) instead of ad-hoc
+  `display: grid` CSS;
 - dialogs put action buttons in `footerActions` (not inside body `children`);
 - feedback = `flash()` + `toast.*()` together.
