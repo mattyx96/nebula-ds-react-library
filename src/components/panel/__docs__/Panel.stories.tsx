@@ -13,7 +13,7 @@ import {
 } from '@heroicons/react/24/solid';
 import {Panel, PanelActionGroup} from '../Panel.tsx';
 import {Text} from '../../typography/Typography.tsx';
-import {panelOutlineVariants, panelSurfaceVariants} from '../../../variants/panel';
+import {panelOutlineVariants, panelSizeVariants, panelSurfaceVariants} from '../../../variants/panel';
 import {AppShellExample} from '../../../../examples/app-shell/AppShellExample.tsx';
 
 const meta = {
@@ -26,9 +26,9 @@ const meta = {
       description: {
         component: [
           'The **unified container** of Nebula 2.0 (replacing legacy `FramePanel`, `FrameConnector`, and separate card wrappers).',
-          '- **Flat hierarchy mode (zero-overhead CSS fast-path)**: pass `surface` (`default | subtle | elevated`) and `outline` (`50 | 200 | 500 | 700`) for clean, uniform-radius nested module cards.',
-          '- **Sculpted SVG hull mode (auto-engaged)**: pass any carved bay or hull prop (`headerActions`, `leftSideActions`, `rightSideActions`, `footerActions`, `titlePlacement`, `accentBorder`, `cornerRadius`, `bayOutset`) or `scooped` to carve continuous negative-space coves around titles and action bays — all sharing a single compass radius.',
-          'Pair sculpted panels with `PanelActionGroup` for automatic three-dots overflow menus on compact widths (`collapseSideActions` folds side bays into the header menu below `sm`) and guaranteed LCARS pill / half-pill horizontal button stacking. Prefer neutral `outline="500"` (and `outline="200"` on nested sculpted modules), `titlePlacement="outside"`, and reserve `accentBorder` sparingly for focused modals or alert panels.',
+          '- **3-tier `surface` hierarchy ladder**: `surface` drives background, `outline`, concentric `size` (`dockGap`, scoop/corner radius, padding), string title scale, and `PanelActionGroup` button size: `surface="elevated"` (outer shell: `outline="500"`, `size="L"`, `header4`, `M` actions), omitted/`default` (inner module: `outline="200"`, `size="M"`, `header5`, `S` actions), and `surface="subtle"` (recessed well: `outline="200"`, `size="S"`, `header6`, `S` actions). Nesting steps down automatically (`elevated → default → subtle`).',
+          '- **Geometry is decoupled**: sculpted SVG hull is enabled by default (`scooped={true}`); pass `flat` (or `scooped={false}`) for a zero-overhead CSS card without changing surface, outline, size, or title scale.',
+          'Pair sculpted panels with `PanelActionGroup` (supports `icon`, `rightIcon`, and `size` override) for automatic three-dots overflow menus on compact widths (`collapseSideActions` folds side bays into the header menu below `sm`) and guaranteed LCARS pill / half-pill horizontal button stacking.',
         ].join('\n\n'),
       },
     },
@@ -37,12 +37,17 @@ const meta = {
     surface: {
       control: {type: 'inline-radio'},
       options: panelSurfaceVariants,
-      table: {defaultValue: {summary: 'default (flat) / elevated (sculpted)'}},
+      table: {defaultValue: {summary: 'default (steps down: elevated → default → subtle)'}},
     },
     outline: {
       control: {type: 'inline-radio'},
       options: panelOutlineVariants,
-      table: {defaultValue: {summary: '200 (flat) / 500 (sculpted)'}},
+      table: {defaultValue: {summary: '500 (elevated) / 200 (default, subtle)'}},
+    },
+    size: {
+      control: {type: 'inline-radio'},
+      options: panelSizeVariants,
+      table: {defaultValue: {summary: 'L (elevated) / M (default) / S (subtle)'}},
     },
     titlePlacement: {
       control: {type: 'inline-radio'},
@@ -64,6 +69,7 @@ const meta = {
     collapseSideActions: {control: 'boolean'},
     accentBorder: {control: 'boolean'},
     scooped: {control: 'boolean'},
+    flat: {control: 'boolean'},
     children: {control: false},
     title: {control: false},
     renderTitle: {control: false},
@@ -82,6 +88,8 @@ const meta = {
     dockGap: 12,
     bayOutset: 0,
     collapseSideActions: true,
+    scooped: true,
+    flat: false,
     children: null,
   },
 } satisfies Meta<typeof Panel>;
@@ -171,12 +179,13 @@ export const FlatSurfaceHierarchy: Story = {
       {panelSurfaceVariants.map((surface) => (
         <Panel
           key={surface}
+          flat
           surface={surface}
-          outline="200"
           title={`surface="${surface}"`}
         >
           <Text component="p" variant="body3">
-            Zero-overhead CSS module card designed to nest cleanly inside a sculpted Panel hull.
+            Flat CSS card sharing the exact same surface, outline, size, and title scale as its
+            scooped counterpart.
           </Text>
         </Panel>
       ))}
@@ -192,6 +201,7 @@ export const FlatOutlineMatrix: Story = {
         panelOutlineVariants.map((outline) => (
           <Panel
             key={`${surface}-${outline}`}
+            flat
             surface={surface}
             outline={outline}
             title={`${surface} · outline=${outline}`}
@@ -212,13 +222,16 @@ export const AppShellComposition: Story = {
     docs: {
       source: {
         code: `<Panel
+  surface="elevated"
   title="Bridge Console"
   headerActions={<PanelActionGroup items={headerItems} orientation="horizontal" />}
   leftSideActions={<PanelActionGroup items={navItems} orientation="vertical" />}
-  footerActions={<PanelActionGroup items={footerItems} orientation="horizontal" />}
+  footerActions={<PanelActionGroup compactMax={2} items={footerItems} orientation="horizontal" />}
 >
-  <Panel surface="default" outline="200" title="System Telemetry">
-    <Text component="p" variant="body2">Nested hierarchy card stays flat.</Text>
+  <Panel title="System Telemetry">
+    <Panel flat title="Recent Events">
+      <Text component="p" variant="body3">Auto-stepped to subtle well.</Text>
+    </Panel>
   </Panel>
 </Panel>`,
       },

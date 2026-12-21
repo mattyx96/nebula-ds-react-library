@@ -13,9 +13,15 @@ export const panelVariants = cva('nb-panel__inner', {
       '200': 'nb-panel--outline-200',
       '50': 'nb-panel--outline-50',
     },
+    size: {
+      L: 'nb-panel--size-L',
+      M: 'nb-panel--size-M',
+      S: 'nb-panel--size-S',
+    },
   },
   defaultVariants: {
     surface: 'default',
     outline: '200',
+    size: 'M',
   },
 });

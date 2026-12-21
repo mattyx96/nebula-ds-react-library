@@ -76,14 +76,6 @@
   width: 120px;
 }
 
-.nb-lab__grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: var(--nb-6);
-  width: 100%;
-  align-items: start;
-}
-
 .nb-lab-scoop-stage {
   width: 100%;
   transition: max-width 240ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -231,13 +223,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--nb-3);
-}
-
-.nb-blog__compare {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: var(--nb-5);
-  width: 100%;
 }
 
 .nb-blog__specimen {

@@ -93,13 +93,15 @@ export function buildUnifiedPanelHull(opts: {
   const bothTopBays = rawTLW > 12 && rawTRW > 12;
   const maxTopW = Math.max(0, innerW - 48);
 
+  const minBelowTopBay = Math.max(24, baseR * 2);
+
   const cTLW = rawTLW > 12 ? clamp(rawTLW, 0, maxTopW) : 0;
-  const cTLH = rawTLH > 12 ? clamp(rawTLH, 0, Math.max(0, bodyH - baseR - 40)) : 0;
+  const cTLH = rawTLH > 12 ? clamp(rawTLH, 0, Math.max(0, bodyH - minBelowTopBay)) : 0;
   const rTL = cTLW > 20 && cTLH > 20 ? Math.min(baseR, cTLW * 0.4, cTLH * 0.45) : 0;
   const drawTLBay = cTLW > 20 && cTLH > 20 && (!bothTopBays || cTLW + rawTRW + 44 <= innerW);
 
   const cTRW = rawTRW > 12 ? clamp(rawTRW, 0, maxTopW) : 0;
-  const cTRH = rawTRH > 12 ? clamp(rawTRH, 0, Math.max(0, bodyH - baseR - 40)) : 0;
+  const cTRH = rawTRH > 12 ? clamp(rawTRH, 0, Math.max(0, bodyH - minBelowTopBay)) : 0;
   const rTR = cTRW > 20 && cTRH > 20 ? Math.min(baseR, cTRW * 0.4, cTRH * 0.45) : 0;
   const drawTRBay = cTRW > 20 && cTRH > 20 && (!bothTopBays || cTRW + rawTLW + 44 <= innerW);
 

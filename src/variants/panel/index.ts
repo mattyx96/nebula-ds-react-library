@@ -16,3 +16,9 @@ export const panelOutlineVariants = [
   '200',
   '50',
 ] as const satisfies Omit<PaperVariants['outline'], 'null' | 'undefined'>;
+
+export const panelSizeVariants = [
+  'S',
+  'M',
+  'L',
+] as const satisfies Omit<PaperVariants['size'], 'null' | 'undefined'>;

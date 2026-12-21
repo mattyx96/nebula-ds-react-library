@@ -11,6 +11,7 @@ import {useFlash} from '../flashContext.ts';
 import {ToastProvider} from '../../toast/Toast.tsx';
 import {useToast} from '../../toast/toastContext.ts';
 import {Button} from '../../button/Button.tsx';
+import {Grid} from '../../grid/Grid.tsx';
 import {Input} from '../../input/Input.tsx';
 import {Panel} from '../../panel/Panel.tsx';
 import {SegmentedControl} from '../../segmentedControl/SegmentedControl.tsx';
@@ -73,7 +74,7 @@ const InteractiveConsoleDemo = () => {
         </Text>
 
         <Panel surface="default" outline="200">
-          <div className="nb-recipe-grid">
+          <Grid columns="auto-fit" minColumn="S" gap={5}>
             <SegmentedControl
               label="Repeats"
               value={repeats}
@@ -94,7 +95,7 @@ const InteractiveConsoleDemo = () => {
                 {value: '180', label: '180ms'},
               ]}
             />
-          </div>
+          </Grid>
           <div className="nb-recipe-divider">
             <Switch
               label="Pair with LCARS Toast"
@@ -206,7 +207,7 @@ const CadencePresetsDemo = () => {
         <Text component="p" variant="body3" className="nb-recipe-list__sub">
           {active}
         </Text>
-        <div className="nb-recipe-grid">
+        <Grid columns="auto-fit" minColumn="S" gap={5}>
           <Panel surface="default" outline="200" title="Single Ack">
             <Text component="p" variant="body3">
               Subtle 1× confirmation pulse (<code>120ms</code>) for routine saves.
@@ -237,7 +238,7 @@ const CadencePresetsDemo = () => {
               />
             </div>
           </Panel>
-        </div>
+        </Grid>
       </Panel>
     </div>
   );
@@ -318,7 +319,7 @@ export const ToneComparison: Story = {
     },
   },
   render: () => (
-    <div className="nb-recipe-grid">
+    <Grid columns="auto-fit" minColumn="S" gap={5}>
       <div className="nb-flash nb-flash--error" style={{padding: 'var(--nb-4)'}}>
         <Panel
           title="Error Tone"
@@ -356,7 +357,7 @@ export const ToneComparison: Story = {
           </Panel>
         </Panel>
       </div>
-    </div>
+    </Grid>
   ),
 };
 

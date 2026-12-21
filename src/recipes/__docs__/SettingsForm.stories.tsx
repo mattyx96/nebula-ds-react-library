@@ -77,6 +77,7 @@ const SettingsForm = () => {
       }}
     >
       <Panel
+        surface="elevated"
         title="Preferences"
         footerActions={
           <div className="nb-panel__bay-row">
@@ -100,11 +101,7 @@ const SettingsForm = () => {
         }
       >
         <div className="nb-recipe-fields">
-          <Panel
-            surface="default"
-            outline="200"
-            title="Operator Profile"
-          >
+          <Panel title="Operator Profile">
             <div className="nb-recipe-fields">
               <Input
                 label="Display name"
@@ -132,11 +129,7 @@ const SettingsForm = () => {
             </div>
           </Panel>
 
-          <Panel
-            surface="default"
-            outline="200"
-            title="Interface & Alerts"
-          >
+          <Panel title="Interface & Alerts">
             <div className="nb-recipe-fields">
               <SegmentedControl
                 label="Theme"
