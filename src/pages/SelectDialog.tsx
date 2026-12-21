@@ -88,22 +88,23 @@ export const SelectDialogPage = () => {
             rounded="R"
             open={editOpen}
             onOpenChange={setEditOpen}
-          >
-            <div className="nb-recipe-actions">
-              <Button variant="standard" size="S" text="Cancel" onClick={() => setEditOpen(false)}/>
-              <Button
-                variant="filled"
-                size="S"
-                rounded="R"
-                text="Save changes"
-                onClick={() => {
-                  setEditOpen(false);
-                  flash('success');
-                  toast.success({title: 'Profile saved'});
-                }}
-              />
-            </div>
-          </Dialog>
+            footerActions={
+              <div className="nb-panel__bay-row">
+                <Button variant="standard" size="S" text="Cancel" onClick={() => setEditOpen(false)}/>
+                <Button
+                  variant="filled"
+                  size="S"
+                  rounded="R"
+                  text="Save changes"
+                  onClick={() => {
+                    setEditOpen(false);
+                    flash('success');
+                    toast.success({title: 'Profile saved'});
+                  }}
+                />
+              </div>
+            }
+          />
 
           <Dialog
             text="Confirm deletion"
@@ -113,22 +114,23 @@ export const SelectDialogPage = () => {
             role="alertdialog"
             open={confirmOpen}
             onOpenChange={setConfirmOpen}
-          >
-            <div className="nb-recipe-actions">
-              <Button variant="standard" size="S" text="Cancel" onClick={() => setConfirmOpen(false)}/>
-              <Button
-                variant="filled"
-                size="S"
-                rounded="R"
-                text="Delete"
-                onClick={() => {
-                  setConfirmOpen(false);
-                  flash('error');
-                  toast.error({title: 'Record deleted', description: 'Mission log purged.'});
-                }}
-              />
-            </div>
-          </Dialog>
+            footerActions={
+              <div className="nb-panel__bay-row">
+                <Button variant="standard" size="S" text="Cancel" onClick={() => setConfirmOpen(false)}/>
+                <Button
+                  variant="filled"
+                  size="S"
+                  rounded="R"
+                  text="Delete"
+                  onClick={() => {
+                    setConfirmOpen(false);
+                    flash('error');
+                    toast.error({title: 'Record deleted', description: 'Mission log purged.'});
+                  }}
+                />
+              </div>
+            }
+          />
         </div>
       </section>
 

@@ -6,7 +6,7 @@ import {clsxMerge} from '../../common/utils/classNameUtils';
 import {restoreNativeFocus} from '../../common/utils/restoreNativeFocus';
 import {Icon} from '../icon/Icon.tsx';
 import {IconButton} from '../button/IconButton.tsx';
-import {Panel, type PanelTitlePlacement} from '../panel/Panel.tsx';
+import {Panel, type PanelProps, type PanelTitlePlacement} from '../panel/Panel.tsx';
 import {useTheme} from '../themeProvider/themeContext.ts';
 import {buttonVariants} from '../../variants';
 import {
@@ -28,7 +28,7 @@ export interface DialogProps extends ComponentPropsWithRef<'div'> {
   rightIcon?: ReactNode;
   /** The dialog title (labelled by the dialog). */
   title?: string;
-  /** Where the dialog title sits relative to the sculpted hull (`'outside'` by default). */
+  /** Where the dialog title sits relative to the sculpted hull (`'inside'` by default). */
   titlePlacement?: PanelTitlePlacement;
   /** Optional description rendered under the title. */
   description?: string;
@@ -36,8 +36,10 @@ export interface DialogProps extends ComponentPropsWithRef<'div'> {
   children?: ReactNode;
   /** Optional action buttons docked into the bottom-right sculpted footer bay. */
   footerActions?: ReactNode;
-  /** Emphasize the sculpted hull border in `--nb-primary-500` (defaults to `true`). */
+  /** Emphasize the sculpted hull border in `--nb-primary-500` (defaults to `false`). */
   accentBorder?: boolean;
+  /** Sculpted hull outline weight (defaults to `'200'`). */
+  outline?: PanelProps['outline'];
   /** Optional explicit hull corner radius in px (defaults to the active style preset). */
   cornerRadius?: number;
   size?: MenuSize;
@@ -73,11 +75,12 @@ export const Dialog = (props: DialogProps) => {
     leftIcon,
     rightIcon,
     title,
-    titlePlacement = 'outside',
+    titlePlacement = 'inside',
     description,
     children,
     footerActions,
-    accentBorder = true,
+    accentBorder = false,
+    outline = '200',
     cornerRadius,
     size,
     variant,
@@ -110,22 +113,25 @@ export const Dialog = (props: DialogProps) => {
   });
 
   const api = dialog.connect(service, normalizeProps);
+  const hasTrigger = Boolean(trigger || text || leftIcon || rightIcon);
 
   return (
     <div className={clsxMerge('nb-dialog', className)} {...rest}>
-      <button
-        {...api.getTriggerProps()}
-        className={clsxMerge(
-          buttonVariants({size, variant, rounded}),
-          'nb-dialog__trigger',
-          triggerClassName
-        )}
-      >
-        {Boolean(leftIcon) && <Icon size={size}>{leftIcon}</Icon>}
-        {Boolean(text) && text}
-        {Boolean(trigger) && trigger}
-        {Boolean(rightIcon) && <Icon size={size}>{rightIcon}</Icon>}
-      </button>
+      {hasTrigger && (
+        <button
+          {...api.getTriggerProps()}
+          className={clsxMerge(
+            buttonVariants({size, variant, rounded}),
+            'nb-dialog__trigger',
+            triggerClassName
+          )}
+        >
+          {Boolean(leftIcon) && <Icon size={size}>{leftIcon}</Icon>}
+          {Boolean(text) && text}
+          {Boolean(trigger) && trigger}
+          {Boolean(rightIcon) && <Icon size={size}>{rightIcon}</Icon>}
+        </button>
+      )}
       {api.open && (
         <Portal>
           <div
@@ -145,6 +151,9 @@ export const Dialog = (props: DialogProps) => {
               className={clsxMerge('nb-dialog__content', contentClassName)}
             >
               <Panel
+                surface="elevated"
+                size="M"
+                outline={outline}
                 title={
                   title ? (
                     <h2
@@ -158,7 +167,6 @@ export const Dialog = (props: DialogProps) => {
                 titlePlacement={titlePlacement}
                 accentBorder={accentBorder}
                 cornerRadius={cornerRadius}
-                dockGap={10}
                 headerActions={
                   <IconButton
                     {...api.getCloseTriggerProps()}

@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {fireEvent, render, screen, waitFor} from '@testing-library/react';
 import {describe, expect, it, vi} from 'vitest';
 import {Dialog} from '../Dialog.tsx';
+import {Panel} from '../../panel/Panel.tsx';
 
 describe('Dialog', () => {
   it('renders the trigger and keeps the dialog hidden by default', () => {
@@ -77,5 +78,32 @@ describe('Dialog', () => {
 
     await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(true));
     await screen.findByRole('dialog');
+  });
+
+  it('renders its sculpted Panel on the elevated surface with outline 200 and no accent border by default', async () => {
+    render(
+      <Panel surface="elevated" title="Outer">
+        <Panel title="Inner">
+          <Dialog text="Open nested" title="Nested Dialog" description="Still elevated." />
+        </Panel>
+      </Panel>
+    );
+
+    fireEvent.click(screen.getByRole('button', {name: 'Open nested'}));
+    const dialogEl = await screen.findByRole('dialog');
+    const panel = dialogEl.querySelector('.nb-panel--scooped');
+
+    expect(panel).toHaveClass(
+      'nb-panel--hull-surface-elevated',
+      'nb-panel--hull-outline-200',
+      'nb-panel--hull-size-M',
+      'nb-panel--title-inside'
+    );
+    expect(panel).not.toHaveClass('nb-panel--accent');
+  });
+
+  it('omits the trigger button when used in controlled mode without trigger content', () => {
+    render(<Dialog open={false} title="Controlled only"/>);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 });
