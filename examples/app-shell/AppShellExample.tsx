@@ -3,6 +3,7 @@ import {
   Button,
   Checkbox,
   FlashProvider,
+  Grid,
   Horizon,
   IconButton,
   Input,
@@ -79,6 +80,7 @@ const AppShell = () => {
       </div>
       <div style={{position: 'relative', zIndex: 1}}>
         <Panel
+          surface="elevated"
           title="Ship Status"
           style={{height: 'min(740px, calc(100dvh - 96px))'}}
       headerActions={
@@ -124,14 +126,8 @@ const AppShell = () => {
         </div>
       }
     >
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: 'var(--nb-5)',
-        }}
-      >
-        <Panel surface="default" outline="200">
+      <Grid columns="auto-fit" minColumn="M" gap={5}>
+        <Panel flat>
           <Text component="h3" variant="header5">
             Ship Configuration
           </Text>
@@ -159,7 +155,7 @@ const AppShell = () => {
           />
         </Panel>
 
-        <Panel surface="default" outline="200">
+        <Panel flat>
           <Text component="h3" variant="header5">
             Flight Systems
           </Text>
@@ -216,7 +212,7 @@ const AppShell = () => {
           />
         </Panel>
 
-        <Panel surface="default" outline="200">
+        <Panel flat>
           <Text component="h3" variant="header5">
             Navigation &amp; Waypoints
           </Text>
@@ -239,7 +235,7 @@ const AppShell = () => {
           />
         </Panel>
 
-        <Panel surface="default" outline="200">
+        <Panel flat>
           <Text component="h3" variant="header5">
             Bridge Log
           </Text>
@@ -253,7 +249,7 @@ const AppShell = () => {
             03:55 UTC — Orbital burn circularized at 420 km apogee without drift variance.
           </Text>
         </Panel>
-      </div>
+      </Grid>
     </Panel>
       </div>
     </div>
