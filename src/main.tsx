@@ -10,7 +10,7 @@ import './pages/lab/component-lab.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ThemeProvider theme="light" stylePreset="apollo-ceramic" target="document">
+    <ThemeProvider theme="light" stylePreset="gemini-orbital" target="document">
       <FlashProvider>
         <ToastProvider placement="bottom-end">
           <App/>

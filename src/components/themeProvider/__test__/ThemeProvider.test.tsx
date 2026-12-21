@@ -83,7 +83,7 @@ describe('ThemeProvider', () => {
     expect(themes).toEqual(['light', 'dark']);
   });
 
-  it('defaults to apollo-ceramic stylePreset and allows switching presets', () => {
+  it('defaults to gemini-orbital stylePreset and allows switching presets', () => {
     const PresetToggle = () => {
       const {stylePreset, setStylePreset} = useTheme();
       return (
@@ -97,8 +97,8 @@ describe('ThemeProvider', () => {
         <PresetToggle/>
       </ThemeProvider>
     );
-    expect(container.querySelector('[data-nb-style="apollo-ceramic"]')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', {name: 'apollo-ceramic'}));
+    expect(container.querySelector('[data-nb-style="gemini-orbital"]')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name: 'gemini-orbital'}));
     expect(container.querySelector('[data-nb-style="bauhaus-74"]')).toBeTruthy();
   });
 

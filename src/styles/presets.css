@@ -18,8 +18,6 @@
 /* ============================================================================
  * DEFAULT: APOLLO CERAMIC (Braun SK 4 & Apollo flight-deck ceramic polish)
  * ========================================================================== */
-:root,
-[data-nb-theme='light'],
 [data-nb-style='apollo-ceramic'],
 [data-nb-theme='light'][data-nb-style='apollo-ceramic'],
 [data-nb-style='apollo-ceramic'] [data-nb-theme='light'] {
@@ -113,8 +111,6 @@
   --nb-heading-tracking: -0.005em;
 }
 
-:root[data-nb-theme='dark'],
-[data-nb-theme='dark'],
 [data-nb-theme='dark'][data-nb-style='apollo-ceramic'],
 [data-nb-theme='dark'] [data-nb-style='apollo-ceramic'],
 [data-nb-style='apollo-ceramic'] [data-nb-theme='dark'] {
@@ -149,20 +145,14 @@
   --nb-input-label-text-color-placeholder: #8c93a1;
 }
 
-:root .nb-button,
 [data-nb-style='apollo-ceramic'] .nb-button {
   letter-spacing: 0.01em;
 }
 
-:root .nb-text--caption,
 [data-nb-style='apollo-ceramic'] .nb-text--caption,
-:root .nb-panel__badge,
 [data-nb-style='apollo-ceramic'] .nb-panel__badge,
-:root .nb-switch__state,
 [data-nb-style='apollo-ceramic'] .nb-switch__state,
-:root .nb-slider__readout,
 [data-nb-style='apollo-ceramic'] .nb-slider__readout,
-:root .nb-slider__stop,
 [data-nb-style='apollo-ceramic'] .nb-slider__stop {
   font-family: var(--nb-font-families-mono);
   font-variant-numeric: tabular-nums;
@@ -310,6 +300,8 @@
 /* ============================================================================
  * PRESET: GEMINI ORBITAL (Cool Titanium Aerospace + Apricot & Teal)
  * ========================================================================== */
+:root,
+[data-nb-theme='light'],
 [data-nb-style='gemini-orbital'],
 [data-nb-theme='light'][data-nb-style='gemini-orbital'],
 [data-nb-style='gemini-orbital'] [data-nb-theme='light'] {
@@ -401,6 +393,8 @@
   --nb-heading-tracking: -0.012em;
 }
 
+:root[data-nb-theme='dark'],
+[data-nb-theme='dark'],
 [data-nb-theme='dark'][data-nb-style='gemini-orbital'],
 [data-nb-theme='dark'] [data-nb-style='gemini-orbital'],
 [data-nb-style='gemini-orbital'] [data-nb-theme='dark'] {
@@ -434,13 +428,18 @@
   --nb-input-label-text-color-placeholder: #889fb5;
 }
 
+:root .nb-button,
 [data-nb-style='gemini-orbital'] .nb-button {
   letter-spacing: 0.015em;
 }
 
+:root .nb-text--body1,
 [data-nb-style='gemini-orbital'] .nb-text--body1,
+:root .nb-text--body2,
 [data-nb-style='gemini-orbital'] .nb-text--body2,
+:root .nb-text--body3,
 [data-nb-style='gemini-orbital'] .nb-text--body3,
+:root .nb-text--body4,
 [data-nb-style='gemini-orbital'] .nb-text--body4 {
   letter-spacing: -0.012em;
 }

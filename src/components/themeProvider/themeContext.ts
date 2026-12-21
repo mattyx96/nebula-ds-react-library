@@ -29,7 +29,7 @@ const defaultContext: ThemeContextValue = {
   theme: 'light',
   setTheme: () => {},
   themes,
-  stylePreset: 'apollo-ceramic',
+  stylePreset: 'gemini-orbital',
   setStylePreset: () => {},
   stylePresets,
   target: 'subtree',

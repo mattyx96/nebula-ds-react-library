@@ -38,7 +38,7 @@ const preview: Preview = {
     (Story, context) => {
       const current = (context.globals.theme as (typeof themes)[number]) || 'light';
       const preset =
-        (context.globals.stylePreset as (typeof stylePresets)[number]) || 'apollo-ceramic';
+        (context.globals.stylePreset as (typeof stylePresets)[number]) || 'gemini-orbital';
       return (
         <NebulaThemed value={current} preset={preset}>
           <Story />
@@ -65,9 +65,9 @@ const preview: Preview = {
         title: 'Style',
         icon: 'component',
         items: [
-          { value: 'apollo-ceramic', title: 'Apollo Ceramic (Default)' },
+          { value: 'gemini-orbital', title: 'Gemini Orbital (Default)' },
+          { value: 'apollo-ceramic', title: 'Apollo Ceramic' },
           { value: 'bauhaus-74', title: "Bauhaus '74" },
-          { value: 'gemini-orbital', title: 'Gemini Orbital' },
           { value: 'classic', title: 'Classic Nebula (v0.3)' },
         ],
         dynamicTitle: true,
@@ -76,7 +76,7 @@ const preview: Preview = {
   },
   initialGlobals: {
     theme: 'light',
-    stylePreset: 'apollo-ceramic',
+    stylePreset: 'gemini-orbital',
   },
   parameters: {
     controls: {
