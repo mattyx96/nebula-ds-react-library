@@ -1,0 +1,287 @@
+/* Nebula Design System — CSS Grid Layout System
+ * Flat BEM styles using Nebula spacing tokens (--nb-0…--nb-10),
+ * container-query breakpoints matching useBreakpoint (640 / 768 / 1024 / 1280),
+ * and progressive CSS Subgrid support.
+ */
+
+.nb-grid-container {
+  container-name: nb-grid;
+  container-type: inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.nb-grid-container--full-height {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  min-block-size: 100%;
+}
+
+.nb-grid {
+  --nb-grid-min-col: calc(var(--nb-10) * 5);
+  display: grid;
+  inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  grid-template-columns: repeat(var(--nb-grid-cols-base, 1), minmax(0, 1fr));
+}
+
+.nb-grid--full-height {
+  flex: 1 0 auto;
+  min-block-size: 100%;
+  align-content: stretch;
+}
+
+/* Fluid intrinsic track modes (no breakpoints needed) */
+.nb-grid--auto-fit {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--nb-grid-min-col)), 1fr));
+}
+
+.nb-grid--auto-fill {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--nb-grid-min-col)), 1fr));
+}
+
+/* Minimum column width presets derived strictly from --nb-10 (64px) */
+.nb-grid--min-s {
+  --nb-grid-min-col: calc(var(--nb-10) * 3.5);
+}
+
+.nb-grid--min-m {
+  --nb-grid-min-col: calc(var(--nb-10) * 5);
+}
+
+.nb-grid--min-l {
+  --nb-grid-min-col: calc(var(--nb-10) * 6.5);
+}
+
+/* Token-locked gap scale (--nb-0 through --nb-10) */
+.nb-grid--gap-0 { gap: var(--nb-0); }
+.nb-grid--gap-1 { gap: var(--nb-1); }
+.nb-grid--gap-2 { gap: var(--nb-2); }
+.nb-grid--gap-3 { gap: var(--nb-3); }
+.nb-grid--gap-4 { gap: var(--nb-4); }
+.nb-grid--gap-5 { gap: var(--nb-5); }
+.nb-grid--gap-6 { gap: var(--nb-6); }
+.nb-grid--gap-7 { gap: var(--nb-7); }
+.nb-grid--gap-8 { gap: var(--nb-8); }
+.nb-grid--gap-9 { gap: var(--nb-9); }
+.nb-grid--gap-10 { gap: var(--nb-10); }
+
+/* Mobile vertical breathing room: step row-gap up one token when stacking (< 768px).
+ * Placed before .nb-grid--row-gap-* so an explicit rowGap prop always wins. */
+@media (max-width: 767px) {
+  .nb-grid--gap-3 { row-gap: var(--nb-4); }
+  .nb-grid--gap-4 { row-gap: var(--nb-5); }
+  .nb-grid--gap-5 { row-gap: var(--nb-6); }
+  .nb-grid--gap-6 { row-gap: var(--nb-7); }
+}
+
+/* Optional row-gap overrides */
+.nb-grid--row-gap-0 { row-gap: var(--nb-0); }
+.nb-grid--row-gap-1 { row-gap: var(--nb-1); }
+.nb-grid--row-gap-2 { row-gap: var(--nb-2); }
+.nb-grid--row-gap-3 { row-gap: var(--nb-3); }
+.nb-grid--row-gap-4 { row-gap: var(--nb-4); }
+.nb-grid--row-gap-5 { row-gap: var(--nb-5); }
+.nb-grid--row-gap-6 { row-gap: var(--nb-6); }
+.nb-grid--row-gap-7 { row-gap: var(--nb-7); }
+.nb-grid--row-gap-8 { row-gap: var(--nb-8); }
+.nb-grid--row-gap-9 { row-gap: var(--nb-9); }
+.nb-grid--row-gap-10 { row-gap: var(--nb-10); }
+
+/* Optional column-gap overrides */
+.nb-grid--col-gap-0 { column-gap: var(--nb-0); }
+.nb-grid--col-gap-1 { column-gap: var(--nb-1); }
+.nb-grid--col-gap-2 { column-gap: var(--nb-2); }
+.nb-grid--col-gap-3 { column-gap: var(--nb-3); }
+.nb-grid--col-gap-4 { column-gap: var(--nb-4); }
+.nb-grid--col-gap-5 { column-gap: var(--nb-5); }
+.nb-grid--col-gap-6 { column-gap: var(--nb-6); }
+.nb-grid--col-gap-7 { column-gap: var(--nb-7); }
+.nb-grid--col-gap-8 { column-gap: var(--nb-8); }
+.nb-grid--col-gap-9 { column-gap: var(--nb-9); }
+.nb-grid--col-gap-10 { column-gap: var(--nb-10); }
+
+/* Optional token-locked inner padding */
+.nb-grid--pad-0 { padding: var(--nb-0); }
+.nb-grid--pad-1 { padding: var(--nb-1); }
+.nb-grid--pad-2 { padding: var(--nb-2); }
+.nb-grid--pad-3 { padding: var(--nb-3); }
+.nb-grid--pad-4 { padding: var(--nb-4); }
+.nb-grid--pad-5 { padding: var(--nb-5); }
+.nb-grid--pad-6 { padding: var(--nb-6); }
+.nb-grid--pad-7 { padding: var(--nb-7); }
+.nb-grid--pad-8 { padding: var(--nb-8); }
+.nb-grid--pad-9 { padding: var(--nb-9); }
+.nb-grid--pad-10 { padding: var(--nb-10); }
+
+/* Alignment */
+.nb-grid--align-start { align-items: start; }
+.nb-grid--align-center { align-items: center; }
+.nb-grid--align-end { align-items: end; }
+.nb-grid--align-stretch { align-items: stretch; }
+
+.nb-grid--justify-start { justify-items: start; }
+.nb-grid--justify-center { justify-items: center; }
+.nb-grid--justify-end { justify-items: end; }
+.nb-grid--justify-stretch { justify-items: stretch; }
+
+/* Grid items */
+.nb-grid__item {
+  min-inline-size: 0;
+  box-sizing: border-box;
+}
+
+.nb-grid__item--span-base {
+  grid-column-end: span var(--nb-grid-span-base);
+}
+
+.nb-grid__item--span-base-full {
+  grid-column: 1 / -1;
+}
+
+.nb-grid__item--row-span {
+  grid-row-end: span var(--nb-grid-row-span);
+}
+
+.nb-grid__item--col-start {
+  grid-column-start: var(--nb-grid-col-start);
+}
+
+.nb-grid__item--align-start { align-self: start; }
+.nb-grid__item--align-center { align-self: center; }
+.nb-grid__item--align-end { align-self: end; }
+.nb-grid__item--align-stretch { align-self: stretch; }
+
+.nb-grid__item--justify-start { justify-self: start; }
+.nb-grid__item--justify-center { justify-self: center; }
+.nb-grid__item--justify-end { justify-self: end; }
+.nb-grid__item--justify-stretch { justify-self: stretch; }
+
+/* Subgrid support with same-cascade fallback */
+.nb-grid__item--subgrid-rows {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-rows: subgrid;
+}
+
+.nb-grid__item--subgrid-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: subgrid;
+}
+
+.nb-grid__item--subgrid-both {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+}
+
+/* Container-query breakpoints (default responsive="container") */
+@container nb-grid (inline-size >= 640px) {
+  .nb-grid--cq.nb-grid--sm-cols {
+    grid-template-columns: repeat(var(--nb-grid-cols-sm), minmax(0, 1fr));
+  }
+  .nb-grid--cq .nb-grid__item--span-sm {
+    grid-column-start: auto;
+    grid-column-end: span var(--nb-grid-span-sm);
+  }
+  .nb-grid--cq .nb-grid__item--span-sm-full {
+    grid-column: 1 / -1;
+  }
+}
+
+@container nb-grid (inline-size >= 768px) {
+  .nb-grid--cq.nb-grid--md-cols {
+    grid-template-columns: repeat(var(--nb-grid-cols-md), minmax(0, 1fr));
+  }
+  .nb-grid--cq .nb-grid__item--span-md {
+    grid-column-start: auto;
+    grid-column-end: span var(--nb-grid-span-md);
+  }
+  .nb-grid--cq .nb-grid__item--span-md-full {
+    grid-column: 1 / -1;
+  }
+}
+
+@container nb-grid (inline-size >= 1024px) {
+  .nb-grid--cq.nb-grid--lg-cols {
+    grid-template-columns: repeat(var(--nb-grid-cols-lg), minmax(0, 1fr));
+  }
+  .nb-grid--cq .nb-grid__item--span-lg {
+    grid-column-start: auto;
+    grid-column-end: span var(--nb-grid-span-lg);
+  }
+  .nb-grid--cq .nb-grid__item--span-lg-full {
+    grid-column: 1 / -1;
+  }
+}
+
+@container nb-grid (inline-size >= 1280px) {
+  .nb-grid--cq.nb-grid--xl-cols {
+    grid-template-columns: repeat(var(--nb-grid-cols-xl), minmax(0, 1fr));
+  }
+  .nb-grid--cq .nb-grid__item--span-xl {
+    grid-column-start: auto;
+    grid-column-end: span var(--nb-grid-span-xl);
+  }
+  .nb-grid--cq .nb-grid__item--span-xl-full {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Viewport-query breakpoints (opt-in responsive="viewport") */
+@media (min-width: 640px) {
+  .nb-grid--vp.nb-grid--sm-cols {
+    grid-template-columns: repeat(var(--nb-grid-cols-sm), minmax(0, 1fr));
+  }
+  .nb-grid--vp .nb-grid__item--span-sm {
+    grid-column-start: auto;
+    grid-column-end: span var(--nb-grid-span-sm);
+  }
+  .nb-grid--vp .nb-grid__item--span-sm-full {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 768px) {
+  .nb-grid--vp.nb-grid--md-cols {
+    grid-template-columns: repeat(var(--nb-grid-cols-md), minmax(0, 1fr));
+  }
+  .nb-grid--vp .nb-grid__item--span-md {
+    grid-column-start: auto;
+    grid-column-end: span var(--nb-grid-span-md);
+  }
+  .nb-grid--vp .nb-grid__item--span-md-full {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nb-grid--vp.nb-grid--lg-cols {
+    grid-template-columns: repeat(var(--nb-grid-cols-lg), minmax(0, 1fr));
+  }
+  .nb-grid--vp .nb-grid__item--span-lg {
+    grid-column-start: auto;
+    grid-column-end: span var(--nb-grid-span-lg);
+  }
+  .nb-grid--vp .nb-grid__item--span-lg-full {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .nb-grid--vp.nb-grid--xl-cols {
+    grid-template-columns: repeat(var(--nb-grid-cols-xl), minmax(0, 1fr));
+  }
+  .nb-grid--vp .nb-grid__item--span-xl {
+    grid-column-start: auto;
+    grid-column-end: span var(--nb-grid-span-xl);
+  }
+  .nb-grid--vp .nb-grid__item--span-xl-full {
+    grid-column: 1 / -1;
+  }
+}
