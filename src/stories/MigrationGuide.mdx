@@ -33,7 +33,7 @@ Nebula 2.0 is a major visual and architectural upgrade. Updating `nebula-ds-reac
 | `renderFooter` | `footerActions` (+ `footerAlign`) | Bottom-right by default |
 | *(none)* | `bayOutset` / `cornerRadius` / `dockGap` | `bayOutset` (`0` flush default) steps docked bays outward; uniform compass corners |
 
-Pair bays with `<PanelActionGroup items={...} />` for automatic responsive three-dots overflow menus and compliant horizontal pill / half-pill button stacking. Plain `<Panel surface="default" outline="200">` cards without bays render as zero-overhead flat CSS hierarchy modules.
+Pair bays with `<PanelActionGroup items={...} />` for automatic responsive three-dots overflow menus and compliant horizontal pill / half-pill button stacking. `Panel` uses a `surface`-driven 3-tier hierarchy ladder (`surface="elevated"` for outer shells, omitted/`default` for inner modules, `surface="subtle"` or auto-stepped for recessed wells) that automatically sets outline, concentric `size`, title scale, and action button size. Sculpted hulls are on by default; pass `flat` (or `scooped={false}`) for a flat CSS card without changing surface hierarchy.
 
 ## 3. Breaking Simplifications: `Panel`, `Menu`, and `rounded`
 

@@ -44,9 +44,13 @@ and `disabled` state:
 />
 ```
 
-- `mode="auto"` (default) opens a positioned dropdown on desktop and a bottom
-  `Sheet` on mobile. Do not build a `useBreakpoint` wrapper around `Menu` and
-  `Sheet`. Override with `mode="dropdown"` or `mode="sheet"` only if forced.
+- **Mobile = bottom `Sheet` only (no floating dropdown menus)**: `mode="auto"`
+  (default) opens a positioned dropdown on desktop (`≥ 768px`) and a bottom
+  `Sheet` on mobile (`xs`/`sm`, `< 768px`). Do not build a `useBreakpoint`
+  wrapper around `Menu` and `Sheet`, and **never** pass `mode="menu"` or use
+  `MenuDropdown` directly for mobile UIs.
+- Controlled `<Dialog open={...} onOpenChange={...} />` without `trigger`,
+  `text`, `leftIcon`, or `rightIcon` automatically omits the trigger button.
 - `title` becomes the sheet header on mobile. `ariaLabel` names an icon-only
   trigger (`iconOnly` renders an `IconButton` trigger). `disabled` disables the
   trigger.

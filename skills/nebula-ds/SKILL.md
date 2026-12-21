@@ -50,14 +50,22 @@ the system intact while you compose them.
   content; components own their anatomy. Customize through public props
   (`variant`, `size`, `rounded`, `surface`, `outline`, `menu`, `className`),
   never by targeting `nb-*` classes in app CSS.
-- **Structure is composed, never drawn**: page/workspace/console → sculpted
-  `Panel` + `PanelActionGroup` (`FramePanel` and `FrameConnector` were
-  removed in 2.0), using default neutral `outline="500"` and
-  `titlePlacement="outside"` (reserve `accentBorder` sparingly for modals or
-  one hero/alert panel). Inside a page shell, use sculpted `Panel`s
-  (`surface="default"`, `outline="200"`) for titled/actioned sub-modules and flat
-  `Panel`s for passive field groups. Use `Horizon` (`mode="orbital"`) only in
-  full-width / full-bleed bands or hero backdrops.
+- **Structure uses the Panel Hierarchy Ladder (`surface` drives the whole tier)**:
+  page/workspace/console → `<Panel surface="elevated" ...>` + `PanelActionGroup`
+  (`FramePanel` and `FrameConnector` were removed in 2.0). Never manually wire
+  `outline`, `size`, `dockGap`, or title scales unless overriding:
+  - **Outer shell**: `<Panel surface="elevated">` → `--nb-paper-background-primary`, `outline="500"`, `size="L"` (`dockGap=12`, `100%` radius), `header4` title, `M` action buttons.
+  - **Inner module (default — no prop needed)**: `<Panel>` → `--nb-background-primary`, `outline="200"`, `size="M"` (`dockGap=8`, `72%` radius), `header5` title, `S` action buttons.
+  - **Recessed well / callout**: `<Panel surface="subtle">` (or omit `surface` inside a `default` panel to auto-step down) → `--nb-background-secondary-default`, `outline="200"`, `size="S"` (`dockGap=6`, `55%` radius), `header6` title, `S` action buttons.
+  - **Geometry is orthogonal**: `scooped` is `true` by default; pass `flat` (or `scooped={false}`) for a flat CSS rectangle without changing background, outline, size, or title scale. Reserve `accentBorder` sparingly for modals or one hero/alert panel.
+  - **Form Panels, Clickable Cards & Backdrop Horizon**:
+    - Form inside a panel → `<Panel as="form" onSubmit={...} footerActions={<PanelActionGroup items={[{ id: 'submit', type: 'submit', variant: 'filled', label: 'Save' }]} />}>`. Put submit buttons in `footerActions`, never inside the form body.
+    - Selectable/clickable card → `<Panel flat interactive onClick={...}>` so the entire card is clickable, not just a text `Button` inside it.
+    - App shell background → `<Horizon mode="orbital" backdrop />` (never hand-roll fixed wrapper divs).
+- **One `PanelActionGroup` per bay & bottom sheets only on mobile**:
+  - Always use `PanelActionGroup` (with `overflowItems` for always-tucked actions) in `headerActions` and `footerActions` — never hand-roll a `<Menu iconOnly>` inside a bay (that creates duplicate `⋯` buttons on mobile).
+  - Keep `footerActions` at the default `compactMax={1}` so mobile (`xs`) shows 1 primary action + `⋯` bottom-sheet overflow.
+  - **In mobile (`xs`/`sm`), never use floating dropdown `Menu`s** — always rely on bottom `Sheet` actions (`Menu` with default `mode="auto"` or `PanelActionGroup`).
 - **Provider order is fixed**: `ThemeProvider > FlashProvider > ToastProvider
   > content`. Whole-page apps must pass `target="document"` on `ThemeProvider`.
   `useFlash` throws outside its provider on purpose.

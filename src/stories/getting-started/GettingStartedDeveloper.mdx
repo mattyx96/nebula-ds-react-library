@@ -69,20 +69,24 @@ import {
 export function ConsoleView() {
   return (
     <Panel
+      surface="elevated"
       title="Ship Status"
       footerActions={
         <PanelActionGroup
+          compactMax={2}
           items={[
-            {id: 'reset', label: 'Reset'},
+            {id: 'reset', label: 'Reset', variant: 'outlined'},
             {id: 'save', label: 'Save', variant: 'filled', onClick: () => {}},
           ]}
         />
       }
     >
-      <Panel surface="default" outline="200">
-        <Text component="p" variant="body2">
-          All orbital systems nominal.
-        </Text>
+      <Panel title="Telemetry">
+        <Panel flat>
+          <Text component="p" variant="body3">
+            All orbital systems nominal.
+          </Text>
+        </Panel>
       </Panel>
     </Panel>
   );
