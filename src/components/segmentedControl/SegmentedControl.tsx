@@ -1,6 +1,7 @@
 import {useEffect, useId, useRef, useState, type KeyboardEvent} from 'react';
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import {Text} from '../typography/Typography.tsx';
+import {useSound} from '../themeProvider/themeContext.ts';
 import './SegmentedControl.css';
 
 export interface SegmentedOption {
@@ -47,6 +48,7 @@ export const SegmentedControl = (props: SegmentedControlProps) => {
 
   const fallbackInitial = defaultValue ?? options[0]?.value ?? '';
   const [internal, setInternal] = useState(fallbackInitial);
+  const {play} = useSound();
   const isControlled = value !== undefined;
   const activeValue = isControlled ? value : internal;
 
@@ -74,6 +76,7 @@ export const SegmentedControl = (props: SegmentedControlProps) => {
 
   const select = (next: string) => {
     if (disabled) return;
+    if (next !== activeValue) play('detent');
     if (!isControlled) setInternal(next);
     onValueChange?.(next);
   };

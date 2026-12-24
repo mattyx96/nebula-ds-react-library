@@ -24,6 +24,14 @@ from `'nebula-ds-react-library'` (these files import the repo barrel
   the App Shell base: 4/8 `Grid` directory + editor, `Menu` workspace actions,
   `alertdialog` `Dialog` delete confirmation, and `- - >` `footerActions`. Run
   `pnpm dev` → side menu → "Subspace Notes".
+- [Ops dashboard (Document scrolling)](ops-dashboard/) — **normal page-scrolling
+  workspace**: sticky top navbar with divider + mobile burger `Sheet`, scooped
+  `Panel`s for titled/action-bearing modules, primary-color discipline, opt-in
+  sound toggle, and icon tooltips. Run `pnpm dev` → side menu → "Ops Dashboard (Scroll)".
+- [Mission brief (Document scrolling)](mission-brief/) — **long-form content
+  page**: sticky top navbar with divider + mobile burger `Sheet`, orbital
+  `Horizon` backdrop, clean-room sci-fi / NASA-punk copy, and scooped `Panel`
+  sections. Run `pnpm dev` → side menu → "Mission Brief (Scroll)".
 
 Form-level compositions (login, sign-up, settings, confirm-delete, filter
 toolbar) live in [`src/recipes/__docs__/`](../src/recipes/__docs__/) and are

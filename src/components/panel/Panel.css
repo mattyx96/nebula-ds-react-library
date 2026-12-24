@@ -147,6 +147,36 @@
   min-height: 64px;
 }
 
+.nb-panel--scooped[data-nb-measured='false'] {
+  background-color: var(--nb-paper-background-primary);
+  border: var(--nb-border-0-5) solid var(--nb-background-accent-200);
+  border-radius: calc(var(--nb-scoop-base-r, 14) * 1px);
+}
+
+.nb-panel--scooped[data-nb-measured='false'].nb-panel--hull-surface-default {
+  background-color: var(--nb-background-primary);
+}
+
+.nb-panel--scooped[data-nb-measured='false'].nb-panel--hull-surface-subtle {
+  background-color: var(--nb-background-secondary-default);
+}
+
+.nb-panel--scooped[data-nb-measured='false'].nb-panel--hull-outline-500 {
+  border-width: var(--nb-border-1);
+  border-color: var(--nb-background-accent-500);
+}
+
+.nb-panel--scooped[data-nb-measured='false'].nb-panel--hull-outline-700 {
+  border-width: var(--nb-border-1);
+  border-color: var(--nb-background-contrast-primary-200);
+}
+
+.nb-panel--scooped[data-nb-measured='false'] > .nb-panel__tab,
+.nb-panel--scooped[data-nb-measured='false'] > .nb-panel__bay,
+.nb-panel--scooped[data-nb-measured='false'] > .nb-panel__side {
+  visibility: hidden;
+}
+
 .nb-panel__svg {
   position: absolute;
   inset: 0;

@@ -35,6 +35,9 @@ importers:
       '@zag-js/toast':
         specifier: 1.43.0
         version: 1.43.0
+      '@zag-js/tooltip':
+        specifier: 1.43.0
+        version: 1.43.0
       class-variance-authority:
         specifier: ^0.7.0
         version: 0.7.0
@@ -1490,6 +1493,9 @@ packages:
 
   '@zag-js/toast@1.43.0':
     resolution: {integrity: sha512-T2bChbXQXfYCk8Kw4NYqoybRBN1z3XL2HnpzRe1zRyNQ/Q9RfnUsU492P+sl8IlLB2nchNKgN2BCg/UacffSYQ==}
+
+  '@zag-js/tooltip@1.43.0':
+    resolution: {integrity: sha512-gZNsKXI4gVbQkuGUgVzz0hHbD0fU/aBxrDlD//zXtoAicmIBTic4dw+kRqpPKNNEetD9XuoKlbJ0xNbbNxgatw==}
 
   '@zag-js/types@1.43.0':
     resolution: {integrity: sha512-pheZyCiVjJaXBzbfoj/gMKXkZUo1D5JWd46QVYWonHJZIdUfDRDwBvDKcXGIHmpuq7fJrnGXbegAk0+D2aa4bw==}
@@ -4919,6 +4925,16 @@ snapshots:
       '@zag-js/core': 1.43.0
       '@zag-js/dismissable': 1.43.0
       '@zag-js/dom-query': 1.43.0
+      '@zag-js/types': 1.43.0
+      '@zag-js/utils': 1.43.0
+
+  '@zag-js/tooltip@1.43.0':
+    dependencies:
+      '@zag-js/anatomy': 1.43.0
+      '@zag-js/core': 1.43.0
+      '@zag-js/dom-query': 1.43.0
+      '@zag-js/focus-visible': 1.43.0
+      '@zag-js/popper': 1.43.0
       '@zag-js/types': 1.43.0
       '@zag-js/utils': 1.43.0
 

@@ -3,6 +3,7 @@ import * as radio from '@zag-js/radio-group';
 import {normalizeProps, useMachine} from '@zag-js/react';
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import {restoreNativeFocus} from '../../common/utils/restoreNativeFocus';
+import {useSound} from '../themeProvider/themeContext.ts';
 import type {
   RadioOrientation,
   RadioSize,
@@ -70,6 +71,8 @@ export const RadioGroup = (props: RadioGroupProps) => {
     labelClassName,
   } = props;
 
+  const {play} = useSound();
+
   const service = useMachine(radio.machine, {
     id: useId(),
     value,
@@ -80,7 +83,10 @@ export const RadioGroup = (props: RadioGroupProps) => {
     required,
     readOnly,
     orientation: orientation ?? 'vertical',
-    onValueChange: (details) => onValueChange?.(details.value),
+    onValueChange: (details) => {
+      play('detent');
+      onValueChange?.(details.value);
+    },
   });
 
   const api = radio.connect(service, normalizeProps);

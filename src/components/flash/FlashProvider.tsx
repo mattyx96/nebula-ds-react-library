@@ -49,7 +49,7 @@ type ActiveFlash = {
  */
 export const FlashProvider = (props: FlashProviderProps) => {
   const {children, className, target = 'auto'} = props;
-  const {target: themeTarget} = useTheme();
+  const {target: themeTarget, playSound} = useTheme();
   const [active, setActive] = useState<ActiveFlash | null>(null);
   const timers = useRef<Array<ReturnType<typeof setTimeout>>>([]);
 
@@ -77,6 +77,7 @@ export const FlashProvider = (props: FlashProviderProps) => {
   }, [activeColor, mirrorDocument]);
 
   const flash = useCallback((color: FlashColor, options?: FlashOptions) => {
+    playSound(color === 'error' ? 'error' : 'success');
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       typeof window.matchMedia === 'function' &&
@@ -112,7 +113,7 @@ export const FlashProvider = (props: FlashProviderProps) => {
     };
 
     tick();
-  }, []);
+  }, [playSound]);
 
   const tone = activeColor ? `nb-flash--${activeColor}` : undefined;
 

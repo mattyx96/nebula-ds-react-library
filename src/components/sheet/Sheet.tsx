@@ -126,7 +126,7 @@ export const Sheet = (props: SheetProps) => {
     ...rest
   } = props;
 
-  const {theme, stylePreset} = useTheme();
+  const {theme, stylePreset, playSound} = useTheme();
 
   // Defensive: keep `HTMLElement.prototype.focus` readable in Storybook (see Menu).
   restoreNativeFocus();
@@ -141,12 +141,16 @@ export const Sheet = (props: SheetProps) => {
     closeOnEscape: true,
     snapPoints: [1],
     swipeDirection: 'down',
-    onOpenChange: (details) => onOpenChange?.(details.open),
+    onOpenChange: (details) => {
+      playSound(details.open ? 'open' : 'close');
+      onOpenChange?.(details.open);
+    },
   });
 
   const api = drawer.connect(service, normalizeProps);
 
   const handleSelect = (value: string, onItemSelect?: (value: string) => void) => {
+    playSound('detent');
     onItemSelect?.(value);
     onSelect?.(value);
     if (closeOnSelect !== false) api.setOpen(false);

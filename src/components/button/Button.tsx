@@ -1,8 +1,10 @@
-import React, {type ComponentPropsWithRef} from 'react';
+import React, {type ComponentPropsWithRef, type ReactNode} from 'react';
 import {ChevronDownIcon} from '@heroicons/react/24/solid';
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import {Icon} from '../icon/Icon.tsx';
 import {Menu, type MenuProps} from '../menu/Menu.tsx';
+import {Tooltip, type TooltipPlacement} from '../tooltip/Tooltip.tsx';
+import {useSound} from '../themeProvider/themeContext.ts';
 import {buttonVariants} from '../../variants';
 import {ButtonVariants} from '../../variants/button';
 import './Button.css';
@@ -57,6 +59,13 @@ export interface ButtonWithTextProps extends ButtonPropsBase {
    */
   text?: string;
   /**
+   * Optional tooltip readout shown on hover or keyboard focus.
+   * Non-breaking: omit when the button label is already self-explanatory.
+   */
+  tooltip?: ReactNode;
+  /** Placement of the tooltip relative to the button (defaults to `'top'`). */
+  tooltipPlacement?: TooltipPlacement;
+  /**
    * Turns this button into a responsive `Menu` trigger (dropdown on desktop,
    * bottom `Sheet` on mobile) while keeping all Button variants, sizes, and
    * rounded corners.
@@ -83,14 +92,28 @@ export const Button = (props: ButtonProps) => {
     rightIcon,
     text,
     children,
+    tooltip,
+    tooltipPlacement = 'top',
     menu,
     className,
     size,
     variant,
     rounded,
     disabled,
+    onClick,
     ...rest
   } = props;
+
+  const {play} = useSound();
+
+  const wrapTooltip = (node: React.ReactElement) =>
+    tooltip ? (
+      <Tooltip content={tooltip} placement={tooltipPlacement}>
+        {node}
+      </Tooltip>
+    ) : (
+      node
+    );
 
   if (menu) {
     const {indicator, ...menuRest} = menu;
@@ -99,7 +122,7 @@ export const Button = (props: ButtonProps) => {
         ? undefined
         : indicator ?? <ChevronDownIcon width={16} height={16}/>;
 
-    return (
+    return wrapTooltip(
       <Menu
         {...menuRest}
         size={size ?? undefined}
@@ -116,7 +139,7 @@ export const Button = (props: ButtonProps) => {
     );
   }
 
-  return (
+  return wrapTooltip(
     <button
       className={clsxMerge(
         buttonVariants({
@@ -128,6 +151,12 @@ export const Button = (props: ButtonProps) => {
       )}
       type="button"
       disabled={disabled}
+      onClick={(event) => {
+        if (!disabled) {
+          play(variant === 'filled' ? 'clickPrimary' : 'click');
+        }
+        onClick?.(event);
+      }}
       {...rest}
     >
       {Boolean(leftIcon) && <Icon size={size}>{leftIcon}</Icon>}

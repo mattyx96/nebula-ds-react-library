@@ -1,0 +1,61 @@
+/* Nebula Tooltip — theme-matched clean-room telemetry readout. */
+
+.nb-tooltip__disabled-anchor {
+  display: inline-flex;
+}
+
+.nb-tooltip__positioner {
+  z-index: 9999 !important;
+  pointer-events: none;
+}
+
+.nb-tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: calc(var(--nb-10) * 4);
+  padding: var(--nb-2) var(--nb-4);
+  border-radius: var(--nb-border-radius-default);
+  background-color: var(--nb-paper-background-primary);
+  color: var(--nb-background-contrast-primary-500);
+  font-family: var(--nb-font-families-roboto-mono);
+  font-size: var(--nb-font-size-2);
+  line-height: var(--nb-line-heights-3);
+  box-shadow:
+    inset 0 0 0 var(--nb-border-0-5) var(--nb-background-accent-500),
+    0 4px 12px rgb(0 0 0 / 0.12);
+  pointer-events: none;
+}
+
+.nb-tooltip__content {
+  position: relative;
+  z-index: 1;
+}
+
+.nb-tooltip__arrow {
+  --arrow-size: var(--nb-3);
+  --arrow-background: var(--nb-paper-background-primary);
+}
+
+.nb-tooltip__arrow-tip {
+  background-color: var(--nb-paper-background-primary);
+  border-top: var(--nb-border-0-5) solid var(--nb-background-accent-500);
+  border-left: var(--nb-border-0-5) solid var(--nb-background-accent-500);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nb-tooltip[data-state='open'] {
+    animation: nb-tooltip-enter 120ms ease-out;
+  }
+}
+
+@keyframes nb-tooltip-enter {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

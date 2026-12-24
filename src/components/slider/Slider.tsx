@@ -2,6 +2,7 @@ import {useId, useState} from 'react';
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import {Button} from '../button/Button.tsx';
 import {Text} from '../typography/Typography.tsx';
+import {useSound} from '../themeProvider/themeContext.ts';
 import './Slider.css';
 
 export interface SliderProps {
@@ -50,6 +51,7 @@ export const Slider = (props: SliderProps) => {
   } = props;
 
   const [internal, setInternal] = useState(defaultValue);
+  const {play} = useSound();
   const isControlled = value !== undefined;
   const current = isControlled ? value : internal;
 
@@ -60,6 +62,7 @@ export const Slider = (props: SliderProps) => {
   const update = (next: number) => {
     if (disabled) return;
     const clamped = Math.max(min, Math.min(max, next));
+    if (clamped !== current) play('tick');
     if (!isControlled) setInternal(clamped);
     onValueChange?.(clamped);
   };

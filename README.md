@@ -1,10 +1,13 @@
 # nebula-ds-react-library
 
-React implementation of the **Nebula Design System** — a retro-futuristic,
-1970s space-age / Bauhaus / LCARS component library. Apollo Ceramic default
-(`Michroma` sci-fi display + `Instrument Sans` UI/body + `Fragment Mono`
-telemetry, plus `bauhaus-74`, `gemini-orbital`, and `classic` presets), one
-signature orange, unified flat + sculpted `Panel` hulls, everything token-driven.
+React implementation of the **Nebula Design System** — a **clean-room sci-fi /
+NASA-punk minimalist** component library inspired by modular aerospace hardware
+utility, matte ceramic surfaces, and flight-deck telemetry. Apollo Ceramic /
+Gemini Orbital typography (`Michroma` display + `Instrument Sans` UI/body +
+`Fragment Mono` telemetry, plus `bauhaus-74` and `classic` presets), single-
+point safety-orange contrast, unified flat + sculpted `Panel` hulls, Zag-backed
+`Tooltip`, opt-in hardware sound effects (`<ThemeProvider sound />`), and
+everything token-driven.
 
 - **Storybook:** https://nebula-ds-react-library.irongalaxy.space
 - **Design language (read this before styling anything):** [`docs/DESIGN_LANGUAGE.md`](docs/DESIGN_LANGUAGE.md)

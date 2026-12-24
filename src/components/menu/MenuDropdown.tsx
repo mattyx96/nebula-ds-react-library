@@ -4,6 +4,7 @@ import {normalizeProps, Portal, useMachine} from '@zag-js/react';
 import type {PositioningOptions} from '@zag-js/menu';
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import {restoreNativeFocus} from '../../common/utils/restoreNativeFocus';
+import {useSound} from '../themeProvider/themeContext.ts';
 import type {MenuItem} from '../../common/types';
 import {Icon} from '../icon/Icon.tsx';
 import {buttonVariants} from '../../variants';
@@ -182,6 +183,8 @@ export const MenuDropdown = (props: MenuDropdownProps) => {
   // after module load; normalize it before the machine's effects read it.
   restoreNativeFocus();
 
+  const {play} = useSound();
+
   const service = useMachine(menu.machine, {
     id: useId(),
     open,
@@ -192,8 +195,14 @@ export const MenuDropdown = (props: MenuDropdownProps) => {
     defaultHighlightedValue,
     'aria-label': ariaLabel,
     positioning: {placement: alignToPlacement(align ?? 'start'), ...positioning},
-    onOpenChange: (details) => onOpenChange?.(details.open),
-    onSelect: (details) => onSelect?.(details.value),
+    onOpenChange: (details) => {
+      play(details.open ? 'open' : 'close');
+      onOpenChange?.(details.open);
+    },
+    onSelect: (details) => {
+      play('detent');
+      onSelect?.(details.value);
+    },
   });
 
   const api = menu.connect(service, normalizeProps);

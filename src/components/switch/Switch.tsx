@@ -1,6 +1,7 @@
 import {useId, useState} from 'react';
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import {Text} from '../typography/Typography.tsx';
+import {useSound} from '../themeProvider/themeContext.ts';
 import './Switch.css';
 
 export interface SwitchProps {
@@ -43,6 +44,7 @@ export const Switch = (props: SwitchProps) => {
   } = props;
 
   const [internal, setInternal] = useState(defaultChecked);
+  const {play} = useSound();
   const isControlled = checked !== undefined;
   const isChecked = isControlled ? checked : internal;
 
@@ -53,6 +55,7 @@ export const Switch = (props: SwitchProps) => {
   const toggle = () => {
     if (disabled) return;
     const next = !isChecked;
+    play(next ? 'switchOn' : 'switchOff');
     if (!isControlled) setInternal(next);
     onCheckedChange?.(next);
   };

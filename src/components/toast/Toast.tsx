@@ -6,7 +6,9 @@ import {
 import * as toast from '@zag-js/toast';
 import {XMarkIcon} from '@heroicons/react/24/solid';
 import {
+  useEffect,
   useId,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -148,6 +150,8 @@ type ToastItemProps = {
 
 const ToastItem = (props: ToastItemProps) => {
   const {toast: item, parent, index, className} = props;
+  const {playSound} = useTheme();
+  const playedRef = useRef(false);
 
   const service = useMachine(toast.machine, {
     ...item,
@@ -158,6 +162,14 @@ const ToastItem = (props: ToastItemProps) => {
 
   const type = (api.type ?? 'info') as ToastType;
   const hasControls = Boolean(item.action) || api.closable;
+
+  useEffect(() => {
+    if (playedRef.current) return;
+    playedRef.current = true;
+    if (type === 'success' || type === 'error' || type === 'warning' || type === 'info') {
+      playSound(type);
+    }
+  }, [playSound, type]);
 
   return (
     <div
