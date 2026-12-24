@@ -6,8 +6,12 @@
 
 ## Identity
 
-Nebula is a retro-futuristic system: 1970s space-age optimism, Bauhaus geometry,
-and the structural language of Star Trek's LCARS interface.
+Nebula is a **clean-room sci-fi / NASA-punk minimalist** design system: modular
+aerospace hardware utility, diffuse high-key matte ceramic surfaces, tactile
+mechanical detents, single-point safety-orange contrast, and monospace
+flight-deck telemetry. Primary visual references include *Oblivion* (2013),
+*Moon* (2009), and clean-room aerospace interiors (see
+[`docs/assets/nasapunk-mood-board.jpg`](assets/nasapunk-mood-board.jpg)).
 
 - **Typography**: In the default **Apollo Ceramic** preset, three deliberate
   voices separate sci-fi presence from reading clarity: `Michroma` carries big
@@ -48,21 +52,39 @@ them is a review failure, not a style preference.
 5. **Borders/rings come from the scale.** `--nb-border-0…5` (0…8 px). Nebula
    draws outlines as `box-shadow` rings that grow on hover (2 px → 3 px) —
    reproduce that with the tokens, never with ad-hoc shadows.
-6. **One `filled` button per view or panel.** Everything else is `standard`
-   (default for groups), `outlined` (tertiary emphasis) or `text`
-   (inline/quiet). See Button roles below.
-7. **Never style `nb-*` classes from app CSS.** Components are customized
-   through their props (`size`, `variant`, `rounded`, `outline`, `className`).
-   `className` may add layout (flex, grid, margin) but must not override
-   component internals.
-8. **Don't hand-roll LCARS shapes.** A page shell or action-docked container
-   is a sculpted `Panel`, a nested card is a flat `Panel`, a decorative band is
-   `Horizon`. Compose them; never draw the geometry yourself.
-9. **Icons** come from `@heroicons/react` (peer dependency) and are passed
-   through `leftIcon` / `rightIcon` (Button), `icon` (IconButton/Menu items)
-   or the `Icon` sizing wrapper. 16 px inside menus and selects, the
-   component's own size elsewhere.
-10. **Feedback uses both channels**: `flash('error'|'success')` for the
+6. **One `filled` button per view or panel — primary color is action-only.**
+   The primary safety-orange accent (`--nb-primary-*`, `filled`, `accentBorder`)
+   is reserved strictly for drawing attention to important interactions and
+   primary actions. **Never** use primary color as a decorative or side visual
+   element (flank icon buttons, ambient borders, or passive highlights).
+   Everything else is `standard` (default for groups), `outlined` (tertiary
+   emphasis), or `text` (inline/quiet). See Button roles below.
+7. **Sparse flank actions.** `leftSideActions` and `rightSideActions` on
+   `Panel` are only for views that genuinely need persistent side-rail tools.
+   Do not populate flanks by default on every panel.
+8. **Prefer sculpted hulls for titled or action-bearing panels.** Use
+   `scooped={true}` (the default) whenever a `Panel` has a `title`,
+   `headerActions`, or `footerActions`. Reserve flat panels
+   (`scooped={false}` / `flat`) for passive, content-only nested cards and
+   wells.
+9. **Tooltips & hardware audio.** Provide concise tooltips on icon-only controls
+   (`IconButton` accepts `tooltip` and auto-falls back to `aria-label`;
+   `Button` accepts optional `tooltip`). Sci-fi hardware sound effects are
+   enabled by default with the `'orbital'` theme (`soundThemes`: `orbital`,
+   `nasapunk`, `lcars`, `terminal`) and can be muted via `<ThemeProvider sound={false} />`
+   or toggled at runtime with `useSound()`.
+10. **Never style `nb-*` classes from app CSS.** Components are customized
+    through their props (`size`, `variant`, `rounded`, `outline`, `className`).
+    `className` may add layout (flex, grid, margin) but must not override
+    component internals.
+11. **Don't hand-roll sculpted hull shapes.** A page shell or action-docked
+    container is a sculpted `Panel`, a nested passive card is a flat `Panel`, a
+    decorative band is `Horizon`. Compose them; never draw the geometry yourself.
+12. **Icons** come from `@heroicons/react` (peer dependency) and are passed
+    through `leftIcon` / `rightIcon` (Button), `icon` (IconButton/Menu items)
+    or the `Icon` sizing wrapper. 16 px inside menus and selects, the
+    component's own size elsewhere.
+13. **Feedback uses both channels**: `flash('error'|'success')` for the
     whole-UI blink **and** `toast.error/success({...})` for the message, on
     any submit that can fail or succeed.
 

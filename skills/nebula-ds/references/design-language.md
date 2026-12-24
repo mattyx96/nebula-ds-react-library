@@ -56,13 +56,23 @@ and header sizes use fluid `clamp()` scaling automatically.
 ## What "on-system" means in review
 
 - zero literal colors / fonts / sizes in the diff;
-- one `filled` primary per view/panel (`Select` in forms uses `variant="standard"`);
+- one `filled` primary per view/panel — **never** use primary safety orange as
+  a decorative or side visual element (`Select` in forms uses `variant="standard"`);
 - horizontal button stacks form `< - - >` or `- - >` / `< - -`, never inward caps;
-- outer pages/consoles use sculpted `Panel` + `PanelActionGroup`, nested cards
-  stay flat `Panel` (`surface="default"`, `outline="200"`) — never nest
-  sculpted hulls and never hand-roll LCARS shapes;
+- prefer sculpted `Panel` hulls (`scooped={true}`) whenever a panel has a
+  `title`, `headerActions`, or `footerActions`; use flat `Panel` only for
+  passive content-only nested cards;
+- use `leftSideActions` / `rightSideActions` sparingly — only when a view
+  genuinely needs persistent flank tools;
+- provide `tooltip` on `IconButton` (falls back to `aria-label` automatically)
+  and optional `tooltip` on `Button` for clarifying actions;
+- sci-fi hardware sound effects are enabled by default with the `'orbital'`
+  theme (mute via `<ThemeProvider sound={false} />`, or switch themes/volume
+  via `useSound()`);
 - multi-column layouts use `Grid` + `GridItem` (token-locked `gap={0..10}`,
   `minColumn="S" | "M" | "L"`, container-query breakpoints) instead of ad-hoc
   `display: grid` CSS;
 - dialogs put action buttons in `footerActions` (not inside body `children`);
-- feedback = `flash()` + `toast.*()` together.
+- feedback = `flash()` + `toast.*()` together;
+- communicate the aesthetic as **clean-room sci-fi / NASA-punk minimalism**
+  (modular aerospace hulls, matte ceramics, tactile detents, monospace telemetry).

@@ -99,7 +99,7 @@ export const Dialog = (props: DialogProps) => {
     ...rest
   } = props;
 
-  const {theme, stylePreset} = useTheme();
+  const {theme, stylePreset, playSound} = useTheme();
 
   const service = useMachine(dialog.machine, {
     id: useId(),
@@ -109,7 +109,10 @@ export const Dialog = (props: DialogProps) => {
     closeOnEscape,
     closeOnInteractOutside,
     role,
-    onOpenChange: (details) => onOpenChange?.(details.open),
+    onOpenChange: (details) => {
+      playSound(details.open ? 'open' : 'close');
+      onOpenChange?.(details.open);
+    },
   });
 
   const api = dialog.connect(service, normalizeProps);

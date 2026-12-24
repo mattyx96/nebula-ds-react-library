@@ -114,22 +114,30 @@ export function buildUnifiedPanelHull(opts: {
   const drawBRBay = hasFtr && footerAlign === 'right' && cFtrW > 20 && cFtrH > 20;
   const drawBLBay = hasFtr && footerAlign === 'left' && cFtrW > 20 && cFtrH > 20;
 
-  const leftTopMin = bodyTop + (drawTLBay ? cTLH + rTL + 16 : baseR + 12);
-  const leftBotMax = B - (drawBLBay ? cFtrH + rFtr + 16 : baseR + 14);
+  const minSideGap = 4;
+
   const cLSW = hasLeftSide ? clamp(leftSideW, 0, Math.max(0, innerW * 0.28)) : 0;
+  const maxLeftR = hasLeftSide ? Math.min(baseR, cLSW * 0.4) : 0;
+  const leftEdgeTopEnd = bodyTop + (drawTLBay ? cTLH + rTL : baseR);
+  const leftEdgeBotStart = B - (drawBLBay ? cFtrH + rFtr : baseR);
+  const leftTopMin = leftEdgeTopEnd + maxLeftR + minSideGap;
+  const leftBotMax = leftEdgeBotStart - maxLeftR - minSideGap;
   const cLSTop = hasLeftSide ? Math.max(leftTopMin, leftSideY) : 0;
   const cLSBot = hasLeftSide ? Math.min(leftBotMax, cLSTop + leftSideH) : 0;
   const effLSH = cLSBot - cLSTop;
-  const rLS = hasLeftSide ? Math.min(baseR, cLSW * 0.4, effLSH * 0.25) : 0;
+  const rLS = hasLeftSide ? Math.min(maxLeftR, effLSH * 0.25) : 0;
   const drawLeftSide = hasLeftSide && cLSW > 20 && effLSH > rLS * 2 + 12;
 
-  const rightTopMin = bodyTop + (drawTRBay ? cTRH + rTR + 16 : baseR + 12);
-  const rightBotMax = B - (drawBRBay ? cFtrH + rFtr + 16 : baseR + 14);
   const cRSW = hasRightSide ? clamp(rightSideW, 0, Math.max(0, innerW * 0.28)) : 0;
+  const maxRightR = hasRightSide ? Math.min(baseR, cRSW * 0.4) : 0;
+  const rightEdgeTopEnd = bodyTop + (drawTRBay ? cTRH + rTR : baseR);
+  const rightEdgeBotStart = B - (drawBRBay ? cFtrH + rFtr : baseR);
+  const rightTopMin = rightEdgeTopEnd + maxRightR + minSideGap;
+  const rightBotMax = rightEdgeBotStart - maxRightR - minSideGap;
   const cRSTop = hasRightSide ? Math.max(rightTopMin, rightSideY) : 0;
   const cRSBot = hasRightSide ? Math.min(rightBotMax, cRSTop + rightSideH) : 0;
   const effRSH = cRSBot - cRSTop;
-  const rRS = hasRightSide ? Math.min(baseR, cRSW * 0.4, effRSH * 0.25) : 0;
+  const rRS = hasRightSide ? Math.min(maxRightR, effRSH * 0.25) : 0;
   const drawRightSide = hasRightSide && cRSW > 20 && effRSH > rRS * 2 + 12;
 
   const d: string[] = [];

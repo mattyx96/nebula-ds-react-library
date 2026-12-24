@@ -4,6 +4,7 @@ import {normalizeProps, useMachine} from '@zag-js/react';
 import {CheckIcon, MinusIcon} from '@heroicons/react/24/solid';
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import {restoreNativeFocus} from '../../common/utils/restoreNativeFocus';
+import {useSound} from '../themeProvider/themeContext.ts';
 import type {CheckboxSize} from '../../variants/checkbox';
 import {checkboxVariants} from '../../variants/checkbox';
 import './Checkbox.css';
@@ -56,6 +57,8 @@ export const Checkbox = (props: CheckboxProps) => {
     labelClassName,
   } = props;
 
+  const {play} = useSound();
+
   const service = useMachine(checkbox.machine, {
     id: useId(),
     checked,
@@ -66,7 +69,10 @@ export const Checkbox = (props: CheckboxProps) => {
     invalid,
     required,
     readOnly,
-    onCheckedChange: (details) => onCheckedChange?.(details.checked),
+    onCheckedChange: (details) => {
+      play(details.checked ? 'switchOn' : 'switchOff');
+      onCheckedChange?.(details.checked);
+    },
   });
 
   const api = checkbox.connect(service, normalizeProps);

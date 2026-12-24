@@ -1,6 +1,7 @@
 import {fireEvent, render, screen, waitFor} from '@testing-library/react';
 import {describe, expect, it, vi} from 'vitest';
 import {Panel, PanelActionGroup} from '../Panel.tsx';
+import {buildUnifiedPanelHull} from '../panelHull.ts';
 import {panelOutlineVariants, panelSurfaceVariants} from '../../../variants/panel';
 
 describe('Panel', () => {
@@ -464,6 +465,43 @@ describe('Panel', () => {
     } finally {
       rectSpy.mockRestore();
       globalThis.ResizeObserver = OriginalResizeObserver;
+    }
+  });
+
+  it('never overlaps top-left title cove and left side bay arcs across radius 0..24', () => {
+    for (let radius = 0; radius <= 24; radius += 1) {
+      const path = buildUnifiedPanelHull({
+        width: 800,
+        height: 500,
+        strokeWidth: 2,
+        radius,
+        titlePlacement: 'outside',
+        sameRowHeader: true,
+        hasTitle: true,
+        tabW: 180,
+        tabH: 52,
+        hdrW: 160,
+        hdrH: 52,
+        leftSideW: 64,
+        leftSideH: 120,
+        leftSideY: 60,
+        rightSideW: 64,
+        rightSideH: 120,
+        rightSideY: 60,
+        ftrW: 180,
+        ftrH: 52,
+        footerAlign: 'right',
+      });
+
+      const moveMatch = path.match(/^M\s+[\d.-]+\s+([\d.-]+)/);
+      const lastArcMatch = [
+        ...path.matchAll(/A\s+[\d.-]+\s+[\d.-]+\s+0\s+0\s+[01]\s+[\d.-]+\s+([\d.-]+)/g),
+      ].pop();
+      expect(moveMatch).toBeTruthy();
+      expect(lastArcMatch).toBeTruthy();
+      const topLeftArcEndY = Number(moveMatch![1]);
+      const leftSideArcStartY = Number(lastArcMatch![1]);
+      expect(leftSideArcStartY).toBeGreaterThanOrEqual(topLeftArcEndY + 4);
     }
   });
 });

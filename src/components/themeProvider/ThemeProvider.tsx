@@ -8,6 +8,14 @@ import {
 } from 'react';
 import {clsxMerge} from '../../common/utils/classNameUtils';
 import {
+  clampVolume,
+  normalizeSoundConfig,
+  playSoundCue,
+  type SoundConfig,
+  type SoundCue,
+  type SoundTheme,
+} from '../../common/sound/soundEngine';
+import {
   ThemeContext,
   stylePresets,
   themes,
@@ -36,6 +44,11 @@ export type ThemeProviderProps = {
    *   document, portalled overlays included — the mode for whole-page apps.
    */
   target?: ThemeProviderTarget;
+  /**
+   * Sci-fi hardware sound effects (enabled by default with the `'orbital'` theme).
+   * Pass `false` to mute, or `{ enabled: true, theme: 'nasapunk' | 'lcars' | 'orbital' | 'terminal', volume: 0.35 }`.
+   */
+  sound?: boolean | SoundConfig;
   className?: string;
   children?: ReactNode;
 };
@@ -45,11 +58,16 @@ export const ThemeProvider = (props: ThemeProviderProps) => {
     theme = 'light',
     stylePreset = 'gemini-orbital',
     target = 'subtree',
+    sound,
     className,
     children,
   } = props;
+  const initialSound = normalizeSoundConfig(sound);
   const [current, setCurrent] = useState<Theme>(theme);
   const [currentStyle, setCurrentStyle] = useState<StylePreset>(stylePreset);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(initialSound.enabled);
+  const [soundVolume, setSoundVolumeState] = useState<number>(initialSound.volume);
+  const [soundTheme, setSoundTheme] = useState<SoundTheme>(initialSound.theme);
 
   useEffect(() => {
     setCurrent(theme);
@@ -58,6 +76,13 @@ export const ThemeProvider = (props: ThemeProviderProps) => {
   useEffect(() => {
     setCurrentStyle(stylePreset);
   }, [stylePreset]);
+
+  useEffect(() => {
+    const next = normalizeSoundConfig(sound);
+    setSoundEnabled(next.enabled);
+    setSoundVolumeState(next.volume);
+    setSoundTheme(next.theme);
+  }, [sound]);
 
   useLayoutEffect(() => {
     if (target !== 'document') return;
@@ -78,6 +103,18 @@ export const ThemeProvider = (props: ThemeProviderProps) => {
     setCurrentStyle(next);
   }, []);
 
+  const setSoundVolume = useCallback((volume: number) => {
+    setSoundVolumeState(clampVolume(volume));
+  }, []);
+
+  const playSound = useCallback(
+    (cue: SoundCue) => {
+      if (!soundEnabled) return;
+      playSoundCue(cue, soundVolume, soundTheme);
+    },
+    [soundEnabled, soundVolume, soundTheme]
+  );
+
   const value = useMemo(
     () => ({
       theme: current,
@@ -87,8 +124,26 @@ export const ThemeProvider = (props: ThemeProviderProps) => {
       setStylePreset,
       stylePresets,
       target,
+      soundEnabled,
+      setSoundEnabled,
+      soundVolume,
+      setSoundVolume,
+      soundTheme,
+      setSoundTheme,
+      playSound,
     }),
-    [current, setTheme, currentStyle, setStylePreset, target]
+    [
+      current,
+      setTheme,
+      currentStyle,
+      setStylePreset,
+      target,
+      soundEnabled,
+      soundVolume,
+      setSoundVolume,
+      soundTheme,
+      playSound,
+    ]
   );
 
   if (target === 'document') {

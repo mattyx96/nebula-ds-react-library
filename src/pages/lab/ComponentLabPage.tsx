@@ -33,8 +33,10 @@ import {RadioGroup} from '../../components/radioGroup/RadioGroup.tsx';
 import {SegmentedControl} from '../../components/segmentedControl/SegmentedControl.tsx';
 import {Slider} from '../../components/slider/Slider.tsx';
 import {Switch} from '../../components/switch/Switch.tsx';
+import {Tooltip} from '../../components/tooltip/Tooltip.tsx';
 import {Text} from '../../components/typography/Typography.tsx';
 import {useFlash} from '../../components/flash/flashContext.ts';
+import {useSound} from '../../components/themeProvider/themeContext.ts';
 import {useToast} from '../../components/toast/toastContext.ts';
 import {LcarsToastShowcase, ScoopedDialogShowcase} from './ScoopedOverlays.tsx';
 
@@ -67,6 +69,7 @@ const LEFT_DECKS = [
 
 export const ComponentLabPage = () => {
   const {flash} = useFlash();
+  const sound = useSound();
   const toast = useToast();
 
   const [narrowPreview, setNarrowPreview] = useState(false);
@@ -1045,11 +1048,113 @@ export const ComponentLabPage = () => {
                 HORIZON // MODE: {horizonMode.toUpperCase()}
               </Text>
               <Text component="span" variant="body4">
-                1970s orbital bands rendered purely with active Nebula tokens
+                Clean-room orbital bands rendered purely with active Nebula tokens
               </Text>
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="nb-lab-section">
+        <Panel
+          surface="elevated"
+          title="Tooltips & Tactile Audio"
+          footerActions={
+            <PanelActionGroup
+              items={[
+                {
+                  id: 'toggle-audio',
+                  label: sound.enabled ? 'Audio: On' : 'Audio: Off',
+                  variant: sound.enabled ? 'filled' : 'standard',
+                  onClick: () => sound.setEnabled(!sound.enabled),
+                },
+              ]}
+            />
+          }
+        >
+          <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--nb-5)'}}>
+            <Text component="p" variant="body3">
+              Hover or focus any button below to inspect its clean-room `Tooltip`.
+              Toggle opt-in hardware audio to audition tactile cues across every
+              Button, Switch, SegmentedControl, Slider, and overlay in the Lab.
+            </Text>
+
+            <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--nb-4)'}}>
+              <Button
+                variant="filled"
+                rounded="L"
+                tooltip="Primary interaction — safety orange reserved for key actions"
+                text="Primary Action"
+              />
+              <Button
+                variant="standard"
+                tooltip="Secondary clean-room detent cue"
+                text="Secondary"
+              />
+              <Button
+                variant="standard"
+                disabled
+                tooltip="Disabled triggers remain hoverable for guidance"
+                text="Disabled"
+              />
+              <IconButton
+                variant="standard"
+                icon={<Cog6ToothIcon aria-hidden="true" />}
+                tooltip="Explicit tooltip prop"
+              />
+              <IconButton
+                variant="outlined"
+                rounded="R"
+                icon={<BellIcon aria-hidden="true" />}
+                aria-label="Fallback tooltip from aria-label"
+              />
+              <Tooltip content="Standalone Tooltip wrapping any element" placement="top">
+                <Text component="span" variant="caption">
+                  [HOVER_TARGET]
+                </Text>
+              </Tooltip>
+            </div>
+
+            <SegmentedControl
+              label="Sound Theme"
+              options={[
+                {value: 'nasapunk', label: 'NASA-Punk'},
+                {value: 'lcars', label: 'LCARS'},
+                {value: 'orbital', label: 'Orbital'},
+                {value: 'terminal', label: 'Terminal'},
+              ]}
+              value={sound.theme}
+              onValueChange={(next) => {
+                sound.setTheme(next as typeof sound.theme);
+                sound.playImmediate('clickPrimary', sound.volume, next as typeof sound.theme);
+              }}
+            />
+
+            <Slider
+              label="Hardware Audio Gain"
+              value={Math.round(sound.volume * 100)}
+              min={0}
+              max={100}
+              stops={[0, 25, 50, 75, 100]}
+              onValueChange={(pct) => sound.setVolume(pct / 100)}
+            />
+
+            <div style={{display: 'flex', flexWrap: 'wrap', gap: 'var(--nb-3)'}}>
+              {(
+                ['click', 'clickPrimary', 'switchOn', 'switchOff', 'open', 'success', 'warning', 'error'] as const
+              ).map((cue) => (
+                <Button
+                  key={cue}
+                  variant="standard"
+                  size="S"
+                  text={cue}
+                  tooltip={`Preview "${cue}" cue`}
+                  onClick={() => sound.playImmediate(cue, sound.volume, sound.theme)}
+                />
+              ))}
+            </div>
+          </div>
+        </Panel>
       </section>
     </div>
   );

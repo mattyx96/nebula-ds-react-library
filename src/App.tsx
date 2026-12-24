@@ -29,6 +29,8 @@ import {AppShellPage} from './pages/AppShellPage.tsx';
 import {TodoAppPage} from './pages/TodoAppPage.tsx';
 import {ExpenseTrackerPage} from './pages/ExpenseTrackerPage.tsx';
 import {NotesAppPage} from './pages/NotesAppPage.tsx';
+import {OpsDashboardPage} from './pages/OpsDashboardPage.tsx';
+import {MissionBriefPage} from './pages/MissionBriefPage.tsx';
 import {EvolutionBlogPage} from './pages/EvolutionBlogPage.tsx';
 import {Text} from './components/typography/Typography.tsx';
 import {useTheme, type StylePreset} from './components/themeProvider/themeContext.ts';
@@ -53,6 +55,8 @@ export type DevPageId =
   | 'todoApp'
   | 'expenseTracker'
   | 'notesApp'
+  | 'opsDashboard'
+  | 'missionBrief'
   | 'tokens'
   | 'typography'
   | 'buttons'
@@ -70,6 +74,8 @@ const APP_EXAMPLE_PAGES: Array<{id: DevPageId; label: string}> = [
   {id: 'todoApp', label: 'Mission Tasks (Todo)'},
   {id: 'expenseTracker', label: 'Crew Budget'},
   {id: 'notesApp', label: 'Subspace Notes'},
+  {id: 'opsDashboard', label: 'Ops Dashboard (Scroll)'},
+  {id: 'missionBrief', label: 'Mission Brief (Scroll)'},
 ];
 
 const SHOWCASE_PAGES: Array<{id: DevPageId; label: string}> = [
@@ -367,6 +373,8 @@ export default function App() {
         {page === 'todoApp' && <TodoAppPage/>}
         {page === 'expenseTracker' && <ExpenseTrackerPage/>}
         {page === 'notesApp' && <NotesAppPage/>}
+        {page === 'opsDashboard' && <OpsDashboardPage/>}
+        {page === 'missionBrief' && <MissionBriefPage/>}
         {page === 'buttons' && <Buttons/>}
         {page === 'panels' && <Panels/>}
         {page === 'grid' && <GridPage/>}

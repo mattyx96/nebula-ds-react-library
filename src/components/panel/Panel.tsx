@@ -7,12 +7,9 @@ import {
   type KeyboardEvent,
   type ReactNode,
   useContext,
-  useEffect,
   useLayoutEffect,
   useRef,
   useState,
-  type Dispatch,
-  type SetStateAction,
 } from 'react';
 import {type VariantProps} from 'class-variance-authority';
 import {EllipsisHorizontalIcon, EllipsisVerticalIcon} from '@heroicons/react/24/solid';
@@ -399,15 +396,6 @@ const measureElement = (el: HTMLElement): BoxSize => {
   return {width: Math.round(rect.width), height: Math.round(rect.height)};
 };
 
-const setBoxSizeIfChanged = (
-  setter: Dispatch<SetStateAction<BoxSize>>,
-  next: BoxSize
-) => {
-  setter((prev) =>
-    prev.width === next.width && prev.height === next.height ? prev : next
-  );
-};
-
 const observeBorderBox = (ro: ResizeObserver, el: HTMLElement) => {
   try {
     ro.observe(el, {box: 'border-box'});
@@ -521,31 +509,38 @@ const SculptedPanel = (props: PanelProps) => {
   const rightSideRef = useRef<HTMLDivElement>(null);
   const ftrRef = useRef<HTMLDivElement>(null);
 
-  const [rootSize, setRootSize] = useState<BoxSize>({width: 0, height: 0});
-  const [tabSize, setTabSize] = useState<BoxSize>({width: 0, height: 0});
-  const [hdrSize, setHdrSize] = useState<BoxSize>({width: 0, height: 0});
-  const [leftSideSize, setLeftSideSize] = useState<BoxSize>({width: 0, height: 0});
-  const [rightSideSize, setRightSideSize] = useState<BoxSize>({width: 0, height: 0});
-  const [ftrSize, setFtrSize] = useState<BoxSize>({width: 0, height: 0});
-  const [radius, setRadius] = useState<number>(DEFAULT_PANEL_SCOOP_RADIUS);
+  const [metrics, setMetrics] = useState<{
+    root: BoxSize;
+    tab: BoxSize;
+    hdr: BoxSize;
+    leftSide: BoxSize;
+    rightSide: BoxSize;
+    ftr: BoxSize;
+    radius: number;
+    measured: boolean;
+  }>({
+    root: {width: 0, height: 0},
+    tab: {width: 0, height: 0},
+    hdr: {width: 0, height: 0},
+    leftSide: {width: 0, height: 0},
+    rightSide: {width: 0, height: 0},
+    ftr: {width: 0, height: 0},
+    radius: DEFAULT_PANEL_SCOOP_RADIUS,
+    measured: false,
+  });
 
-  useEffect(() => {
-    const syncRadius = () => setRadius(readPanelScoopRadius(rootRef.current));
-    syncRadius();
-    window.addEventListener('nb-custom-theme-change', syncRadius);
-    if (typeof MutationObserver === 'undefined') {
-      return () => window.removeEventListener('nb-custom-theme-change', syncRadius);
-    }
-    const mo = new MutationObserver(syncRadius);
-    mo.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-nb-style', 'data-nb-theme'],
-    });
-    return () => {
-      window.removeEventListener('nb-custom-theme-change', syncRadius);
-      mo.disconnect();
-    };
-  }, []);
+  const {
+    root: rootSize,
+    tab: tabSize,
+    hdr: hdrSize,
+    leftSide: leftSideSize,
+    rightSide: rightSideSize,
+    ftr: ftrSize,
+    radius,
+    measured,
+  } = metrics;
+
+  const sameBox = (a: BoxSize, b: BoxSize) => a.width === b.width && a.height === b.height;
 
   const outset = Math.max(0, bayOutset);
   const isCompact = rootSize.width > 0 && rootSize.width < 640;
@@ -561,44 +556,93 @@ const SculptedPanel = (props: PanelProps) => {
   const hasTitle = Boolean(resolvedTitle);
   const hasHdr = showHeaderBay;
 
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el) return;
-    const update = () => setBoxSizeIfChanged(setRootSize, measureElement(el));
-    update();
-    if (typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(update);
-    observeBorderBox(ro, el);
-    return () => ro.disconnect();
-  }, []);
+  useLayoutEffect(() => {
+    const readAll = () => {
+      const nextRoot = rootRef.current ? measureElement(rootRef.current) : {width: 0, height: 0};
+      const nextTab = tabRef.current ? measureElement(tabRef.current) : {width: 0, height: 0};
+      const nextHdr = hdrRef.current ? measureElement(hdrRef.current) : {width: 0, height: 0};
+      const nextLeft = leftSideRef.current ? measureElement(leftSideRef.current) : {width: 0, height: 0};
+      const nextRight = rightSideRef.current ? measureElement(rightSideRef.current) : {width: 0, height: 0};
+      const nextFtr = ftrRef.current ? measureElement(ftrRef.current) : {width: 0, height: 0};
+      const nextRadius = readPanelScoopRadius(rootRef.current);
 
-  useEffect(() => {
-    const observers: ResizeObserver[] = [];
-
-    const watch = (
-      el: HTMLElement | null,
-      setter: Dispatch<SetStateAction<BoxSize>>
-    ) => {
-      if (!el) {
-        setBoxSizeIfChanged(setter, {width: 0, height: 0});
-        return;
-      }
-      const update = () => setBoxSizeIfChanged(setter, measureElement(el));
-      update();
-      if (typeof ResizeObserver !== 'undefined') {
-        const ro = new ResizeObserver(update);
-        observeBorderBox(ro, el);
-        observers.push(ro);
-      }
+      setMetrics((prev) => {
+        if (
+          prev.measured &&
+          prev.radius === nextRadius &&
+          sameBox(prev.root, nextRoot) &&
+          sameBox(prev.tab, nextTab) &&
+          sameBox(prev.hdr, nextHdr) &&
+          sameBox(prev.leftSide, nextLeft) &&
+          sameBox(prev.rightSide, nextRight) &&
+          sameBox(prev.ftr, nextFtr)
+        ) {
+          return prev;
+        }
+        return {
+          root: nextRoot,
+          tab: nextTab,
+          hdr: nextHdr,
+          leftSide: nextLeft,
+          rightSide: nextRight,
+          ftr: nextFtr,
+          radius: nextRadius,
+          measured: true,
+        };
+      });
     };
 
-    watch(tabRef.current, setTabSize);
-    watch(hdrRef.current, setHdrSize);
-    watch(leftSideRef.current, setLeftSideSize);
-    watch(rightSideRef.current, setRightSideSize);
-    watch(ftrRef.current, setFtrSize);
+    readAll();
 
-    return () => observers.forEach((ro) => ro.disconnect());
+    let rafId = 0;
+    const scheduleRead = () => {
+      if (typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function') {
+        readAll();
+        return;
+      }
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        readAll();
+      });
+    };
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(scheduleRead);
+      const nodes = [
+        rootRef.current,
+        tabRef.current,
+        hdrRef.current,
+        leftSideRef.current,
+        rightSideRef.current,
+        ftrRef.current,
+      ];
+      nodes.forEach((node) => {
+        if (node) observeBorderBox(ro!, node);
+      });
+    }
+
+    const syncRadius = () => scheduleRead();
+    window.addEventListener('nb-custom-theme-change', syncRadius);
+
+    let mo: MutationObserver | null = null;
+    if (typeof MutationObserver !== 'undefined') {
+      mo = new MutationObserver(syncRadius);
+      mo.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-nb-style', 'data-nb-theme'],
+      });
+    }
+
+    return () => {
+      if (rafId && typeof window !== 'undefined' && typeof window.cancelAnimationFrame === 'function') {
+        window.cancelAnimationFrame(rafId);
+      }
+      ro?.disconnect();
+      mo?.disconnect();
+      window.removeEventListener('nb-custom-theme-change', syncRadius);
+    };
   }, [
     resolvedTitle,
     titlePlacement,
@@ -654,18 +698,12 @@ const SculptedPanel = (props: PanelProps) => {
       ? effectiveTabH + effectiveHdrH
       : Math.max(effectiveTabH, effectiveHdrH);
 
+  const effectiveRadius = cornerRadius ?? Math.round(radius * sizePreset.radiusScale);
+  const strokeWidth = accentBorder || outline === '500' || outline === '700' ? 2 : 1;
+
   const sidePadY = resolvedDockGap;
   const hasTopLeftBay = titlePlacement === 'outside' && hasTitle && sameRowHeader;
   const hasTopRightBay = hasHdr;
-
-  const leftSideTopY = Math.max(
-    bodyTop + (hasTopLeftBay ? effectiveTabH + 34 : 24),
-    topRailClearance + (hasTopLeftBay ? 34 : 18)
-  );
-  const rightSideTopY = Math.max(
-    bodyTop + (hasTopRightBay ? Math.max(effectiveHdrH, hasTopLeftBay ? effectiveTabH : 0) + 34 : 24),
-    topRailClearance + (hasTopRightBay ? 34 : 18)
-  );
 
   const effectiveLeftSideW =
     showLeftSide && leftSideSize.width > 0
@@ -681,8 +719,31 @@ const SculptedPanel = (props: PanelProps) => {
   const effectiveRightSideH =
     showRightSide && rightSideSize.height > 0 ? rightSideSize.height + sidePadY * 2 : 0;
 
-  const effectiveRadius = cornerRadius ?? Math.round(radius * sizePreset.radiusScale);
-  const strokeWidth = accentBorder || outline === '500' || outline === '700' ? 2 : 1;
+  // Match panelHull.ts vertical clearance math so the DOM flank bay never drifts
+  // above the clamped SVG hull bay at higher corner radii (16..24px).
+  const clampedBaseR = Math.max(0, Math.min(24, effectiveRadius));
+  const tlCornerR = hasTopLeftBay
+    ? Math.min(clampedBaseR, effectiveTabW * 0.4, effectiveTabH * 0.45)
+    : clampedBaseR;
+  const trCornerR = hasTopRightBay
+    ? Math.min(clampedBaseR, effectiveHdrW * 0.4, effectiveHdrH * 0.45)
+    : clampedBaseR;
+  const maxLeftR =
+    effectiveLeftSideW > 0 ? Math.min(clampedBaseR, effectiveLeftSideW * 0.4) : 0;
+  const maxRightR =
+    effectiveRightSideW > 0 ? Math.min(clampedBaseR, effectiveRightSideW * 0.4) : 0;
+  const leftEdgeTopEnd = bodyTop + (hasTopLeftBay ? effectiveTabH + tlCornerR : clampedBaseR);
+  const rightEdgeTopEnd = bodyTop + (hasTopRightBay ? effectiveHdrH + trCornerR : clampedBaseR);
+  const hullClearancePad = 6;
+
+  const leftSideTopY = Math.max(
+    leftEdgeTopEnd + maxLeftR + hullClearancePad,
+    topRailClearance + (hasTopLeftBay ? 34 : 18)
+  );
+  const rightSideTopY = Math.max(
+    rightEdgeTopEnd + maxRightR + hullClearancePad,
+    topRailClearance + (hasTopRightBay ? 34 : 18)
+  );
 
   const hullPath = buildUnifiedPanelHull({
     width: rootSize.width,
@@ -713,17 +774,28 @@ const SculptedPanel = (props: PanelProps) => {
   const padLeft = effectiveLeftSideW > 0 ? effectiveLeftSideW + sizePreset.railPad + 2 : horizontalPad;
   const padRight = effectiveRightSideW > 0 ? effectiveRightSideW + sizePreset.railPad + 2 : horizontalPad;
 
+  const ftrCornerR =
+    effectiveFtrW > 20 && effectiveFtrH > 20
+      ? Math.min(clampedBaseR, effectiveFtrW * 0.4, effectiveFtrH * 0.45)
+      : 0;
+
   const leftNeedH =
     effectiveLeftSideH > 0
       ? leftSideTopY +
         effectiveLeftSideH +
-        (footerAlign === 'left' && effectiveFtrH > 0 ? effectiveFtrH + 34 : 36)
+        (footerAlign === 'left' && effectiveFtrH > 0
+          ? Math.max(effectiveFtrH + 34, effectiveFtrH + ftrCornerR + maxLeftR + hullClearancePad)
+          : Math.max(36, clampedBaseR + maxLeftR + hullClearancePad)) +
+        strokeWidth
       : 0;
   const rightNeedH =
     effectiveRightSideH > 0
       ? rightSideTopY +
         effectiveRightSideH +
-        (footerAlign === 'right' && effectiveFtrH > 0 ? effectiveFtrH + 34 : 36)
+        (footerAlign === 'right' && effectiveFtrH > 0
+          ? Math.max(effectiveFtrH + 34, effectiveFtrH + ftrCornerR + maxRightR + hullClearancePad)
+          : Math.max(36, clampedBaseR + maxRightR + hullClearancePad)) +
+        strokeWidth
       : 0;
   const topNeedH =
     topRailClearance > 0
@@ -736,7 +808,10 @@ const SculptedPanel = (props: PanelProps) => {
   useLayoutEffect(() => {
     const el = rootRef.current;
     if (!el) return;
-    setBoxSizeIfChanged(setRootSize, measureElement(el));
+    const nextRoot = measureElement(el);
+    setMetrics((prev) =>
+      sameBox(prev.root, nextRoot) ? prev : {...prev, root: nextRoot}
+    );
   }, [padTop, padBottom, padLeft, padRight, minHeight]);
 
   return (
@@ -750,6 +825,7 @@ const SculptedPanel = (props: PanelProps) => {
     >
       <RootTag
         ref={rootRef}
+        data-nb-measured={measured && hullPath ? 'true' : 'false'}
         className={clsxMerge(
           'nb-panel',
           'nb-panel--scooped',
